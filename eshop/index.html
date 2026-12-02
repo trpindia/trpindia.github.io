@@ -128,31 +128,37 @@
         <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
         <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
         <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
+        <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
       </div>
     </section>
   </main>
 
-  <!-- UPGRADED POPUP SPECS MODAL -->
+ <!-- UPGRADED POPUP SPECS MODAL -->
   <div id="product-modal" class="modal-overlay">
     <div class="modal-content">
-      <button id="closeModal" class="close-modal">✕</button>
+      <button type="button" id="closeModal" class="close-modal" aria-label="Close">✕</button>
+      
       <div class="modal-body" id="modalBodyAnim">
-        <div class="modal-left">
-          <div class="modal-img-box">
-            <img id="modalImg" src="" alt="Product Image" />
+        <!-- TOP HEADER: Left Image + Right Title & Price -->
+        <div class="modal-top-header">
+          <div class="modal-left">
+            <div class="modal-img-box">
+              <img id="modalImg" src="" alt="Product Image" />
+            </div>
+          </div>
+          <div class="modal-header-info">
+            <h2 id="modalTitle"></h2>
+            <div class="modal-price-row">
+              <span id="modalPrice" class="modal-price"></span>
+              <del id="modalMrp" class="modal-mrp" style="display:none;"></del>
+              <span id="modalOfferBadge" class="modal-offer-pill" style="display:none;"></span>
+            </div>
           </div>
         </div>
-        <div class="modal-right">
-          <h2 id="modalTitle"></h2>
-          
-          <!-- Highlighted Price + Cut Price + Offer Pill -->
-          <div class="modal-price-row">
-            <span id="modalPrice" class="modal-price"></span>
-            <del id="modalMrp" class="modal-mrp" style="display:none;"></del>
-            <span id="modalOfferBadge" class="modal-offer-pill" style="display:none;"></span>
-          </div>
 
-          <!-- Inline Variant Selector Pills (No Dropdown) -->
+        <!-- FULL WIDTH MIDDLE: Static Variants + Scrollable Description -->
+        <div class="modal-full-body">
+          <!-- Static Variants (No internal scrollbar) -->
           <div id="modalVariantsContainer" class="modal-variants-box" style="display:none;">
             <span class="modal-variants-label">Select Option / Value:</span>
             <div id="modalVariantsList" class="modal-variants-chips"></div>
@@ -160,17 +166,16 @@
 
           <!-- Scrollable Description Box -->
           <div id="modalDesc" class="modal-desc"></div>
+        </div>
 
-          <!-- Action Buttons -->
-          <div class="modal-actions">
-            <a id="modalDatasheet" href="#" download class="datasheet-btn" target="_blank">📥 Download Datasheet</a>
-            <button id="modalAddCart" class="cart-action-btn add-cart"><span>🛒</span> Pick</button>
-          </div>
+        <!-- BOTTOM FIXED ACTIONS -->
+        <div class="modal-actions">
+          <a id="modalDatasheet" href="#" download class="datasheet-btn" target="_blank">📥 Download Datasheet</a>
+          <button type="button" id="modalAddCart" class="cart-action-btn add-cart"><span>🛒</span> Pick</button>
         </div>
       </div>
     </div>
   </div>
-
   <!-- FOOTER -->
   <footer>
     <p>© 2026 TRP Electronics | Made with ❤️</p>
