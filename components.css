@@ -2166,3 +2166,274 @@ body.components-page #shopHeading.section-title2 {
 }
 }
 
+/* ==========================================================================
+   ✨ UPGRADED CARD GROUP TITLE & FULL SPECS MODAL (DESKTOP + MOBILE)
+   ========================================================================== */
+
+/* 1. Card Fixed Group Title above Variant Dropdown */
+.card-group-title {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: var(--card-title, #0f172a) !important;
+  margin: 0 0 6px 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .card-group-title {
+    font-size: 13px !important;
+    margin-bottom: 5px !important;
+  }
+}
+
+/* 2. Desktop Full Specs Modal Refinement */
+#product-modal .modal-content {
+  max-width: 680px !important;
+  padding: 26px !important;
+  border-radius: 18px !important;
+  max-height: 88vh !important;
+  overflow: hidden !important;
+}
+
+#product-modal .modal-body {
+  display: flex !important;
+  align-items: flex-start !important; /* Image bilkul top par title ke barabar rahegi */
+  gap: 24px !important;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+/* Variant Switch Flip/Fade Animation */
+#product-modal .modal-body.variant-flip-out {
+  opacity: 0.25;
+  transform: perspective(700px) rotateY(-8deg) scale(0.98);
+}
+
+#product-modal .modal-body.variant-flip-in {
+  opacity: 1;
+  transform: perspective(700px) rotateY(0deg) scale(1);
+}
+
+#product-modal .modal-left {
+  flex: 0 0 185px !important;
+}
+
+.modal-img-box {
+  width: 185px;
+  height: 185px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.modal-img-box img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+#product-modal .modal-right {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left !important;
+}
+
+#product-modal #modalTitle {
+  font-size: 21px !important;
+  line-height: 1.3 !important;
+  margin: 0 30px 8px 0 !important; /* Close button se gap */
+  text-align: left !important;
+}
+
+/* 3. Price + Cut Price (MRP) + Offer Pill Row */
+.modal-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.modal-price-row .modal-price {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  color: #16a34a !important;
+  margin: 0 !important;
+}
+
+.modal-price-row .modal-mrp {
+  font-size: 15px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.modal-price-row .modal-offer-pill {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid #86efac;
+}
+
+body.dark-mode .modal-price-row .modal-offer-pill {
+  background: #14532d;
+  color: #86efac;
+  border-color: #166534;
+}
+
+/* 4. Inline Variant Chips inside Modal (Line-by-line wrap, no dropdown) */
+.modal-variants-box {
+  margin-bottom: 12px;
+}
+
+.modal-variants-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.modal-variants-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 92px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.modal-var-chip {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1.2;
+}
+
+.modal-var-chip:hover {
+  border-color: #0052ff;
+  color: #0052ff;
+}
+
+.modal-var-chip.active {
+  background: #0052ff;
+  border-color: #0052ff;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 82, 255, 0.25);
+}
+
+.modal-var-chip.out {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+body.dark-mode .modal-var-chip {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .modal-var-chip.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* 5. Compact Scrollable Description Box (Keeps Modal Size Fixed) */
+#product-modal #modalDesc.modal-desc {
+  max-height: 165px !important;
+  overflow-y: auto !important;
+  padding: 10px 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  margin: 0 0 14px 0 !important;
+}
+
+body.dark-mode #product-modal #modalDesc.modal-desc {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* 6. Mobile-First Modal Layout (Image Top, Title & Chips Below) */
+@media (max-width: 768px) {
+  #product-modal .modal-content {
+    max-width: 375px !important;
+    padding: 16px 14px !important;
+  }
+
+  #product-modal .modal-body {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  #product-modal .modal-left {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .modal-img-box {
+    width: 115px !important;
+    height: 115px !important;
+    padding: 8px !important;
+  }
+
+  #product-modal .modal-right {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  #product-modal #modalTitle {
+    font-size: 17.5px !important;
+    text-align: center !important;
+    margin: 2px 0 6px 0 !important;
+  }
+
+  .modal-price-row {
+    justify-content: center !important;
+    margin-bottom: 10px !important;
+  }
+
+  .modal-price-row .modal-price {
+    font-size: 20px !important;
+  }
+
+  .modal-variants-chips {
+    justify-content: center !important;
+    max-height: 76px !important;
+  }
+
+  .modal-var-chip {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+  }
+
+  #product-modal #modalDesc.modal-desc {
+    max-height: 135px !important;
+    text-align: left !important;
+    font-size: 12.5px !important;
+  }
+}
+
