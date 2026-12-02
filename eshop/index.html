@@ -5,25 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>E-Shop - TRP Electronics</title>
   
-<!-- Google Search Store Structured Data (JSON-LD) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "TRP Electronics E-Shop",
-  "url": "https://trpindia.github.io/eshop/",
-  "image": "https://trpindia.github.io/images/og-banner.jpg",
-  "description": "Buy authentic DIY electronics components, sensors, microcontrollers, and prototyping boards at best prices.",
-  "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking",
-  "currenciesAccepted": "INR",
-  "priceRange": "₹₹",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "IN"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "TRP Electronics E-Shop",
+    "url": "https://trpindia.github.io/eshop/",
+    "image": "https://trpindia.github.io/images/og-banner.jpg",
+    "description": "Buy authentic DIY electronics components, sensors, microcontrollers, and prototyping boards at best prices.",
+    "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking",
+    "currenciesAccepted": "INR",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    }
   }
-}
-  
-</script>
+  </script>
   <link rel="icon" type="image/png" href="../images/favicon-32x32.png">
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../components.css" />
@@ -45,7 +43,6 @@
         <li><a href="../contact.html">Contact</a></li>
       </ul>
     </nav>
-    <!-- Header ke andar right side: Mobile Cart + Hamburger Menu -->
     <div class="header-mobile-right">
       <a href="../cart.html" class="mobile-header-cart tap-effect" aria-label="Cart">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -68,26 +65,11 @@
     </div>
 
     <div class="drawer-links-wrap">
-      <a href="../index.html" class="drawer-link">
-        <span class="drawer-link-text">Home</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="../projects.html" class="drawer-link">
-        <span class="drawer-link-text">Projects</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="index.html" class="drawer-link">
-        <span class="drawer-link-text">E-Shop</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="../eapps.html" class="drawer-link">
-        <span class="drawer-link-text">E-Apps</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="../contact.html" class="drawer-link">
-        <span class="drawer-link-text">Contact</span>
-        <span class="drawer-arrow">›</span>
-      </a>
+      <a href="../index.html" class="drawer-link"><span class="drawer-link-text">Home</span><span class="drawer-arrow">›</span></a>
+      <a href="../projects.html" class="drawer-link"><span class="drawer-link-text">Projects</span><span class="drawer-arrow">›</span></a>
+      <a href="index.html" class="drawer-link"><span class="drawer-link-text">E-Shop</span><span class="drawer-arrow">›</span></a>
+      <a href="../eapps.html" class="drawer-link"><span class="drawer-link-text">E-Apps</span><span class="drawer-arrow">›</span></a>
+      <a href="../contact.html" class="drawer-link"><span class="drawer-link-text">Contact</span><span class="drawer-arrow">›</span></a>
     </div>
 
     <div class="drawer-footer">
@@ -95,12 +77,10 @@
     </div>
   </div>
 
-  <!-- Background Dim Overlay -->
   <div id="menuOverlay" class="menu-overlay"></div>
 
   <!-- SECOND NAV ROW -->
   <div class="second-nav">
-    <!-- LEFT: Search Bar -->
     <div class="second-left">
       <div class="search-wrapper">
         <input id="componentSearch" type="text" placeholder="Search..." />
@@ -108,7 +88,6 @@
       </div>
     </div>
 
-    <!-- CENTER: Categories Track -->
     <div class="second-center">
       <ul class="category-menu-new">
         <li data-cat="all" class="cat-item active">All</li>
@@ -127,7 +106,6 @@
       </ul>
     </div>
 
-    <!-- RIGHT: Desktop Fixed Cart -->
     <div class="second-right">
       <a href="../cart.html" class="desktop-category-cart" aria-label="Cart">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -146,75 +124,47 @@
       <h2 id="shopHeading" class="section-title2">BUY COMPONENTS IN BEST PRICE</h2>
 
       <div id="product-grid" class="product-grid">
-        <div class="skeleton-card shimmer">
-          <div class="skeleton-img"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line btn-bar">
-              <div class="skeleton-price"></div>
-              <div class="skeleton-btn"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skeleton-card shimmer">
-          <div class="skeleton-img"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line btn-bar">
-              <div class="skeleton-price"></div>
-              <div class="skeleton-btn"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skeleton-card shimmer">
-          <div class="skeleton-img"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line btn-bar">
-              <div class="skeleton-price"></div>
-              <div class="skeleton-btn"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skeleton-card shimmer">
-          <div class="skeleton-img"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line btn-bar">
-              <div class="skeleton-price"></div>
-              <div class="skeleton-btn"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skeleton-card shimmer">
-          <div class="skeleton-img"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line btn-bar">
-              <div class="skeleton-price"></div>
-              <div class="skeleton-btn"></div>
-            </div>
-          </div>
-        </div>
+        <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
+        <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
+        <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
+        <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
       </div>
     </section>
   </main>
 
-  <!-- POPUP MODAL -->
+  <!-- UPGRADED POPUP SPECS MODAL -->
   <div id="product-modal" class="modal-overlay">
     <div class="modal-content">
       <button id="closeModal" class="close-modal">✕</button>
-      <div class="modal-body">
+      <div class="modal-body" id="modalBodyAnim">
         <div class="modal-left">
-          <img id="modalImg" src="" alt="Product Image" />
+          <div class="modal-img-box">
+            <img id="modalImg" src="" alt="Product Image" />
+          </div>
         </div>
         <div class="modal-right">
           <h2 id="modalTitle"></h2>
-          <p id="modalPrice" class="modal-price"></p>
+          
+          <!-- Highlighted Price + Cut Price + Offer Pill -->
+          <div class="modal-price-row">
+            <span id="modalPrice" class="modal-price"></span>
+            <del id="modalMrp" class="modal-mrp" style="display:none;"></del>
+            <span id="modalOfferBadge" class="modal-offer-pill" style="display:none;"></span>
+          </div>
+
+          <!-- Inline Variant Selector Pills (No Dropdown) -->
+          <div id="modalVariantsContainer" class="modal-variants-box" style="display:none;">
+            <span class="modal-variants-label">Select Option / Value:</span>
+            <div id="modalVariantsList" class="modal-variants-chips"></div>
+          </div>
+
+          <!-- Scrollable Description Box -->
           <div id="modalDesc" class="modal-desc"></div>
+
+          <!-- Action Buttons -->
           <div class="modal-actions">
             <a id="modalDatasheet" href="#" download class="datasheet-btn" target="_blank">📥 Download Datasheet</a>
-            <button id="modalAddCart" class="add-cart">Add to Cart ❤️</button>
+            <button id="modalAddCart" class="cart-action-btn add-cart"><span>🛒</span> Pick</button>
           </div>
         </div>
       </div>
@@ -223,7 +173,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2025 TRP Electronics | Made with ❤️</p>
+    <p>© 2026 TRP Electronics | Made with ❤️</p>
   </footer>
 
   <button id="darkModeToggle">🌙 Dark Mode</button>
@@ -291,21 +241,27 @@
               const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
               const currentItem = hasVariants ? p.variants[0] : p;
               const cardImg = resolveImg(currentItem.image || p.image);
+              const showDatasheet = (p.datasheetEnabled !== false) && Boolean(p.datasheet);
 
               card.setAttribute("data-category", p.category || "More");
               card.setAttribute("data-keywords", p.keywords || "");
               card.setAttribute("data-desc", currentItem.desc || p.desc || "High quality electronic component for DIY projects.");
               card.setAttribute("data-price", currentItem.price || "0");
+              card.setAttribute("data-mrp", currentItem.mrp || p.mrp || "");
+              card.setAttribute("data-offer", currentItem.offer || p.offer || "");
               card.setAttribute("data-name", currentItem.name || p.name || "");
+              card.setAttribute("data-group-title", p.name || "");
               card.setAttribute("data-image", cardImg);
-              card.setAttribute("data-datasheet", p.datasheet || "");
+              card.setAttribute("data-datasheet", showDatasheet ? p.datasheet : "");
               card.setAttribute("data-out-of-stock", currentItem.outOfStock ? "true" : "false");
 
               if (hasVariants) {
                 card._variantsData = p.variants;
                 card._defaultDesc = p.desc || "";
+                card._selectedVariantIndex = 0;
               }
 
+              // Always show fixed Main Group Title above dropdown when variants exist
               let titleHTML = "";
               if (hasVariants) {
                 const itemsHTML = p.variants.map((v, idx) => `
@@ -315,13 +271,13 @@
                   </div>
                 `).join("");
 
-                // 🌟 NAYA LAYERS STACK ICON (Arrow ki jagah)
                 titleHTML = `
+                  <h3 class="card-group-title">${p.name}</h3>
                   <div class="custom-variant-wrap">
                     <div class="custom-variant-trigger" title="Select Option">
-                      <h3 class="custom-variant-title">${currentItem.name}</h3>
+                      <span class="custom-variant-title">${currentItem.name}</span>
                       <span class="custom-variant-arrow">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                           <polyline points="2 17 12 22 22 17"></polyline>
                           <polyline points="2 12 12 17 22 12"></polyline>
@@ -383,11 +339,75 @@
           }
         });
 
-        // Variant interactions
+        // Helper function to sync card state when variant changes (from card dropdown OR modal chip)
+        function applyVariantToCard(card, idx) {
+          const variants = card._variantsData;
+          if (!variants || !variants[idx]) return;
+          const chosen = variants[idx];
+          const variantImg = resolveImg(chosen.image);
+          card._selectedVariantIndex = idx;
+
+          const wrap = card.querySelector(".custom-variant-wrap");
+          if (wrap) {
+            wrap.querySelectorAll(".custom-variant-item").forEach((el, i) => {
+              el.classList.toggle("selected", i === idx);
+            });
+            const titleEl = wrap.querySelector(".custom-variant-title");
+            if (titleEl) titleEl.textContent = chosen.name;
+            wrap.classList.remove("active");
+          }
+
+          card.setAttribute("data-name", chosen.name);
+          card.setAttribute("data-price", chosen.price);
+          card.setAttribute("data-mrp", chosen.mrp || "");
+          card.setAttribute("data-offer", chosen.offer || "");
+          card.setAttribute("data-image", variantImg);
+          card.setAttribute("data-out-of-stock", chosen.outOfStock ? "true" : "false");
+          card.setAttribute("data-desc", chosen.desc || card._defaultDesc || "High quality electronic component for DIY projects.");
+
+          const imgEl = card.querySelector(".product-img-wrapper img");
+          if (imgEl) imgEl.src = variantImg;
+
+          const badgeEl = card.querySelector(".discount-badge");
+          if (chosen.offer) {
+            if (badgeEl) badgeEl.textContent = chosen.offer;
+          }
+
+          const priceEl = card.querySelector(".price-amount");
+          if (priceEl) priceEl.innerText = `₹${chosen.price}`;
+
+          const btnBox = card.querySelector(".action-btn-container");
+          if (btnBox) {
+            if (chosen.outOfStock) {
+              btnBox.innerHTML = `
+                <button class="cart-action-btn stock-notify-btn notify-stock-btn" data-name="${chosen.name}" data-price="${chosen.price}">
+                  <span>🔔</span> Notify
+                </button>
+              `;
+              const nBtn = btnBox.querySelector(".notify-stock-btn");
+              nBtn.onclick = (ev) => {
+                ev.stopPropagation();
+                handleStockNotify(chosen.name, chosen.price, nBtn);
+              };
+            } else {
+              btnBox.innerHTML = `
+                <button class="cart-action-btn add-cart" data-name="${chosen.name}" data-price="${chosen.price}">
+                  <span>🛒</span> Pick
+                </button>
+              `;
+              const aBtn = btnBox.querySelector(".add-cart");
+              aBtn.onclick = (ev) => {
+                ev.stopPropagation();
+                triggerAddToCart(chosen.name, parseFloat(chosen.price), variantImg);
+              };
+            }
+          }
+        }
+
+        // Card Dropdown interactions
         container.querySelectorAll(".custom-variant-wrap").forEach(wrap => {
           const trigger = wrap.querySelector(".custom-variant-trigger");
           const card = wrap.closest(".product-card");
-          const titleEl = wrap.querySelector(".custom-variant-title");
 
           trigger.onclick = (e) => {
             e.stopPropagation();
@@ -401,54 +421,7 @@
             item.onclick = (e) => {
               e.stopPropagation();
               const idx = parseInt(item.getAttribute("data-index"), 10);
-              const variants = card._variantsData;
-              const chosen = variants[idx];
-              const variantImg = resolveImg(chosen.image);
-
-              wrap.querySelectorAll(".custom-variant-item").forEach(el => el.classList.remove("selected"));
-              item.classList.add("selected");
-
-              titleEl.textContent = chosen.name;
-              wrap.classList.remove("active");
-
-              card.setAttribute("data-name", chosen.name);
-              card.setAttribute("data-price", chosen.price);
-              card.setAttribute("data-image", variantImg);
-              card.setAttribute("data-out-of-stock", chosen.outOfStock ? "true" : "false");
-              card.setAttribute("data-desc", chosen.desc || card._defaultDesc || "High quality electronic component for DIY projects.");
-
-              const imgEl = card.querySelector(".product-img-wrapper img");
-              if (imgEl) imgEl.src = variantImg;
-
-              const priceEl = card.querySelector(".price-amount");
-              if (priceEl) priceEl.innerText = `₹${chosen.price}`;
-
-              const btnBox = card.querySelector(".action-btn-container");
-              if (btnBox) {
-                if (chosen.outOfStock) {
-                  btnBox.innerHTML = `
-                    <button class="cart-action-btn stock-notify-btn notify-stock-btn" data-name="${chosen.name}" data-price="${chosen.price}">
-                      <span>🔔</span> Notify
-                    </button>
-                  `;
-                  const nBtn = btnBox.querySelector(".notify-stock-btn");
-                  nBtn.onclick = (ev) => {
-                    ev.stopPropagation();
-                    handleStockNotify(chosen.name, chosen.price, nBtn);
-                  };
-                } else {
-                  btnBox.innerHTML = `
-                    <button class="cart-action-btn add-cart" data-name="${chosen.name}" data-price="${chosen.price}">
-                      <span>🛒</span> Pick
-                    </button>
-                  `;
-                  const aBtn = btnBox.querySelector(".add-cart");
-                  aBtn.onclick = (ev) => {
-                    ev.stopPropagation();
-                    triggerAddToCart(chosen.name, parseFloat(chosen.price), variantImg);
-                  };
-                }
-              }
+              applyVariantToCard(card, idx);
             };
           });
 
@@ -457,70 +430,141 @@
           });
         });
 
-        // 🌟 BAHAR TAP KARNE PAR KAHIN BHI CLOSE
         document.addEventListener("click", (e) => {
           if (!e.target.closest(".custom-variant-wrap")) {
             document.querySelectorAll(".custom-variant-wrap.active").forEach(w => w.classList.remove("active"));
           }
         });
 
-        // Modal Specs
+        // Helper to render Modal Content with Smooth Flip/Slide Animation
+        function populateModalView(card, animate = false) {
+          const modalBody = document.getElementById("modalBodyAnim");
+          const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
+          const price = card.getAttribute("data-price") || "0";
+          const mrp = card.getAttribute("data-mrp") || "";
+          const offer = card.getAttribute("data-offer") || "";
+          const img = card.getAttribute("data-image") || "../images/logo.png";
+          const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
+          const isOut = card.getAttribute("data-out-of-stock") === "true";
+          const datasheet = card.getAttribute("data-datasheet") || "";
+
+          const updateDOM = () => {
+            const modalImg = document.getElementById("modalImg");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalPrice = document.getElementById("modalPrice");
+            const modalMrp = document.getElementById("modalMrp");
+            const modalOfferBadge = document.getElementById("modalOfferBadge");
+            const modalDesc = document.getElementById("modalDesc");
+            const modalCartBtn = document.getElementById("modalAddCart");
+            const modalPdfBtn = document.getElementById("modalDatasheet");
+
+            if (modalImg) modalImg.src = img;
+            if (modalTitle) modalTitle.innerText = title;
+            if (modalPrice) modalPrice.innerText = `₹${price}`;
+
+            // Cut price (MRP) display
+            if (modalMrp) {
+              if (mrp && parseFloat(mrp) > parseFloat(price)) {
+                modalMrp.innerText = `₹${mrp}`;
+                modalMrp.style.display = "inline";
+              } else {
+                modalMrp.style.display = "none";
+              }
+            }
+
+            // Offer badge display
+            if (modalOfferBadge) {
+              if (offer) {
+                modalOfferBadge.innerText = offer;
+                modalOfferBadge.style.display = "inline-block";
+              } else {
+                modalOfferBadge.style.display = "none";
+              }
+            }
+
+            if (modalDesc) modalDesc.innerHTML = formatDescription(desc);
+
+            if (modalCartBtn) {
+              modalCartBtn.setAttribute("data-name", title);
+              modalCartBtn.setAttribute("data-price", price);
+
+              if (isOut) {
+                modalCartBtn.className = "cart-action-btn stock-notify-btn notify-stock-btn";
+                modalCartBtn.innerHTML = "<span>🔔</span> Notify";
+                modalCartBtn.onclick = (event) => {
+                  event.stopPropagation();
+                  handleStockNotify(title, price, modalCartBtn);
+                };
+              } else {
+                modalCartBtn.className = "cart-action-btn add-cart";
+                modalCartBtn.innerHTML = "<span>🛒</span> Pick";
+                modalCartBtn.onclick = (event) => {
+                  event.stopPropagation();
+                  triggerAddToCart(title, parseFloat(price), img);
+                };
+              }
+            }
+
+            // Conditional Datasheet Button
+            if (modalPdfBtn) {
+              if (datasheet && datasheet.trim() !== "") {
+                modalPdfBtn.href = datasheet;
+                modalPdfBtn.style.display = "inline-flex";
+              } else {
+                modalPdfBtn.style.display = "none";
+              }
+            }
+          };
+
+          if (animate && modalBody) {
+            modalBody.classList.remove("variant-flip-in");
+            modalBody.classList.add("variant-flip-out");
+            setTimeout(() => {
+              updateDOM();
+              modalBody.classList.remove("variant-flip-out");
+              modalBody.classList.add("variant-flip-in");
+            }, 160);
+          } else {
+            updateDOM();
+          }
+        }
+
+        // Open Full Specs Modal
         container.querySelectorAll(".expand-btn").forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
             const card = btn.closest(".product-card");
-            const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
-            const price = card.getAttribute("data-price") || card.querySelector(".price-amount")?.innerText.replace("₹", "").trim() || "0";
-            const img = card.getAttribute("data-image") || card.querySelector("img")?.src || "../images/logo.png";
-            const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
-            const isOut = card.getAttribute("data-out-of-stock") === "true";
-            const datasheet = card.getAttribute("data-datasheet") || "";
-
             const modal = document.getElementById("product-modal");
+            const variantsBox = document.getElementById("modalVariantsContainer");
+            const variantsListEl = document.getElementById("modalVariantsList");
+
+            // Render inline variant chips if product has variants
+            if (Array.isArray(card._variantsData) && card._variantsData.length > 0 && variantsBox && variantsListEl) {
+              variantsBox.style.display = "block";
+              const activeIdx = card._selectedVariantIndex || 0;
+              variantsListEl.innerHTML = card._variantsData.map((v, idx) => `
+                <button type="button" class="modal-var-chip ${idx === activeIdx ? 'active' : ''} ${v.outOfStock ? 'out' : ''}" data-idx="${idx}">
+                  ${v.name}
+                </button>
+              `).join("");
+
+              variantsListEl.querySelectorAll(".modal-var-chip").forEach(chip => {
+                chip.onclick = (ev) => {
+                  ev.stopPropagation();
+                  const chosenIdx = parseInt(chip.getAttribute("data-idx"), 10);
+                  variantsListEl.querySelectorAll(".modal-var-chip").forEach(c => c.classList.remove("active"));
+                  chip.classList.add("active");
+                  applyVariantToCard(card, chosenIdx);
+                  populateModalView(card, true);
+                };
+              });
+            } else if (variantsBox) {
+              variantsBox.style.display = "none";
+            }
+
+            populateModalView(card, false);
+
             if (modal) {
-              const modalImg = document.getElementById("modalImg");
-              const modalTitle = document.getElementById("modalTitle");
-              const modalPrice = document.getElementById("modalPrice");
-              const modalDesc = document.getElementById("modalDesc");
-              const modalCartBtn = document.getElementById("modalAddCart");
-              const modalPdfBtn = document.getElementById("modalDatasheet");
-
-              if (modalImg) modalImg.src = img;
-              if (modalTitle) modalTitle.innerText = title;
-              if (modalPrice) modalPrice.innerText = `₹${price}`;
-              if (modalDesc) modalDesc.innerHTML = formatDescription(desc);
-
-              if (modalCartBtn) {
-                modalCartBtn.setAttribute("data-name", title);
-                modalCartBtn.setAttribute("data-price", price);
-
-                if (isOut) {
-                  modalCartBtn.className = "cart-action-btn stock-notify-btn notify-stock-btn";
-                  modalCartBtn.innerHTML = "<span>🔔</span> Notify";
-                  modalCartBtn.onclick = (event) => {
-                    event.stopPropagation();
-                    handleStockNotify(title, price, modalCartBtn);
-                  };
-                } else {
-                  modalCartBtn.className = "cart-action-btn add-cart";
-                  modalCartBtn.innerHTML = "<span>🛒</span> Pick";
-                  modalCartBtn.onclick = (event) => {
-                    event.stopPropagation();
-                    triggerAddToCart(title, parseFloat(price), img);
-                  };
-                }
-              }
-
-              if (modalPdfBtn) {
-                if (datasheet) {
-                  modalPdfBtn.href = datasheet;
-                  modalPdfBtn.style.display = "inline-flex";
-                  modalPdfBtn.innerText = "📥 Download Datasheet";
-                } else {
-                  modalPdfBtn.style.display = "none";
-                }
-              }
-
               const currentScrollY = window.scrollY;
               document.body.style.top = `-${currentScrollY}px`;
               document.body.style.position = "fixed";
@@ -671,17 +715,15 @@
       const productGrid = document.getElementById("product-grid");
       let activeShopCat = "all";
 
-      // Screen scroll hone par options turant close honge
-window.addEventListener("scroll", () => {
-  document.querySelectorAll(".custom-variant-wrap.active").forEach(w => w.classList.remove("active"));
-}, { passive: true });
+      window.addEventListener("scroll", () => {
+        document.querySelectorAll(".custom-variant-wrap.active").forEach(w => w.classList.remove("active"));
+      }, { passive: true });
 
-// Horizontal row-strip scroll hone par bhi close honge
-document.querySelectorAll(".category-row-strip").forEach(strip => {
-  strip.addEventListener("scroll", () => {
-    document.querySelectorAll(".custom-variant-wrap.active").forEach(w => w.classList.remove("active"));
-  }, { passive: true });
-});
+      document.querySelectorAll(".category-row-strip").forEach(strip => {
+        strip.addEventListener("scroll", () => {
+          document.querySelectorAll(".custom-variant-wrap.active").forEach(w => w.classList.remove("active"));
+        }, { passive: true });
+      });
 
       function runFilter() {
         const q = (searchInput?.value || "").toLowerCase().trim();
@@ -716,9 +758,10 @@ document.querySelectorAll(".category-row-strip").forEach(strip => {
           const catMatches = (activeShopCat === "all" || stripCat === activeShopCat.toLowerCase());
 
           cards.forEach(card => {
+            const groupTitle = (card.getAttribute("data-group-title") || "").toLowerCase();
             const name = (card.querySelector("h3, .custom-variant-title")?.textContent || card.getAttribute("data-name") || "").toLowerCase();
             const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
-            const searchMatches = !q || name.includes(q) || keywords.includes(q);
+            const searchMatches = !q || groupTitle.includes(q) || name.includes(q) || keywords.includes(q);
 
             if (catMatches && searchMatches) {
               card.style.display = "";
@@ -738,7 +781,6 @@ document.querySelectorAll(".category-row-strip").forEach(strip => {
           }
         });
 
-        // 🔍 Agar search result na mile toh Empty Notice box dikhayega
         let emptyBox = document.getElementById("shopEmptyNotice");
         if (totalVisibleInPage === 0) {
           const currentSearchText = searchInput ? searchInput.value.trim() : "";
