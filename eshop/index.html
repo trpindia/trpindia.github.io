@@ -133,20 +133,19 @@
     </section>
   </main>
 
- <!-- UPGRADED POPUP SPECS MODAL -->
+<!-- UPGRADED POPUP SPECS MODAL -->
   <div id="product-modal" class="modal-overlay">
     <div class="modal-content">
       <button type="button" id="closeModal" class="close-modal" aria-label="Close">✕</button>
       
       <div class="modal-body" id="modalBodyAnim">
-        <!-- TOP HEADER: Left Image + Right Title & Price -->
+        <!-- TOP HEADER: Left Borderless Large Image + Right Main Title, Variant & Price -->
         <div class="modal-top-header">
           <div class="modal-left">
-            <div class="modal-img-box">
-              <img id="modalImg" src="" alt="Product Image" />
-            </div>
+            <img id="modalImg" src="" alt="Product Image" />
           </div>
           <div class="modal-header-info">
+            <div id="modalGroupTitle" class="modal-group-title" style="display:none;"></div>
             <h2 id="modalTitle"></h2>
             <div class="modal-price-row">
               <span id="modalPrice" class="modal-price"></span>
@@ -156,15 +155,13 @@
           </div>
         </div>
 
-        <!-- FULL WIDTH MIDDLE: Static Variants + Scrollable Description -->
+        <!-- SCROLLABLE MIDDLE: Variants + Description -->
         <div class="modal-full-body">
-          <!-- Static Variants (No internal scrollbar) -->
           <div id="modalVariantsContainer" class="modal-variants-box" style="display:none;">
             <span class="modal-variants-label">Select Option / Value:</span>
             <div id="modalVariantsList" class="modal-variants-chips"></div>
           </div>
 
-          <!-- Scrollable Description Box -->
           <div id="modalDesc" class="modal-desc"></div>
         </div>
 
@@ -442,10 +439,12 @@
           }
         });
 
-        // Helper to render Modal Content with Smooth Flip/Slide Animation
+// Helper to render Modal Content with Smooth Flip/Slide Animation
         function populateModalView(card, animate = false) {
           const modalBody = document.getElementById("modalBodyAnim");
           const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
+          const groupTitle = card.getAttribute("data-group-title") || "";
+          const hasVariants = Array.isArray(card._variantsData) && card._variantsData.length > 0;
           const price = card.getAttribute("data-price") || "0";
           const mrp = card.getAttribute("data-mrp") || "";
           const offer = card.getAttribute("data-offer") || "";
@@ -456,6 +455,7 @@
 
           const updateDOM = () => {
             const modalImg = document.getElementById("modalImg");
+            const modalGroupEl = document.getElementById("modalGroupTitle");
             const modalTitle = document.getElementById("modalTitle");
             const modalPrice = document.getElementById("modalPrice");
             const modalMrp = document.getElementById("modalMrp");
@@ -465,6 +465,17 @@
             const modalPdfBtn = document.getElementById("modalDatasheet");
 
             if (modalImg) modalImg.src = img;
+
+            // Main Group Title highlighted above Variant Name
+            if (modalGroupEl) {
+              if (hasVariants && groupTitle && groupTitle.toLowerCase() !== title.toLowerCase()) {
+                modalGroupEl.innerText = groupTitle;
+                modalGroupEl.style.display = "inline-block";
+              } else {
+                modalGroupEl.style.display = "none";
+              }
+            }
+
             if (modalTitle) modalTitle.innerText = title;
             if (modalPrice) modalPrice.innerText = `₹${price}`;
 
