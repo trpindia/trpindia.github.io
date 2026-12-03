@@ -866,6 +866,24 @@ function runFilter() {
           emptyBox?.remove();
         }
       }
+    searchInput?.addEventListener("input", runFilter);
+      
+      searchClearBtn?.addEventListener("click", () => {
+        if (searchInput) {
+          searchInput.value = "";
+          runFilter();
+          searchInput.focus();
+        }
+      });
+
+      document.querySelectorAll(".second-center .cat-item").forEach(li => {
+        li.addEventListener("click", () => {
+          document.querySelectorAll(".second-center .cat-item").forEach(x => x.classList.remove("active"));
+          li.classList.add("active");
+          activeShopCat = li.getAttribute("data-cat") || "all";
+          runFilter();
+        });
+      });
     }
 
     fetchLiveComponents();
