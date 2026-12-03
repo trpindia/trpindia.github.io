@@ -182,62 +182,64 @@ function updateHeaderCount() {
   });
 
   /* ---------- 7. COMPONENTS.HTML: SEARCH & EXPANDING INPUT HANDLER ---------- */
-  const searchInput = document.getElementById("componentSearch");
-  const searchClearBtn = document.getElementById("searchClearBtn");
-  const productCards = Array.from(document.querySelectorAll(".product-card"));
-  let activeCategory = "all";
+  if (!document.body.classList.contains("components-page")) {
+    const searchInput = document.getElementById("componentSearch");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const productCards = Array.from(document.querySelectorAll(".product-card"));
+    let activeCategory = "all";
 
-  function applyFilters() {
-    const q = (searchInput?.value || "").toLowerCase().trim();
-    
+    function applyFilters() {
+      const q = (searchInput?.value || "").toLowerCase().trim();
+      
+      if (searchInput) {
+        if (q.length > 0) {
+          searchInput.classList.add("has-text");
+          if (searchClearBtn) searchClearBtn.style.display = "block";
+        } else {
+          if (document.activeElement !== searchInput) {
+            searchInput.classList.remove("has-text");
+          }
+          if (searchClearBtn) searchClearBtn.style.display = "none";
+        }
+      }
+
+      productCards.forEach(card => {
+        const cat = (card.dataset.category || "").toLowerCase();
+        const name = (card.querySelector("h3")?.textContent || "").toLowerCase();
+        const keywords = (card.dataset.keywords || "").toLowerCase();
+        const matchesCategory = (activeCategory === "all") || (cat === activeCategory.toLowerCase());
+        const matchesSearch = !q || name.includes(q) || keywords.includes(q);
+        card.style.display = (matchesCategory && matchesSearch) ? "" : "none";
+      });
+    }
+
     if (searchInput) {
-      if (q.length > 0) {
-        searchInput.classList.add("has-text");
-        if (searchClearBtn) searchClearBtn.style.display = "block";
-      } else {
-        if (document.activeElement !== searchInput) {
+      searchInput.addEventListener("input", applyFilters);
+      searchInput.addEventListener("focus", () => searchInput.classList.add("has-text"));
+      searchInput.addEventListener("blur", () => {
+        if (!searchInput.value.trim()) {
           searchInput.classList.remove("has-text");
         }
-        if (searchClearBtn) searchClearBtn.style.display = "none";
-      }
+      });
     }
 
-    productCards.forEach(card => {
-      const cat = (card.dataset.category || "").toLowerCase();
-      const name = (card.querySelector("h3")?.textContent || "").toLowerCase();
-      const keywords = (card.dataset.keywords || "").toLowerCase();
-      const matchesCategory = (activeCategory === "all") || (cat === activeCategory.toLowerCase());
-      const matchesSearch = !q || name.includes(q) || keywords.includes(q);
-      card.style.display = (matchesCategory && matchesSearch) ? "" : "none";
-    });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener("input", applyFilters);
-    searchInput.addEventListener("focus", () => searchInput.classList.add("has-text"));
-    searchInput.addEventListener("blur", () => {
-      if (!searchInput.value.trim()) {
-        searchInput.classList.remove("has-text");
+    searchClearBtn?.addEventListener("click", () => {
+      if (searchInput) {
+        searchInput.value = "";
+        applyFilters();
+        searchInput.focus();
       }
     });
-  }
 
-  searchClearBtn?.addEventListener("click", () => {
-    if (searchInput) {
-      searchInput.value = "";
-      applyFilters();
-      searchInput.focus();
-    }
-  });
-
-  document.querySelectorAll(".category-menu-new .cat-item").forEach(li => {
-    li.addEventListener("click", () => {
-      document.querySelectorAll(".category-menu-new .cat-item").forEach(x => x.classList.remove("active"));
-      li.classList.add("active");
-      activeCategory = li.dataset.cat || "all";
-      applyFilters();
+    document.querySelectorAll(".category-menu-new .cat-item").forEach(li => {
+      li.addEventListener("click", () => {
+        document.querySelectorAll(".category-menu-new .cat-item").forEach(x => x.classList.remove("active"));
+        li.classList.add("active");
+        activeCategory = li.dataset.cat || "all";
+        applyFilters();
+      });
     });
-  });
+  }
 
   /* ---------- 8. CART.HTML: RENDER CART & RAZORPAY SYSTEM ---------- */
   if (document.body.classList.contains("cart-page")) {
