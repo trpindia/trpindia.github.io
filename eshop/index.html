@@ -798,12 +798,11 @@ function runFilter() {
 
             const searchMatches = !q || groupTitle.includes(q) || name.includes(q) || keywords.includes(q) || matchedVariantIdx !== -1;
 
-            if (catMatches && searchMatches) {
-              card.style.display = "";
+if (catMatches && searchMatches) {
+              card.style.removeProperty("display");
               visibleInStrip++;
               totalVisibleInPage++;
 
-              // Auto-select matching variant during search, and auto-reset to 0 when cleared
               if (hasVariants) {
                 if (q.length > 0 && matchedVariantIdx !== -1) {
                   card._userManuallyPicked = false;
@@ -817,7 +816,7 @@ function runFilter() {
                 }
               }
             } else {
-              card.style.display = "none";
+              card.style.setProperty("display", "none", "important");
             }
           });
 
