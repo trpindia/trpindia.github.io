@@ -424,6 +424,7 @@
             item.onclick = (e) => {
               e.stopPropagation();
               const idx = parseInt(item.getAttribute("data-index"), 10);
+              card._userManuallyPicked = true; // Updated 03/12/26 for User1
               applyVariantToCard(card, idx);
             };
           });
@@ -571,6 +572,7 @@
                   const chosenIdx = parseInt(chip.getAttribute("data-idx"), 10);
                   variantsListEl.querySelectorAll(".modal-var-chip").forEach(c => c.classList.remove("active"));
                   chip.classList.add("active");
+                  card._userManuallyPicked = true;
                   applyVariantToCard(card, chosenIdx);
                   populateModalView(card, true);
                 };
@@ -742,7 +744,7 @@
         }, { passive: true });
       });
 
-      function runFilter() {
+function runFilter() {
         const q = (searchInput?.value || "").toLowerCase().trim();
 
         if (shopHeading) {
@@ -778,12 +780,42 @@
             const groupTitle = (card.getAttribute("data-group-title") || "").toLowerCase();
             const name = (card.querySelector("h3, .custom-variant-title")?.textContent || card.getAttribute("data-name") || "").toLowerCase();
             const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
-            const searchMatches = !q || groupTitle.includes(q) || name.includes(q) || keywords.includes(q);
+            const hasVariants = Array.isArray(card._variantsData) && card._variantsData.length > 0;
+
+            let matchedVariantIdx = -1;
+            if (hasVariants && q.length > 0) {
+              // 1st Priority: Starts with query (e.g. "47" -> "47Ω")
+              matchedVariantIdx = card._variantsData.findIndex(v =>
+                (v.name || "").toLowerCase().trim().startsWith(q)
+              );
+              // 2nd Priority: Contains query anywhere (e.g. "220" -> "220Ω")
+              if (matchedVariantIdx === -1) {
+                matchedVariantIdx = card._variantsData.findIndex(v =>
+                  (v.name || "").toLowerCase().includes(q)
+                );
+              }
+            }
+
+            const searchMatches = !q || groupTitle.includes(q) || name.includes(q) || keywords.includes(q) || matchedVariantIdx !== -1;
 
             if (catMatches && searchMatches) {
               card.style.display = "";
               visibleInStrip++;
               totalVisibleInPage++;
+
+              // Auto-select matching variant during search, and auto-reset to 0 when cleared
+              if (hasVariants) {
+                if (q.length > 0 && matchedVariantIdx !== -1) {
+                  card._userManuallyPicked = false;
+                  if (card._selectedVariantIndex !== matchedVariantIdx) {
+                    applyVariantToCard(card, matchedVariantIdx);
+                  }
+                } else if (q.length === 0 && !card._userManuallyPicked) {
+                  if (card._selectedVariantIndex !== 0) {
+                    applyVariantToCard(card, 0);
+                  }
+                }
+              }
             } else {
               card.style.display = "none";
             }
@@ -834,24 +866,6 @@
           emptyBox?.remove();
         }
       }
-
-      searchInput?.addEventListener("input", runFilter);
-      searchClearBtn?.addEventListener("click", () => {
-        if (searchInput) {
-          searchInput.value = "";
-          runFilter();
-          searchInput.focus();
-        }
-      });
-
-      document.querySelectorAll(".second-center .cat-item").forEach(li => {
-        li.addEventListener("click", () => {
-          document.querySelectorAll(".second-center .cat-item").forEach(x => x.classList.remove("active"));
-          li.classList.add("active");
-          activeShopCat = li.getAttribute("data-cat") || "all";
-          runFilter();
-        });
-      });
     }
 
     fetchLiveComponents();
