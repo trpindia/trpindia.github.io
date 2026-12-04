@@ -23,8 +23,8 @@
   }
   </script>
   <link rel="icon" type="image/png" href="../images/favicon-32x32.png">
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../components.css" />
+  <link rel="stylesheet" href="../style.css?v=3" />
+  <link rel="stylesheet" href="../components.css?v=3" />
 </head>
 <body class="components-page">
   <div id="cart-alert" class="cart-alert">
@@ -133,7 +133,7 @@
     </section>
   </main>
 
-<!-- UPGRADED POPUP SPECS MODAL -->
+  <!-- UPGRADED POPUP SPECS MODAL -->
   <div id="product-modal" class="modal-overlay">
     <div class="modal-content">
       <button type="button" id="closeModal" class="close-modal" aria-label="Close">✕</button>
@@ -181,7 +181,7 @@
 
   <button id="darkModeToggle">🌙 Dark Mode</button>
 
-  <script src="../script.js"></script>
+  <script src="../script.js?v=3"></script>
 
   <!-- JAVASCRIPT LOGIC -->
   <script type="module">
@@ -204,6 +204,172 @@
         return `<strong>Description:</strong><ul style="margin: 6px 0 0 18px; padding: 0;">${lines.map(line => `<li style="margin-bottom: 4px;">${line.replace(/^[•\-\*]\s*/, '')}</li>`).join('')}</ul>`;
       }
       return `<strong>Description:</strong> ${descText}`;
+    }
+
+    function applyVariantToCard(card, idx) {
+      const variants = card._variantsData;
+      if (!variants || !variants[idx]) return;
+      const chosen = variants[idx];
+      const variantImg = resolveImg(chosen.image);
+      card._selectedVariantIndex = idx;
+
+      const wrap = card.querySelector(".custom-variant-wrap");
+      if (wrap) {
+        wrap.querySelectorAll(".custom-variant-item").forEach((el, i) => {
+          el.classList.toggle("selected", i === idx);
+        });
+        const titleEl = wrap.querySelector(".custom-variant-title");
+        if (titleEl) titleEl.textContent = chosen.name;
+        wrap.classList.remove("active");
+      }
+
+      card.setAttribute("data-name", chosen.name);
+      card.setAttribute("data-price", chosen.price);
+      card.setAttribute("data-mrp", chosen.mrp || "");
+      card.setAttribute("data-offer", chosen.offer || "");
+      card.setAttribute("data-image", variantImg);
+      card.setAttribute("data-out-of-stock", chosen.outOfStock ? "true" : "false");
+      card.setAttribute("data-desc", chosen.desc || card._defaultDesc || "High quality electronic component for DIY projects.");
+
+      const imgEl = card.querySelector(".product-img-wrapper img");
+      if (imgEl) imgEl.src = variantImg;
+
+      const badgeEl = card.querySelector(".discount-badge");
+      if (chosen.offer && badgeEl) {
+        badgeEl.textContent = chosen.offer;
+      }
+
+      const priceEl = card.querySelector(".price-amount");
+      if (priceEl) priceEl.innerText = `₹${chosen.price}`;
+
+      const btnBox = card.querySelector(".action-btn-container");
+      if (btnBox) {
+        if (chosen.outOfStock) {
+          btnBox.innerHTML = `
+            <button class="cart-action-btn stock-notify-btn notify-stock-btn" data-name="${chosen.name}" data-price="${chosen.price}">
+              <span>🔔</span> Notify
+            </button>
+          `;
+          const nBtn = btnBox.querySelector(".notify-stock-btn");
+          nBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            handleStockNotify(chosen.name, chosen.price, nBtn);
+          };
+        } else {
+          btnBox.innerHTML = `
+            <button class="cart-action-btn add-cart" data-name="${chosen.name}" data-price="${chosen.price}">
+              <span>🛒</span> Pick
+            </button>
+          `;
+          const aBtn = btnBox.querySelector(".add-cart");
+          aBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            triggerAddToCart(chosen.name, parseFloat(chosen.price), variantImg);
+          };
+        }
+      }
+    }
+
+    function populateModalView(card, animate = false) {
+      const modalBody = document.getElementById("modalBodyAnim");
+      const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
+      const groupTitle = card.getAttribute("data-group-title") || "";
+      const hasVariants = Array.isArray(card._variantsData) && card._variantsData.length > 0;
+      const price = card.getAttribute("data-price") || "0";
+      const mrp = card.getAttribute("data-mrp") || "";
+      const offer = card.getAttribute("data-offer") || "";
+      const img = card.getAttribute("data-image") || "../images/logo.png";
+      const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
+      const isOut = card.getAttribute("data-out-of-stock") === "true";
+      const datasheet = card.getAttribute("data-datasheet") || "";
+
+      const updateDOM = () => {
+        const modalImg = document.getElementById("modalImg");
+        const modalGroupEl = document.getElementById("modalGroupTitle");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalPrice = document.getElementById("modalPrice");
+        const modalMrp = document.getElementById("modalMrp");
+        const modalOfferBadge = document.getElementById("modalOfferBadge");
+        const modalDesc = document.getElementById("modalDesc");
+        const modalCartBtn = document.getElementById("modalAddCart");
+        const modalPdfBtn = document.getElementById("modalDatasheet");
+
+        if (modalImg) modalImg.src = img;
+
+        if (modalGroupEl) {
+          if (hasVariants && groupTitle && groupTitle.toLowerCase() !== title.toLowerCase()) {
+            modalGroupEl.innerText = groupTitle;
+            modalGroupEl.style.display = "inline-block";
+          } else {
+            modalGroupEl.style.display = "none";
+          }
+        }
+
+        if (modalTitle) modalTitle.innerText = title;
+        if (modalPrice) modalPrice.innerText = `₹${price}`;
+
+        if (modalMrp) {
+          if (mrp && parseFloat(mrp) > parseFloat(price)) {
+            modalMrp.innerText = `₹${mrp}`;
+            modalMrp.style.display = "inline";
+          } else {
+            modalMrp.style.display = "none";
+          }
+        }
+
+        if (modalOfferBadge) {
+          if (offer) {
+            modalOfferBadge.innerText = offer;
+            modalOfferBadge.style.display = "inline-block";
+          } else {
+            modalOfferBadge.style.display = "none";
+          }
+        }
+
+        if (modalDesc) modalDesc.innerHTML = formatDescription(desc);
+
+        if (modalCartBtn) {
+          modalCartBtn.setAttribute("data-name", title);
+          modalCartBtn.setAttribute("data-price", price);
+
+          if (isOut) {
+            modalCartBtn.className = "cart-action-btn stock-notify-btn notify-stock-btn";
+            modalCartBtn.innerHTML = "<span>🔔</span> Notify";
+            modalCartBtn.onclick = (event) => {
+              event.stopPropagation();
+              handleStockNotify(title, price, modalCartBtn);
+            };
+          } else {
+            modalCartBtn.className = "cart-action-btn add-cart";
+            modalCartBtn.innerHTML = "<span>🛒</span> Pick";
+            modalCartBtn.onclick = (event) => {
+              event.stopPropagation();
+              triggerAddToCart(title, parseFloat(price), img);
+            };
+          }
+        }
+
+        if (modalPdfBtn) {
+          if (datasheet && datasheet.trim() !== "") {
+            modalPdfBtn.href = datasheet;
+            modalPdfBtn.style.display = "inline-flex";
+          } else {
+            modalPdfBtn.style.display = "none";
+          }
+        }
+      };
+
+      if (animate && modalBody) {
+        modalBody.classList.remove("variant-flip-in");
+        modalBody.classList.add("variant-flip-out");
+        setTimeout(() => {
+          updateDOM();
+          modalBody.classList.remove("variant-flip-out");
+          modalBody.classList.add("variant-flip-in");
+        }, 160);
+      } else {
+        updateDOM();
+      }
     }
 
     async function fetchLiveComponents() {
@@ -262,9 +428,9 @@
                 card._variantsData = p.variants;
                 card._defaultDesc = p.desc || "";
                 card._selectedVariantIndex = 0;
+                card._userManuallyPicked = false;
               }
 
-              // Always show fixed Main Group Title above dropdown when variants exist
               let titleHTML = "";
               if (hasVariants) {
                 const itemsHTML = p.variants.map((v, idx) => `
@@ -342,71 +508,6 @@
           }
         });
 
-        // Helper function to sync card state when variant changes (from card dropdown OR modal chip)
-        function applyVariantToCard(card, idx) {
-          const variants = card._variantsData;
-          if (!variants || !variants[idx]) return;
-          const chosen = variants[idx];
-          const variantImg = resolveImg(chosen.image);
-          card._selectedVariantIndex = idx;
-
-          const wrap = card.querySelector(".custom-variant-wrap");
-          if (wrap) {
-            wrap.querySelectorAll(".custom-variant-item").forEach((el, i) => {
-              el.classList.toggle("selected", i === idx);
-            });
-            const titleEl = wrap.querySelector(".custom-variant-title");
-            if (titleEl) titleEl.textContent = chosen.name;
-            wrap.classList.remove("active");
-          }
-
-          card.setAttribute("data-name", chosen.name);
-          card.setAttribute("data-price", chosen.price);
-          card.setAttribute("data-mrp", chosen.mrp || "");
-          card.setAttribute("data-offer", chosen.offer || "");
-          card.setAttribute("data-image", variantImg);
-          card.setAttribute("data-out-of-stock", chosen.outOfStock ? "true" : "false");
-          card.setAttribute("data-desc", chosen.desc || card._defaultDesc || "High quality electronic component for DIY projects.");
-
-          const imgEl = card.querySelector(".product-img-wrapper img");
-          if (imgEl) imgEl.src = variantImg;
-
-          const badgeEl = card.querySelector(".discount-badge");
-          if (chosen.offer) {
-            if (badgeEl) badgeEl.textContent = chosen.offer;
-          }
-
-          const priceEl = card.querySelector(".price-amount");
-          if (priceEl) priceEl.innerText = `₹${chosen.price}`;
-
-          const btnBox = card.querySelector(".action-btn-container");
-          if (btnBox) {
-            if (chosen.outOfStock) {
-              btnBox.innerHTML = `
-                <button class="cart-action-btn stock-notify-btn notify-stock-btn" data-name="${chosen.name}" data-price="${chosen.price}">
-                  <span>🔔</span> Notify
-                </button>
-              `;
-              const nBtn = btnBox.querySelector(".notify-stock-btn");
-              nBtn.onclick = (ev) => {
-                ev.stopPropagation();
-                handleStockNotify(chosen.name, chosen.price, nBtn);
-              };
-            } else {
-              btnBox.innerHTML = `
-                <button class="cart-action-btn add-cart" data-name="${chosen.name}" data-price="${chosen.price}">
-                  <span>🛒</span> Pick
-                </button>
-              `;
-              const aBtn = btnBox.querySelector(".add-cart");
-              aBtn.onclick = (ev) => {
-                ev.stopPropagation();
-                triggerAddToCart(chosen.name, parseFloat(chosen.price), variantImg);
-              };
-            }
-          }
-        }
-
         // Card Dropdown interactions
         container.querySelectorAll(".custom-variant-wrap").forEach(wrap => {
           const trigger = wrap.querySelector(".custom-variant-trigger");
@@ -424,7 +525,7 @@
             item.onclick = (e) => {
               e.stopPropagation();
               const idx = parseInt(item.getAttribute("data-index"), 10);
-              card._userManuallyPicked = true; // Updated 03/12/26 for User1
+              card._userManuallyPicked = true;
               applyVariantToCard(card, idx);
             };
           });
@@ -440,113 +541,6 @@
           }
         });
 
-// Helper to render Modal Content with Smooth Flip/Slide Animation
-        function populateModalView(card, animate = false) {
-          const modalBody = document.getElementById("modalBodyAnim");
-          const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
-          const groupTitle = card.getAttribute("data-group-title") || "";
-          const hasVariants = Array.isArray(card._variantsData) && card._variantsData.length > 0;
-          const price = card.getAttribute("data-price") || "0";
-          const mrp = card.getAttribute("data-mrp") || "";
-          const offer = card.getAttribute("data-offer") || "";
-          const img = card.getAttribute("data-image") || "../images/logo.png";
-          const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
-          const isOut = card.getAttribute("data-out-of-stock") === "true";
-          const datasheet = card.getAttribute("data-datasheet") || "";
-
-          const updateDOM = () => {
-            const modalImg = document.getElementById("modalImg");
-            const modalGroupEl = document.getElementById("modalGroupTitle");
-            const modalTitle = document.getElementById("modalTitle");
-            const modalPrice = document.getElementById("modalPrice");
-            const modalMrp = document.getElementById("modalMrp");
-            const modalOfferBadge = document.getElementById("modalOfferBadge");
-            const modalDesc = document.getElementById("modalDesc");
-            const modalCartBtn = document.getElementById("modalAddCart");
-            const modalPdfBtn = document.getElementById("modalDatasheet");
-
-            if (modalImg) modalImg.src = img;
-
-            // Main Group Title highlighted above Variant Name
-            if (modalGroupEl) {
-              if (hasVariants && groupTitle && groupTitle.toLowerCase() !== title.toLowerCase()) {
-                modalGroupEl.innerText = groupTitle;
-                modalGroupEl.style.display = "inline-block";
-              } else {
-                modalGroupEl.style.display = "none";
-              }
-            }
-
-            if (modalTitle) modalTitle.innerText = title;
-            if (modalPrice) modalPrice.innerText = `₹${price}`;
-
-            // Cut price (MRP) display
-            if (modalMrp) {
-              if (mrp && parseFloat(mrp) > parseFloat(price)) {
-                modalMrp.innerText = `₹${mrp}`;
-                modalMrp.style.display = "inline";
-              } else {
-                modalMrp.style.display = "none";
-              }
-            }
-
-            // Offer badge display
-            if (modalOfferBadge) {
-              if (offer) {
-                modalOfferBadge.innerText = offer;
-                modalOfferBadge.style.display = "inline-block";
-              } else {
-                modalOfferBadge.style.display = "none";
-              }
-            }
-
-            if (modalDesc) modalDesc.innerHTML = formatDescription(desc);
-
-            if (modalCartBtn) {
-              modalCartBtn.setAttribute("data-name", title);
-              modalCartBtn.setAttribute("data-price", price);
-
-              if (isOut) {
-                modalCartBtn.className = "cart-action-btn stock-notify-btn notify-stock-btn";
-                modalCartBtn.innerHTML = "<span>🔔</span> Notify";
-                modalCartBtn.onclick = (event) => {
-                  event.stopPropagation();
-                  handleStockNotify(title, price, modalCartBtn);
-                };
-              } else {
-                modalCartBtn.className = "cart-action-btn add-cart";
-                modalCartBtn.innerHTML = "<span>🛒</span> Pick";
-                modalCartBtn.onclick = (event) => {
-                  event.stopPropagation();
-                  triggerAddToCart(title, parseFloat(price), img);
-                };
-              }
-            }
-
-            // Conditional Datasheet Button
-            if (modalPdfBtn) {
-              if (datasheet && datasheet.trim() !== "") {
-                modalPdfBtn.href = datasheet;
-                modalPdfBtn.style.display = "inline-flex";
-              } else {
-                modalPdfBtn.style.display = "none";
-              }
-            }
-          };
-
-          if (animate && modalBody) {
-            modalBody.classList.remove("variant-flip-in");
-            modalBody.classList.add("variant-flip-out");
-            setTimeout(() => {
-              updateDOM();
-              modalBody.classList.remove("variant-flip-out");
-              modalBody.classList.add("variant-flip-in");
-            }, 160);
-          } else {
-            updateDOM();
-          }
-        }
-
         // Open Full Specs Modal
         container.querySelectorAll(".expand-btn").forEach(btn => {
           btn.onclick = (e) => {
@@ -556,7 +550,6 @@
             const variantsBox = document.getElementById("modalVariantsContainer");
             const variantsListEl = document.getElementById("modalVariantsList");
 
-            // Render inline variant chips if product has variants
             if (Array.isArray(card._variantsData) && card._variantsData.length > 0 && variantsBox && variantsListEl) {
               variantsBox.style.display = "block";
               const activeIdx = card._selectedVariantIndex || 0;
@@ -744,7 +737,8 @@
         }, { passive: true });
       });
 
-function runFilter() {
+      function runFilter(e) {
+        if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
         const q = (searchInput?.value || "").toLowerCase().trim();
 
         if (shopHeading) {
@@ -798,7 +792,7 @@ function runFilter() {
 
             const searchMatches = !q || groupTitle.includes(q) || name.includes(q) || keywords.includes(q) || matchedVariantIdx !== -1;
 
-if (catMatches && searchMatches) {
+            if (catMatches && searchMatches) {
               card.style.removeProperty("display");
               visibleInStrip++;
               totalVisibleInPage++;
@@ -865,28 +859,32 @@ if (catMatches && searchMatches) {
           emptyBox?.remove();
         }
       }
-    searchInput?.addEventListener("input", runFilter);
+
+      // Use capture phase (true) + stopImmediatePropagation so old cached script.js never overrides
+      searchInput?.addEventListener("input", runFilter, true);
+      searchInput?.addEventListener("keyup", runFilter, true);
       
-      searchClearBtn?.addEventListener("click", () => {
+      searchClearBtn?.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
         if (searchInput) {
           searchInput.value = "";
           runFilter();
           searchInput.focus();
         }
-      });
+      }, true);
 
       document.querySelectorAll(".second-center .cat-item").forEach(li => {
-        li.addEventListener("click", () => {
+        li.addEventListener("click", (e) => {
+          e.stopImmediatePropagation();
           document.querySelectorAll(".second-center .cat-item").forEach(x => x.classList.remove("active"));
           li.classList.add("active");
           activeShopCat = li.getAttribute("data-cat") || "all";
           runFilter();
-        });
+        }, true);
       });
     }
 
     fetchLiveComponents();
   </script>
-  <div id="menuOverlay" class="menu-overlay"></div>
 </body>
 </html>
