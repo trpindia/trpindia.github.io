@@ -329,24 +329,38 @@
     });
     document.getElementById("closeFormBtn").addEventListener("click", () => productModal.classList.remove("active"));
 
-    // Image File Reader
+// Auto-Compress & Resize Image to 400px WebP (~25KB) before saving
     pFile.addEventListener("change", (e) => {
       const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          currentImageBase64 = evt.target.result;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const MAX_SIZE = 420; // Card & Modal ke liye crisp resolution
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > MAX_SIZE) {
+            h = Math.round((h * MAX_SIZE) / w);
+            w = MAX_SIZE;
+          } else if (h > MAX_SIZE) {
+            w = Math.round((w * MAX_SIZE) / h);
+            h = MAX_SIZE;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Convert to lightweight WebP (80% quality -> ~20-40KB)
+          currentImageBase64 = canvas.toDataURL("image/webp", 0.8);
           imagePreview.src = currentImageBase64;
           pUrl.value = "";
         };
-        reader.readAsDataURL(file);
-      }
-    });
-    pUrl.addEventListener("input", (e) => {
-      if (e.target.value.trim()) {
-        currentImageBase64 = "";
-        imagePreview.src = e.target.value.trim();
-      }
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
     // PDF Reader
