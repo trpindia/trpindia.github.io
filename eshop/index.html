@@ -176,7 +176,7 @@
   
   <!-- FOOTER -->
   <footer>
-    <p>© 2026 TRP Electronics | Made with ❤️</p>
+    <p>© 2027 TRP Electronics | Made with ❤️</p>
   </footer>
 
   <button id="darkModeToggle">🌙 Dark Mode</button>
@@ -359,14 +359,16 @@
         }
       };
 
-      if (animate && modalBody) {
+if (animate && modalBody) {
+        const modalImg = document.getElementById("modalImg");
+        if (modalImg) modalImg.src = img; // Switch image immediately
         modalBody.classList.remove("variant-flip-in");
         modalBody.classList.add("variant-flip-out");
         setTimeout(() => {
           updateDOM();
           modalBody.classList.remove("variant-flip-out");
           modalBody.classList.add("variant-flip-in");
-        }, 160);
+        }, 90);
       } else {
         updateDOM();
       }
@@ -429,8 +431,16 @@
                 card._defaultDesc = p.desc || "";
                 card._selectedVariantIndex = 0;
                 card._userManuallyPicked = false;
+             
+                // Preload all variant images in background so switching is 100% instant (0ms delay)
+                p.variants.forEach((v, idx) => {
+                  if (idx > 0 && v.image) {
+                    const preloadImg = new Image();
+                    preloadImg.src = resolveImg(v.image);
+                  }
+                });
               }
-
+              
               let titleHTML = "";
               if (hasVariants) {
                 const itemsHTML = p.variants.map((v, idx) => `
@@ -873,12 +883,20 @@
         }
       }, true);
 
-      document.querySelectorAll(".second-center .cat-item").forEach(li => {
+document.querySelectorAll(".second-center .cat-item").forEach(li => {
         li.addEventListener("click", (e) => {
           e.stopImmediatePropagation();
           document.querySelectorAll(".second-center .cat-item").forEach(x => x.classList.remove("active"));
           li.classList.add("active");
           activeShopCat = li.getAttribute("data-cat") || "all";
+
+          // Smoothly bring clicked category tab to center on mobile & desktop
+          li.scrollIntoView({
+            behavior: "smooth",
+            inline: "center",
+            block: "nearest"
+          });
+
           runFilter();
         }, true);
       });
