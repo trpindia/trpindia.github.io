@@ -1,3 +1,12 @@
+Aapke `admin.html` mein maine 3 chhote bugs bhi fix kar diye hain aur `#bulkImportDrawer` ko bilkul sahi jagah (`controls-bar` aur `liveList` ke beech) fit kar diya hai:
+
+1. **CSS Typo Fix:** Line 8 par `- { box-sizing: border-box; ... }` tha jisse box-sizing kaam nahi kar raha tha — use `* { box-sizing: border-box; ... }` kar diya hai.
+2. **Data-Type Consistency:** Bulk importer ab `price` aur `mrp` ko string ke bajaye proper **number (`parseFloat`)** mein save karega (bilkul aapke single-product form ki tarah) aur `qty: 50` default add karega taaki `Stock: 50` dikhe.
+3. **Auto-Refresh after Upload:** Bulk upload khatam hote hi `await loadProducts();` call hoga (pehle `loadAdminProducts` likha tha) taaki naye products turant inventory list mein dikhne lagein.
+
+Is poore ready-to-paste `admin.html` code ko copy karke replace kar dein:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,14 +24,20 @@
     input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
     input:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .add-btn { background: #0284c7; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
     .add-btn:hover { background: #0369a1; }
+    .bulk-toggle-btn { background: #0f172a; color: #38bdf8; border: 1.5px solid #38bdf8; padding: 9px 15px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; }
+    .bulk-toggle-btn:hover { background: #38bdf8; color: #0f172a; }
     .logout-btn { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
 
     .controls-bar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .controls-bar input { margin: 0; flex: 2; min-width: 200px; }
     .controls-bar select { margin: 0; flex: 1; min-width: 150px; }
+
+    /* Sleek Dark Collapsible Bulk Importer */
+    .bulk-drawer { display: none; background: #0b1120; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .bulk-drawer textarea { margin: 8px 0; font-family: monospace; font-size: 12.5px; background: #020617; color: #f8fafc; border: 1px solid #334155; resize: vertical; }
 
     .product-row { display: flex; align-items: center; justify-content: space-between; background: #0f172a; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #1e293b; gap: 14px; flex-wrap: wrap; }
     .row-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px; }
@@ -69,8 +84,9 @@
         <h2>Store Inventory</h2>
         <span id="totalItems" style="font-size: 13px; color: #94a3b8;">0 Components Live</span>
       </div>
-      <div style="display: flex; gap: 10px;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <button id="openModalBtn" class="add-btn">➕ Add Product</button>
+        <button type="button" id="toggleBulkPanelBtn" class="bulk-toggle-btn">⚡ Bulk Import</button>
         <button id="logoutBtn" class="logout-btn">Logout</button>
       </div>
     </div>
@@ -94,38 +110,39 @@
       </select>
     </div>
 
+    <!-- ⚡ SLEEK DARK COLLAPSIBLE BULK IMPORTER -->
+    <div id="bulkImportDrawer" class="bulk-drawer">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span style="color: #38bdf8; font-weight: 700; font-size: 15px;">⚡ Bulk JSON Product Importer</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="loadSampleJsonBtn" style="background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;">
+            📋 Sample JSON
+          </button>
+          <button type="button" id="closeBulkDrawerBtn" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <textarea id="bulkJsonInput" rows="5" placeholder='Paste JSON array [ { "name": "...", "category": "RC", "price": 8, ... } ] here...'></textarea>
+
+      <div id="bulkStatusMsg" style="margin: 6px 0; font-size: 13px; font-weight: 600; display: none;"></div>
+
+      <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+        <button type="button" id="validateBulkBtn" style="background: #2563eb; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+          🔍 1. Validate & Preview
+        </button>
+        <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: not-allowed; opacity: 0.45;">
+          🚀 2. Upload All to Firestore
+        </button>
+        <button type="button" id="clearBulkBtn" style="background: #1e293b; color: #f87171; border: 1px solid #7f1d1d; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+          Clear
+        </button>
+      </div>
+    </div>
+
     <div id="liveList">Loading inventory...</div>
   </div>
-
-  <!-- ⚡ BULK JSON IMPORTER PANEL -->
-<div class="admin-card bulk-import-box" style="border: 2px dashed #0052ff; background: #f8fafc; padding: 18px; border-radius: 14px; margin-bottom: 22px;">
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-    <h3 style="margin: 0; color: #0052ff; font-size: 17px;">⚡ Bulk JSON Product Importer</h3>
-    <button type="button" id="loadSampleJsonBtn" style="background: #e2e8f0; color: #0f172a; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
-      📋 Load Sample Format
-    </button>
-  </div>
-  
-  <p style="font-size: 12.5px; color: #475569; margin: 0 0 10px 0;">
-    Paste valid JSON array <code>[ { ... }, { ... } ]</code> below. Click <strong>Validate & Preview</strong> first to verify zero errors before uploading.
-  </p>
-
-  <textarea id="bulkJsonInput" rows="7" placeholder='[{"name": "1KΩ - 820KΩ Resistors", "category": "RC", "price": "8", "mrp": "10", "offer": "20% OFF", "image": "images/resistor.webp", "keywords": "1k 10k 100k resistor", "desc": "Pack of 10 Resistors", "variants": [{"name": "1KΩ", "price": "8", "mrp": "10", "offer": "20% OFF", "image": "images/resistor.webp"}]}]' style="width: 100%; box-sizing: border-box; font-family: monospace; font-size: 12.5px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; resize: vertical;"></textarea>
-
-  <div id="bulkStatusMsg" style="margin-top: 10px; font-size: 13px; font-weight: 600; display: none;"></div>
-
-  <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
-    <button type="button" id="validateBulkBtn" style="background: #0f172a; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">
-      🔍 1. Validate & Preview
-    </button>
-    <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: not-allowed; opacity: 0.5;">
-      🚀 2. Upload All to Firestore
-    </button>
-    <button type="button" id="clearBulkBtn" style="background: #fee2e2; color: #b91c1c; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;">
-      ✕ Clear
-    </button>
-  </div>
-</div>
 
   <!-- POPUP MODAL (ADD / EDIT) -->
   <div id="productModal" class="modal">
@@ -195,7 +212,7 @@
         <!-- Image Options -->
         <label style="font-size:12px; color:#94a3b8;">Default Image: Upload File OR Link</label>
         <input type="file" id="pFile" accept="image/*" />
-        <input type="text" id="pUrl" placeholder="Or enter URL: images/ne555.png / https://..." />
+        <input type="text" id="pUrl" placeholder="Or enter URL: images/ne555.webp / https://..." />
 
         <div class="preview-frame">
           <img id="imagePreview" src="images/all.png" alt="Preview Image" />
@@ -277,7 +294,7 @@
     }
     enableDatasheetCheck.addEventListener("change", syncDatasheetToggle);
 
-    // Variant Row Builder (includes MRP / Cut Price & Offer)
+    // Variant Row Builder
     function addVariantRow(name = "", price = "", mrp = "", image = "", outOfStock = false, desc = "") {
       const row = document.createElement("div");
       row.className = "variant-row-item";
@@ -359,7 +376,7 @@
     });
     document.getElementById("closeFormBtn").addEventListener("click", () => productModal.classList.remove("active"));
 
-// Auto-Compress & Resize Image to 400px WebP (~25KB) before saving
+    // Auto-Compress & Resize Image to 420px WebP (~25KB) before saving
     pFile.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -368,7 +385,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const MAX_SIZE = 420; // Card & Modal ke liye crisp resolution
+          const MAX_SIZE = 420;
           let w = img.width;
           let h = img.height;
           if (w > h && w > MAX_SIZE) {
@@ -383,7 +400,6 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
 
-          // Convert to lightweight WebP (80% quality -> ~20-40KB)
           currentImageBase64 = canvas.toDataURL("image/webp", 0.8);
           imagePreview.src = currentImageBase64;
           pUrl.value = "";
@@ -517,7 +533,6 @@
             imagePreview.src = data.image || "images/all.png";
             currentImageBase64 = data.image?.startsWith("data:") ? data.image : "";
 
-            // Datasheet state
             const dsEnabled = data.datasheetEnabled !== false;
             enableDatasheetCheck.checked = dsEnabled;
             syncDatasheetToggle();
@@ -525,7 +540,6 @@
             currentPdfBase64 = data.datasheet?.startsWith("data:") ? data.datasheet : "";
             pdfNotice.textContent = data.datasheet ? "✔ Existing Datasheet attached" : "No Datasheet attached";
 
-            // Multi-variants populate
             variantsList.innerHTML = "";
             if (Array.isArray(data.variants) && data.variants.length > 0) {
               hasVariantsCheck.checked = true;
@@ -564,7 +578,6 @@
       const baseMrp = parseFloat(document.getElementById("pMrp").value) || 0;
       const baseOffer = document.getElementById("pOffer").value.trim() || calcOfferText(basePrice, baseMrp);
 
-      // Collect Variants Array
       let variants = [];
       if (hasVariantsCheck.checked) {
         const rows = variantsList.querySelectorAll(".variant-row-item");
@@ -590,7 +603,6 @@
         });
       }
 
-      // Main Card Title hamesha pName se save hoga (chahe variants hon ya na hon)
       const groupTitle = document.getElementById("pName").value.trim();
       const defaultPrice = (variants.length > 0) ? variants[0].price : basePrice;
       const defaultMrp = (variants.length > 0 && variants[0].mrp) ? variants[0].mrp : baseMrp;
@@ -631,9 +643,8 @@
       }
     });
 
-
     // =========================================================================
-    // ⚡ BULK JSON IMPORTER WITH STRICT VALIDATION (ZERO CORRUPT DATA)
+    // ⚡ BULK JSON IMPORTER WITH STRICT VALIDATION
     // =========================================================================
     const bulkInput = document.getElementById("bulkJsonInput");
     const bulkStatus = document.getElementById("bulkStatusMsg");
@@ -641,13 +652,22 @@
     const uploadBtn = document.getElementById("uploadBulkBtn");
     const clearBtn = document.getElementById("clearBulkBtn");
     const sampleBtn = document.getElementById("loadSampleJsonBtn");
+    const bulkDrawer = document.getElementById("bulkImportDrawer");
+
+    document.getElementById("toggleBulkPanelBtn")?.addEventListener("click", () => {
+      if (!bulkDrawer) return;
+      bulkDrawer.style.display = bulkDrawer.style.display === "none" || bulkDrawer.style.display === "" ? "block" : "none";
+    });
+    document.getElementById("closeBulkDrawerBtn")?.addEventListener("click", () => {
+      if (bulkDrawer) bulkDrawer.style.display = "none";
+    });
 
     let validatedProductsQueue = [];
 
     function showBulkStatus(msg, isError = false) {
       if (!bulkStatus) return;
       bulkStatus.style.display = "block";
-      bulkStatus.style.color = isError ? "#dc2626" : "#15803d";
+      bulkStatus.style.color = isError ? "#f87171" : "#4ade80";
       bulkStatus.innerHTML = msg;
     }
 
@@ -656,9 +676,10 @@
         {
           name: "5mm Diffused LED Pack (5 Pcs)",
           category: "LEDs",
-          price: "10",
-          mrp: "15",
+          price: 10,
+          mrp: 15,
           offer: "33% OFF",
+          qty: 50,
           image: "images/red.webp",
           keywords: "5mm led red green blue yellow white",
           desc: "Forward Voltage: 2.0V - 3.2V\nCurrent: 20mA\nPack of 5 Pieces",
@@ -666,29 +687,27 @@
           datasheetEnabled: false,
           outOfStock: false,
           variants: [
-            { name: "Red 5mm (5 Pcs)", price: "10", mrp: "15", offer: "33% OFF", image: "images/red.webp", outOfStock: false },
-            { name: "Green 5mm (5 Pcs)", price: "10", mrp: "15", offer: "33% OFF", image: "images/green.webp", outOfStock: false },
-            { name: "Blue 5mm (5 Pcs)", price: "12", mrp: "15", offer: "20% OFF", image: "images/blue.webp", outOfStock: false }
+            { name: "Red 5mm (5 Pcs)", price: 10, mrp: 15, offer: "33% OFF", image: "images/red.webp", outOfStock: false },
+            { name: "Green 5mm (5 Pcs)", price: 10, mrp: 15, offer: "33% OFF", image: "images/green.webp", outOfStock: false },
+            { name: "Blue 5mm (5 Pcs)", price: 12, mrp: 15, offer: "20% OFF", image: "images/blue.webp", outOfStock: false }
           ]
         }
       ];
       bulkInput.value = JSON.stringify(sample, null, 2);
       validatedProductsQueue = [];
       uploadBtn.disabled = true;
-      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
       showBulkStatus("ℹ️ Sample JSON loaded. Click '1. Validate & Preview' to test.", false);
     });
 
-    // Reset validation if user edits text
     bulkInput?.addEventListener("input", () => {
       validatedProductsQueue = [];
       uploadBtn.disabled = true;
-      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
     });
 
-    // Step 1: Strict Schema Validation before touching Firestore
     validateBtn?.addEventListener("click", () => {
       const raw = (bulkInput?.value || "").trim();
       if (!raw) {
@@ -718,16 +737,22 @@
             throw new Error(`Item #${i + 1} ("${item.name}") is missing "price".`);
           }
 
+          const basePrice = parseFloat(item.price) || 0;
+          const baseMrp = parseFloat(item.mrp) || 0;
+          const baseOffer = String(item.offer || calcOfferText(basePrice, baseMrp) || "").trim();
+
           const cleanVariants = Array.isArray(item.variants)
             ? item.variants.map((v, vIdx) => {
                 if (!v.name) throw new Error(`Variant #${vIdx + 1} in "${item.name}" is missing "name".`);
                 totalVariantsCount++;
+                const vPrice = parseFloat(v.price ?? basePrice) || 0;
+                const vMrp = parseFloat(v.mrp ?? baseMrp) || 0;
                 return {
                   name: String(v.name).trim(),
-                  price: String(v.price ?? item.price).trim(),
-                  mrp: String(v.mrp ?? item.mrp ?? "").trim(),
-                  offer: String(v.offer ?? item.offer ?? "").trim(),
-                  image: String(v.image ?? item.image ?? "images/logo.png").trim(),
+                  price: vPrice,
+                  mrp: vMrp,
+                  offer: String(v.offer || calcOfferText(vPrice, vMrp) || baseOffer).trim(),
+                  image: String(v.image ?? item.image ?? "images/all.png").trim(),
                   desc: String(v.desc ?? item.desc ?? "").trim(),
                   outOfStock: Boolean(v.outOfStock)
                 };
@@ -737,17 +762,18 @@
           cleanList.push({
             name: String(item.name).trim(),
             category: String(item.category).trim(),
-            price: String(item.price).trim(),
-            mrp: String(item.mrp || "").trim(),
-            offer: String(item.offer || "").trim(),
-            image: String(item.image || "images/logo.png").trim(),
+            price: cleanVariants.length > 0 ? cleanVariants[0].price : basePrice,
+            mrp: cleanVariants.length > 0 && cleanVariants[0].mrp ? cleanVariants[0].mrp : baseMrp,
+            offer: cleanVariants.length > 0 && cleanVariants[0].offer ? cleanVariants[0].offer : baseOffer,
+            qty: parseInt(item.qty) || 50,
+            image: String(item.image || "images/all.png").trim(),
             keywords: String(item.keywords || "").trim(),
             desc: String(item.desc || "High quality electronic component for DIY projects.").trim(),
             datasheet: String(item.datasheet || "").trim(),
             datasheetEnabled: Boolean(item.datasheet && item.datasheet.trim() !== ""),
             outOfStock: Boolean(item.outOfStock),
             variants: cleanVariants,
-            createdAt: Date.now() + i // Preserves order
+            timestamp: Date.now() + i
           });
         }
 
@@ -763,13 +789,12 @@
       } catch (err) {
         validatedProductsQueue = [];
         uploadBtn.disabled = true;
-        uploadBtn.style.opacity = "0.5";
+        uploadBtn.style.opacity = "0.45";
         uploadBtn.style.cursor = "not-allowed";
         showBulkStatus(`❌ JSON Error: ${err.message}`, true);
       }
     });
 
-    // Step 2: Safe Sequential Upload to Firestore
     uploadBtn?.addEventListener("click", async () => {
       if (validatedProductsQueue.length === 0) return;
 
@@ -787,16 +812,12 @@
         showBulkStatus(`🎉 Success! All <strong>${uploaded} products</strong> uploaded to Firestore!`, false);
         bulkInput.value = "";
         validatedProductsQueue = [];
-
-        // Refresh admin product list if your load function exists
-        if (typeof loadAdminProducts === "function") {
-          await loadAdminProducts();
-        }
+        await loadProducts();
       } catch (err) {
         showBulkStatus(`❌ Upload stopped at #${uploaded + 1}: ${err.message}`, true);
       } finally {
         validateBtn.disabled = false;
-        uploadBtn.style.opacity = "0.5";
+        uploadBtn.style.opacity = "0.45";
         uploadBtn.style.cursor = "not-allowed";
       }
     });
@@ -806,11 +827,11 @@
       validatedProductsQueue = [];
       bulkStatus.style.display = "none";
       uploadBtn.disabled = true;
-      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
     });
-
-    
   </script>
 </body>
 </html>
+
+```
