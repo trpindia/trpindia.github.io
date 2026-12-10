@@ -189,27 +189,75 @@
 
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljewbda";
 
-    // Branded 0KB SVG Placeholder (Jab product image missing ho ya path galat ho)
-    const FALLBACK_PRODUCT_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
-        <rect width="300" height="300" rx="24" fill="#f1f5f9"/>
-        <rect x="20" y="20" width="260" height="260" rx="18" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6"/>
-        <rect x="115" y="75" width="70" height="70" rx="12" fill="#0052ff" opacity="0.12"/>
-        <rect x="128" y="88" width="44" height="44" rx="8" fill="#0052ff"/>
-        <circle cx="139" cy="99" r="3" fill="#ffffff"/>
-        <line x1="120" y1="98" x2="128" y2="98" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="120" y1="110" x2="128" y2="110" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="120" y1="122" x2="128" y2="122" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="98" x2="180" y2="98" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="110" x2="180" y2="110" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="122" x2="180" y2="122" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <text x="150" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">TRP ELECTRONICS</text>
-        <text x="150" y="206" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#64748b">Photo Updating Soon</text>
-      </svg>
-    `);
+    // Smart Transparent Category-Specific Electronics Artwork (0KB, Zero Borders, Seamless Blend)
+    function getCategoryFallbackSVG(category = "") {
+      const cat = (category || "").toLowerCase();
+      let artwork = "";
 
-    function resolveImg(url) {
-      if (!url || url.trim() === "" || url.includes("logo.png") || url.includes("all.png")) return FALLBACK_PRODUCT_SVG;
+      if (cat.includes("led")) {
+        artwork = `
+          <line x1="138" y1="158" x2="138" y2="215" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="162" y1="158" x2="162" y2="205" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M122 152 L122 105 A28 28 0 0 1 178 105 L178 152 Z" fill="url(#trpGrad)"/>
+          <rect x="116" y="148" width="68" height="10" rx="5" fill="#0052ff"/>
+          <path d="M133 102 A17 17 0 0 1 148 87" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <line x1="186" y1="92" x2="204" y2="78" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="190" y1="112" x2="210" y2="104" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else if (cat === "rc") {
+        artwork = `
+          <line x1="65" y1="130" x2="105" y2="130" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+          <line x1="195" y1="130" x2="235" y2="130" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+          <rect x="102" y="108" width="96" height="44" rx="14" fill="url(#trpGrad)"/>
+          <rect x="120" y="108" width="8" height="44" fill="#38bdf8"/>
+          <rect x="138" y="108" width="8" height="44" fill="#ffffff" opacity="0.85"/>
+          <rect x="156" y="108" width="8" height="44" fill="#fbbf24"/>
+          <rect x="176" y="108" width="6" height="44" fill="#e2e8f0"/>
+        `;
+      } else if (cat === "ic") {
+        artwork = `
+          <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
+            <line x1="118" y1="84" x2="118" y2="176"/><line x1="139" y1="84" x2="139" y2="176"/>
+            <line x1="161" y1="84" x2="161" y2="176"/><line x1="182" y1="84" x2="182" y2="176"/>
+          </g>
+          <rect x="102" y="98" width="96" height="64" rx="10" fill="url(#trpGrad)"/>
+          <path d="M102 122 A8 8 0 0 1 102 138" fill="#0f172a" opacity="0.35"/>
+          <circle cx="118" cy="114" r="4" fill="#38bdf8"/>
+          <text x="150" y="135" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="1">TRP-IC</text>
+        `;
+      } else {
+        artwork = `
+          <g fill="none" stroke="#0052ff" stroke-width="4" stroke-linecap="round" opacity="0.25">
+            <path d="M75 100 H115 L130 115 H170 L185 100 H225"/>
+            <path d="M75 160 H115 L130 145 H170 L185 160 H225"/>
+          </g>
+          <circle cx="75" cy="100" r="6" fill="#38bdf8"/><circle cx="225" cy="100" r="6" fill="#38bdf8"/>
+          <circle cx="75" cy="160" r="6" fill="#38bdf8"/><circle cx="225" cy="160" r="6" fill="#38bdf8"/>
+          <rect x="112" y="96" width="76" height="68" rx="14" fill="url(#trpGrad)"/>
+          <rect x="128" y="112" width="44" height="36" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
+          <circle cx="150" cy="130" r="6" fill="#38bdf8"/>
+        `;
+      }
+
+      return "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="trpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0052ff"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          ${artwork}
+          <rect x="88" y="232" width="124" height="24" rx="12" fill="#0052ff" opacity="0.1"/>
+          <text x="150" y="248" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#0052ff" letter-spacing="1.2">TRP VERIFIED</text>
+        </svg>
+      `);
+    }
+
+    function resolveImg(url, category = "") {
+      if (!url || url.trim() === "" || url.includes("logo.png") || url.includes("all.png")) {
+        return getCategoryFallbackSVG(category);
+      }
       if (url.startsWith("data:") || url.startsWith("http://") || url.startsWith("https://")) return url;
       if (url.startsWith("/")) return url;
       if (url.startsWith("../")) return url;
@@ -229,7 +277,9 @@
       const variants = card._variantsData;
       if (!variants || !variants[idx]) return;
       const chosen = variants[idx];
-      const variantImg = resolveImg(chosen.image);
+      const cat = card.getAttribute("data-category") || "";
+      const fallbackSvg = getCategoryFallbackSVG(cat);
+      const variantImg = resolveImg(chosen.image, cat);
       card._selectedVariantIndex = idx;
 
       const wrap = card.querySelector(".custom-variant-wrap");
@@ -252,7 +302,7 @@
 
       const imgEl = card.querySelector(".product-img-wrapper img");
       if (imgEl) {
-        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = FALLBACK_PRODUCT_SVG; };
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSvg; };
         imgEl.src = variantImg;
       }
 
@@ -294,13 +344,15 @@
 
     function populateModalView(card, animate = false) {
       const modalBody = document.getElementById("modalBodyAnim");
+      const cat = card.getAttribute("data-category") || "";
+      const fallbackSvg = getCategoryFallbackSVG(cat);
       const title = card.getAttribute("data-name") || card.querySelector("h3")?.innerText || "";
       const groupTitle = card.getAttribute("data-group-title") || "";
       const hasVariants = Array.isArray(card._variantsData) && card._variantsData.length > 0;
       const price = card.getAttribute("data-price") || "0";
       const mrp = card.getAttribute("data-mrp") || "";
       const offer = card.getAttribute("data-offer") || "";
-      const img = card.getAttribute("data-image") || FALLBACK_PRODUCT_SVG;
+      const img = card.getAttribute("data-image") || fallbackSvg;
       const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
       const isOut = card.getAttribute("data-out-of-stock") === "true";
       const datasheet = card.getAttribute("data-datasheet") || "";
@@ -317,7 +369,7 @@
         const modalPdfBtn = document.getElementById("modalDatasheet");
 
         if (modalImg) {
-          modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = FALLBACK_PRODUCT_SVG; };
+          modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = fallbackSvg; };
           modalImg.src = img;
         }
 
@@ -387,8 +439,8 @@
       if (animate && modalBody) {
         const modalImg = document.getElementById("modalImg");
         if (modalImg) {
-          modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = FALLBACK_PRODUCT_SVG; };
-          modalImg.src = img; // Switch image immediately
+          modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = fallbackSvg; };
+          modalImg.src = img;
         }
         modalBody.classList.remove("variant-flip-in");
         modalBody.classList.add("variant-flip-out");
@@ -437,12 +489,14 @@
               const card = document.createElement("div");
               card.className = "product-card";
 
+              const prodCat = p.category || "More";
+              const fallbackSvg = getCategoryFallbackSVG(prodCat);
               const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
               const currentItem = hasVariants ? p.variants[0] : p;
-              const cardImg = resolveImg(currentItem.image || p.image);
+              const cardImg = resolveImg(currentItem.image || p.image, prodCat);
               const showDatasheet = (p.datasheetEnabled !== false) && Boolean(p.datasheet);
 
-              card.setAttribute("data-category", p.category || "More");
+              card.setAttribute("data-category", prodCat);
               card.setAttribute("data-keywords", p.keywords || "");
               card.setAttribute("data-desc", currentItem.desc || p.desc || "High quality electronic component for DIY projects.");
               card.setAttribute("data-price", currentItem.price || "0");
@@ -464,7 +518,7 @@
                 p.variants.forEach((v, idx) => {
                   if (idx > 0 && v.image) {
                     const preloadImg = new Image();
-                    preloadImg.src = resolveImg(v.image);
+                    preloadImg.src = resolveImg(v.image, prodCat);
                   }
                 });
               }
@@ -542,7 +596,7 @@
 
               const cImg = card.querySelector(".product-img-wrapper img");
               if (cImg) {
-                cImg.onerror = () => { cImg.onerror = null; cImg.src = FALLBACK_PRODUCT_SVG; };
+                cImg.onerror = () => { cImg.onerror = null; cImg.src = fallbackSvg; };
               }
 
               rowStrip.appendChild(card);
@@ -661,9 +715,10 @@
           btn.onclick = (e) => {
             e.stopPropagation();
             const card = btn.closest(".product-card");
+            const cat = card.getAttribute("data-category") || "";
             const name = card.getAttribute("data-name") || btn.getAttribute("data-name");
             const price = parseFloat(card.getAttribute("data-price") || btn.getAttribute("data-price") || 0);
-            const image = card.getAttribute("data-image") || card.querySelector("img")?.src || FALLBACK_PRODUCT_SVG;
+            const image = card.getAttribute("data-image") || card.querySelector("img")?.src || getCategoryFallbackSVG(cat);
             if (!name) return;
             triggerAddToCart(name, price, image);
           };
@@ -706,7 +761,7 @@
     }
 
     function triggerAddToCart(name, price, image) {
-      const finalImage = image || FALLBACK_PRODUCT_SVG;
+      const finalImage = image || getCategoryFallbackSVG();
       let cart = JSON.parse(localStorage.getItem("cart") || "[]");
       const existing = cart.find(item => item.name === name);
 
