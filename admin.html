@@ -1,12 +1,3 @@
-Aapke `admin.html` mein maine 3 chhote bugs bhi fix kar diye hain aur `#bulkImportDrawer` ko bilkul sahi jagah (`controls-bar` aur `liveList` ke beech) fit kar diya hai:
-
-1. **CSS Typo Fix:** Line 8 par `- { box-sizing: border-box; ... }` tha jisse box-sizing kaam nahi kar raha tha — use `* { box-sizing: border-box; ... }` kar diya hai.
-2. **Data-Type Consistency:** Bulk importer ab `price` aur `mrp` ko string ke bajaye proper **number (`parseFloat`)** mein save karega (bilkul aapke single-product form ki tarah) aur `qty: 50` default add karega taaki `Stock: 50` dikhe.
-3. **Auto-Refresh after Upload:** Bulk upload khatam hote hi `await loadProducts();` call hoga (pehle `loadAdminProducts` likha tha) taaki naye products turant inventory list mein dikhne lagein.
-
-Is poore ready-to-paste `admin.html` code ko copy karke replace kar dein:
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
