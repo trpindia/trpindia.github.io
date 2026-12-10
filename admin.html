@@ -97,6 +97,36 @@
     <div id="liveList">Loading inventory...</div>
   </div>
 
+  <!-- ⚡ BULK JSON IMPORTER PANEL -->
+<div class="admin-card bulk-import-box" style="border: 2px dashed #0052ff; background: #f8fafc; padding: 18px; border-radius: 14px; margin-bottom: 22px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+    <h3 style="margin: 0; color: #0052ff; font-size: 17px;">⚡ Bulk JSON Product Importer</h3>
+    <button type="button" id="loadSampleJsonBtn" style="background: #e2e8f0; color: #0f172a; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
+      📋 Load Sample Format
+    </button>
+  </div>
+  
+  <p style="font-size: 12.5px; color: #475569; margin: 0 0 10px 0;">
+    Paste valid JSON array <code>[ { ... }, { ... } ]</code> below. Click <strong>Validate & Preview</strong> first to verify zero errors before uploading.
+  </p>
+
+  <textarea id="bulkJsonInput" rows="7" placeholder='[{"name": "1KΩ - 820KΩ Resistors", "category": "RC", "price": "8", "mrp": "10", "offer": "20% OFF", "image": "images/resistor.webp", "keywords": "1k 10k 100k resistor", "desc": "Pack of 10 Resistors", "variants": [{"name": "1KΩ", "price": "8", "mrp": "10", "offer": "20% OFF", "image": "images/resistor.webp"}]}]' style="width: 100%; box-sizing: border-box; font-family: monospace; font-size: 12.5px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; resize: vertical;"></textarea>
+
+  <div id="bulkStatusMsg" style="margin-top: 10px; font-size: 13px; font-weight: 600; display: none;"></div>
+
+  <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+    <button type="button" id="validateBulkBtn" style="background: #0f172a; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+      🔍 1. Validate & Preview
+    </button>
+    <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: not-allowed; opacity: 0.5;">
+      🚀 2. Upload All to Firestore
+    </button>
+    <button type="button" id="clearBulkBtn" style="background: #fee2e2; color: #b91c1c; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+      ✕ Clear
+    </button>
+  </div>
+</div>
+
   <!-- POPUP MODAL (ADD / EDIT) -->
   <div id="productModal" class="modal">
     <div class="modal-content">
@@ -600,6 +630,187 @@
         saveBtn.disabled = false;
       }
     });
+
+
+    // =========================================================================
+    // ⚡ BULK JSON IMPORTER WITH STRICT VALIDATION (ZERO CORRUPT DATA)
+    // =========================================================================
+    const bulkInput = document.getElementById("bulkJsonInput");
+    const bulkStatus = document.getElementById("bulkStatusMsg");
+    const validateBtn = document.getElementById("validateBulkBtn");
+    const uploadBtn = document.getElementById("uploadBulkBtn");
+    const clearBtn = document.getElementById("clearBulkBtn");
+    const sampleBtn = document.getElementById("loadSampleJsonBtn");
+
+    let validatedProductsQueue = [];
+
+    function showBulkStatus(msg, isError = false) {
+      if (!bulkStatus) return;
+      bulkStatus.style.display = "block";
+      bulkStatus.style.color = isError ? "#dc2626" : "#15803d";
+      bulkStatus.innerHTML = msg;
+    }
+
+    sampleBtn?.addEventListener("click", () => {
+      const sample = [
+        {
+          name: "5mm Diffused LED Pack (5 Pcs)",
+          category: "LEDs",
+          price: "10",
+          mrp: "15",
+          offer: "33% OFF",
+          image: "images/red.webp",
+          keywords: "5mm led red green blue yellow white",
+          desc: "Forward Voltage: 2.0V - 3.2V\nCurrent: 20mA\nPack of 5 Pieces",
+          datasheet: "",
+          datasheetEnabled: false,
+          outOfStock: false,
+          variants: [
+            { name: "Red 5mm (5 Pcs)", price: "10", mrp: "15", offer: "33% OFF", image: "images/red.webp", outOfStock: false },
+            { name: "Green 5mm (5 Pcs)", price: "10", mrp: "15", offer: "33% OFF", image: "images/green.webp", outOfStock: false },
+            { name: "Blue 5mm (5 Pcs)", price: "12", mrp: "15", offer: "20% OFF", image: "images/blue.webp", outOfStock: false }
+          ]
+        }
+      ];
+      bulkInput.value = JSON.stringify(sample, null, 2);
+      validatedProductsQueue = [];
+      uploadBtn.disabled = true;
+      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.cursor = "not-allowed";
+      showBulkStatus("ℹ️ Sample JSON loaded. Click '1. Validate & Preview' to test.", false);
+    });
+
+    // Reset validation if user edits text
+    bulkInput?.addEventListener("input", () => {
+      validatedProductsQueue = [];
+      uploadBtn.disabled = true;
+      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.cursor = "not-allowed";
+    });
+
+    // Step 1: Strict Schema Validation before touching Firestore
+    validateBtn?.addEventListener("click", () => {
+      const raw = (bulkInput?.value || "").trim();
+      if (!raw) {
+        showBulkStatus("❌ Paste JSON data first.", true);
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          showBulkStatus("❌ JSON must be a non-empty array: [ { ... } ]", true);
+          return;
+        }
+
+        const cleanList = [];
+        let totalVariantsCount = 0;
+
+        for (let i = 0; i < parsed.length; i++) {
+          const item = parsed[i];
+          if (!item.name || typeof item.name !== "string") {
+            throw new Error(`Item #${i + 1} is missing a valid "name".`);
+          }
+          if (!item.category || typeof item.category !== "string") {
+            throw new Error(`Item #${i + 1} ("${item.name}") is missing "category".`);
+          }
+          if (item.price === undefined || item.price === "") {
+            throw new Error(`Item #${i + 1} ("${item.name}") is missing "price".`);
+          }
+
+          const cleanVariants = Array.isArray(item.variants)
+            ? item.variants.map((v, vIdx) => {
+                if (!v.name) throw new Error(`Variant #${vIdx + 1} in "${item.name}" is missing "name".`);
+                totalVariantsCount++;
+                return {
+                  name: String(v.name).trim(),
+                  price: String(v.price ?? item.price).trim(),
+                  mrp: String(v.mrp ?? item.mrp ?? "").trim(),
+                  offer: String(v.offer ?? item.offer ?? "").trim(),
+                  image: String(v.image ?? item.image ?? "images/logo.png").trim(),
+                  desc: String(v.desc ?? item.desc ?? "").trim(),
+                  outOfStock: Boolean(v.outOfStock)
+                };
+              })
+            : [];
+
+          cleanList.push({
+            name: String(item.name).trim(),
+            category: String(item.category).trim(),
+            price: String(item.price).trim(),
+            mrp: String(item.mrp || "").trim(),
+            offer: String(item.offer || "").trim(),
+            image: String(item.image || "images/logo.png").trim(),
+            keywords: String(item.keywords || "").trim(),
+            desc: String(item.desc || "High quality electronic component for DIY projects.").trim(),
+            datasheet: String(item.datasheet || "").trim(),
+            datasheetEnabled: Boolean(item.datasheet && item.datasheet.trim() !== ""),
+            outOfStock: Boolean(item.outOfStock),
+            variants: cleanVariants,
+            createdAt: Date.now() + i // Preserves order
+          });
+        }
+
+        validatedProductsQueue = cleanList;
+        uploadBtn.disabled = false;
+        uploadBtn.style.opacity = "1";
+        uploadBtn.style.cursor = "pointer";
+
+        showBulkStatus(
+          `✅ Ready! Validated <strong>${cleanList.length} products</strong> (with <strong>${totalVariantsCount} total variants</strong>). Click <strong>"2. Upload All to Firestore"</strong> to publish.`,
+          false
+        );
+      } catch (err) {
+        validatedProductsQueue = [];
+        uploadBtn.disabled = true;
+        uploadBtn.style.opacity = "0.5";
+        uploadBtn.style.cursor = "not-allowed";
+        showBulkStatus(`❌ JSON Error: ${err.message}`, true);
+      }
+    });
+
+    // Step 2: Safe Sequential Upload to Firestore
+    uploadBtn?.addEventListener("click", async () => {
+      if (validatedProductsQueue.length === 0) return;
+
+      uploadBtn.disabled = true;
+      validateBtn.disabled = true;
+      let uploaded = 0;
+
+      try {
+        for (const prod of validatedProductsQueue) {
+          showBulkStatus(`⏳ Uploading ${uploaded + 1} of ${validatedProductsQueue.length}: <strong>${prod.name}</strong>...`, false);
+          await addDoc(collection(db, "products"), prod);
+          uploaded++;
+        }
+
+        showBulkStatus(`🎉 Success! All <strong>${uploaded} products</strong> uploaded to Firestore!`, false);
+        bulkInput.value = "";
+        validatedProductsQueue = [];
+
+        // Refresh admin product list if your load function exists
+        if (typeof loadAdminProducts === "function") {
+          await loadAdminProducts();
+        }
+      } catch (err) {
+        showBulkStatus(`❌ Upload stopped at #${uploaded + 1}: ${err.message}`, true);
+      } finally {
+        validateBtn.disabled = false;
+        uploadBtn.style.opacity = "0.5";
+        uploadBtn.style.cursor = "not-allowed";
+      }
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      bulkInput.value = "";
+      validatedProductsQueue = [];
+      bulkStatus.style.display = "none";
+      uploadBtn.disabled = true;
+      uploadBtn.style.opacity = "0.5";
+      uploadBtn.style.cursor = "not-allowed";
+    });
+
+    
   </script>
 </body>
 </html>
