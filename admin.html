@@ -400,6 +400,34 @@
       reader.readAsDataURL(file);
     });
 
+    // Live Preview when typing or pasting Image Path / URL
+    function resolveAdminPreviewUrl(rawPath) {
+      const val = (rawPath || "").trim();
+      if (!val) return "images/all.png";
+      if (val.startsWith("data:") || val.startsWith("http://") || val.startsWith("https://") || val.startsWith("/") || val.startsWith("../")) {
+        return val;
+      }
+      // Agar admin.html /eshop/ subfolder ke andar hai toh preview ke liye ../ lagaye
+      const isSubfolder = window.location.pathname.includes("/eshop/");
+      return isSubfolder ? `../${val}` : val;
+    }
+
+    pUrl.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val) {
+        currentImageBase64 = "";
+        pFile.value = "";
+        imagePreview.src = resolveAdminPreviewUrl(val);
+      } else {
+        imagePreview.src = resolveAdminPreviewUrl("images/all.png");
+      }
+    });
+
+    // Broken path fallback in preview
+    imagePreview.addEventListener("error", () => {
+      imagePreview.alt = "❌ Image not found at this path (check spelling/extension)";
+    });
+    
     // PDF Reader
     pPdfFile.addEventListener("change", (e) => {
       const file = e.target.files[0];
