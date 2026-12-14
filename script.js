@@ -644,4 +644,38 @@ if (window.location.pathname.includes("cart.html") || document.body.classList.co
 
   })();
 
+
+ /* ---------- 12. 🛒 GLOBAL CART BADGE SYNC (Fixes Browser Back/Forward bfcache & Mobile Back) ---------- */
+
+function syncCartBadgesFromStorage() {
+  try {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const totalQty = cart.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 1), 0);
+    document.querySelectorAll(".cart-count-val, #cart-count").forEach(el => {
+      el.textContent = totalQty;
+    });
+  } catch (e) {
+    console.error("Cart badge sync error:", e);
+  }
+}
+
+// Run immediately on script load
+syncCartBadgesFromStorage();
+
+// Run when page is restored from Back/Forward cache (mobile back / desktop arrows)
+window.addEventListener("pageshow", () => {
+  syncCartBadgesFromStorage();
+});
+
+// Run when tab becomes visible or focused again
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    syncCartBadgesFromStorage();
+  }
+});
+window.addEventListener("focus", syncCartBadgesFromStorage);
+window.addEventListener("storage", (e) => {
+  if (e.key === "cart") syncCartBadgesFromStorage();
+});
+
 });
