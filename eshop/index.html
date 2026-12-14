@@ -1007,6 +1007,14 @@
     }
 
     fetchLiveComponents();
+    function syncShopCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const total = cart.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 1), 0);
+      document.querySelectorAll(".cart-count-val, #cart-count").forEach(el => el.innerText = total);
+    }
+    syncShopCartCount();
+    window.addEventListener("pageshow", syncShopCartCount);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncShopCartCount(); });
   </script>
 </body>
 </html>
