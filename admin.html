@@ -3,171 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRP Electronics - Admin Dashboard</title>
+  <title>TRP Electronics - Admin Control Center</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .box { width: 100%; max-width: 960px; margin: 0 auto; background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; }
-    h2 { color: #38bdf8; margin: 0; }
-    
-    .login-container { max-width: 400px; margin: 60px auto; background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
-    input, select, textarea { width: 100%; padding: 10px 14px; margin: 6px 0 14px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #fff; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #070d19; color: #f8fafc; margin: 0; padding: 0; min-height: 100vh; }
+
+    /* Login Screen */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at top, #172554 0%, #070d19 65%); }
+    .login-container { width: 100%; max-width: 420px; background: #0f172a; padding: 34px; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .login-container h2 { color: #38bdf8; margin: 0 0 6px 0; text-align: center; font-size: 24px; }
+    .login-container p { color: #94a3b8; font-size: 13px; text-align: center; margin: 0 0 22px 0; }
+
+    /* Inputs */
+    input, select, textarea { width: 100%; padding: 11px 14px; margin: 5px 0 14px; border: 1px solid #334155; border-radius: 9px; background: #090f1d; color: #f8fafc; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    input:focus, select:focus, textarea:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
     input:disabled { opacity: 0.45; cursor: not-allowed; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 2px; }
 
-    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-    .add-btn { background: #0284c7; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .add-btn:hover { background: #0369a1; }
-    .bulk-toggle-btn { background: #0f172a; color: #38bdf8; border: 1.5px solid #38bdf8; padding: 9px 15px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; }
-    .bulk-toggle-btn:hover { background: #38bdf8; color: #0f172a; }
-    .logout-btn { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    /* Full-Screen Dashboard Shell */
+    .dashboard-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+    .topbar h1 { margin: 0; font-size: 20px; color: #f8fafc; letter-spacing: 0.3px; }
+    .live-pill { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
-    .controls-bar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .controls-bar input { margin: 0; flex: 2; min-width: 200px; }
-    .controls-bar select { margin: 0; flex: 1; min-width: 150px; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); transition: transform 0.15s; }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary { background: #0f172a; color: #38bdf8; border: 1.5px solid #38bdf8; padding: 9px 16px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.12); }
+    .btn-danger-outline { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 9px 14px; border-radius: 9px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-danger-outline:hover { background: rgba(239, 68, 68, 0.12); }
 
-    /* Sleek Dark Collapsible Bulk Importer */
-    .bulk-drawer { display: none; background: #0b1120; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
-    .bulk-drawer textarea { margin: 8px 0; font-family: monospace; font-size: 12.5px; background: #020617; color: #f8fafc; border: 1px solid #334155; resize: vertical; }
+    .main-workspace { width: 100%; max-width: 1440px; margin: 0 auto; padding: 22px 28px 60px; flex: 1; }
 
-    .product-row { display: flex; align-items: center; justify-content: space-between; background: #0f172a; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #1e293b; gap: 14px; flex-wrap: wrap; }
-    .row-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px; }
-    .row-img { width: 50px; height: 50px; border-radius: 6px; object-fit: contain; background: #fff; padding: 2px; }
-    .badge { background: #16a34a; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; }
-    .pdf-badge { background: #3b82f6; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
-    .variant-pill { background: #8b5cf6; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
-    
-    .row-actions { display: flex; align-items: center; gap: 10px; }
-    .edit-btn { background: #eab308; color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-    .del-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
-    .stock-toggle { display: flex; align-items: center; gap: 4px; font-size: 13px; cursor: pointer; user-select: none; }
+    /* Search & Filter Bar */
+    .filter-toolbar { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .filter-toolbar input, .filter-toolbar select { margin: 0; background: #0f172a; border-color: #1e293b; height: 44px; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
-    .modal.active { display: flex; }
-    .modal-content { background: #1e293b; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 12px; border: 1px solid #475569; position: relative; }
-    .close-modal { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; }
-    
-    .preview-frame { width: 100%; height: 120px; background: #0b1120; border: 2px dashed #334155; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; overflow: hidden; }
-    .preview-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    /* Bulk Drawer */
+    .bulk-drawer { display: none; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .bulk-drawer textarea { font-family: monospace; font-size: 12.5px; background: #050914; }
 
-    .variants-section, .datasheet-section { background: #0b1120; border: 1px dashed #38bdf8; border-radius: 10px; padding: 14px; margin: 14px 0; }
-    .variant-row-item { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; background: #1e293b; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
-    .del-var-btn { background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-weight: bold; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 600px) { .grid-2, .grid-4 { grid-template-columns: 1fr 1fr; } }
+    /* Inventory Grid (Full Width Responsive Cards) */
+    .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 14px; }
+    .product-row { display: flex; align-items: center; justify-content: space-between; background: #0f172a; padding: 14px 16px; border-radius: 12px; border: 1px solid #1e293b; gap: 14px; transition: border-color 0.2s; }
+    .product-row:hover { border-color: #334155; }
+    .row-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+    .row-img { width: 58px; height: 58px; border-radius: 10px; object-fit: contain; background: #fff; padding: 4px; flex-shrink: 0; }
+    .row-text { min-width: 0; }
+    .row-title { font-weight: 700; font-size: 15px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .badge { background: #16a34a; color: #fff; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 700; }
+    .pdf-badge { background: #2563eb; color: #fff; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+    .variant-pill { background: #7c3aed; color: #fff; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+    .rev-photo-pill { background: #0d9488; color: #fff; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+    .row-meta { font-size: 12.5px; color: #94a3b8; margin-top: 5px; }
+
+    .row-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+    .action-btns-row { display: flex; gap: 6px; }
+    .edit-btn { background: #eab308; color: #090f1d; border: none; padding: 6px 12px; border-radius: 7px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .del-btn { background: #dc2626; color: #fff; border: none; padding: 6px 10px; border-radius: 7px; font-size: 12.5px; cursor: pointer; }
+    .stock-toggle { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #cbd5e1; cursor: pointer; user-select: none; margin: 0; }
+    .stock-toggle input { width: auto; margin: 0; }
+
+    /* FULL-SCREEN ADD / EDIT PRODUCT WORKSPACE */
+    .modal { display: none; position: fixed; inset: 0; background: #070d19; z-index: 1000; overflow-y: auto; }
+    .modal.active { display: block; }
+    .modal-header-bar { position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header-bar h3 { margin: 0; font-size: 19px; color: #38bdf8; }
+    .close-modal { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .close-modal:hover { background: #334155; }
+
+    .modal-body-grid { width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px 28px 80px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
+    .editor-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .editor-card-title { font-size: 14px; font-weight: 700; color: #38bdf8; margin: 0 0 14px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Variant Row Upgrade (Upload + Drive Link + Mini Preview) */
+    .variant-row-item { background: #090f1d; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .variant-top-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .variant-media-bar { display: grid; grid-template-columns: 52px auto 1fr; gap: 10px; align-items: center; background: #0f172a; padding: 8px; border-radius: 8px; border: 1px dashed #334155; margin-bottom: 8px; }
+    .v-thumb { width: 52px; height: 52px; border-radius: 7px; object-fit: contain; background: #fff; padding: 2px; }
+    .v-upload-label { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; margin: 0; }
+    .del-var-btn { background: #dc2626; color: #fff; border: none; border-radius: 7px; padding: 8px 11px; cursor: pointer; font-weight: 700; }
+
+    /* Main Preview Frame */
+    .preview-frame { width: 100%; height: 175px; background: #090f1d; border: 2px dashed #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-top: 8px; overflow: hidden; padding: 10px; }
+    .preview-frame img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+    /* Customer Review Photos Admin List */
+    .rev-photo-row { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: center; background: #090f1d; border: 1px solid #334155; padding: 8px 10px; border-radius: 9px; margin-bottom: 8px; }
+    .rev-photo-thumb { width: 54px; height: 54px; border-radius: 7px; object-fit: cover; background: #1e293b; }
+
+    @media (max-width: 960px) {
+      .modal-body-grid { grid-template-columns: 1fr; padding: 16px; }
+      .topbar, .main-workspace, .modal-header-bar { padding-left: 16px; padding-right: 16px; }
+      .inventory-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .filter-toolbar { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .variant-top-grid { grid-template-columns: 1fr 1fr; }
+      .variant-media-bar { grid-template-columns: 46px 1fr; }
+    }
   </style>
 </head>
 <body>
 
   <!-- LOGIN SCREEN -->
-  <div id="loginScreen" class="login-container">
-    <h2 style="text-align: center; margin-bottom: 20px;">TRP Admin Login</h2>
-    <input type="email" id="adminEmail" placeholder="Admin Email" />
-    <input type="password" id="adminPass" placeholder="Password" />
-    <button id="loginBtn" class="add-btn" style="width:100%; justify-content:center; padding:12px;">Login to Panel</button>
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-container">
+      <h2>TRP Admin Center</h2>
+      <p>Sign in to manage E-Shop inventory & customer galleries</p>
+      <label>Admin Email</label>
+      <input type="email" id="adminEmail" placeholder="admin@trpelectronics.in" />
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="••••••••" />
+      <button id="loginBtn" class="btn-primary" style="width:100%; justify-content:center; padding:13px; margin-top:6px;">Login to Dashboard</button>
+    </div>
   </div>
 
-  <!-- INVENTORY DASHBOARD -->
-  <div id="adminScreen" class="box" style="display: none;">
-    <div class="top-bar">
-      <div>
-        <h2>Store Inventory</h2>
-        <span id="totalItems" style="font-size: 13px; color: #94a3b8;">0 Components Live</span>
+  <!-- FULL-SCREEN INVENTORY DASHBOARD -->
+  <div id="adminScreen" class="dashboard-shell" style="display: none;">
+    <header class="topbar">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <h1>TRP Store Inventory</h1>
+        <span id="totalItems" class="live-pill">0 Components</span>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <button id="openModalBtn" class="add-btn">➕ Add Product</button>
-        <button type="button" id="toggleBulkPanelBtn" class="bulk-toggle-btn">⚡ Bulk Import</button>
-        <button id="logoutBtn" class="logout-btn">Logout</button>
+      <div class="topbar-actions">
+        <button id="openModalBtn" class="btn-primary">➕ Add New Component</button>
+        <button type="button" id="toggleBulkPanelBtn" class="btn-secondary">⚡ Bulk JSON Import</button>
+        <button id="logoutBtn" class="btn-danger-outline">Logout</button>
       </div>
-    </div>
+    </header>
 
-    <div class="controls-bar">
-      <input type="text" id="adminSearch" placeholder="🔍 Search component by name or keyword..." />
-      <select id="adminCatFilter">
-        <option value="all">All Categories</option>
-        <option value="RC">R,L,C</option>
-        <option value="LEDs">LEDs & Diodes</option>
-        <option value="IC">IC & Trans</option>
-        <option value="Modules">Modules</option>
-        <option value="Motors">Motors</option>
-        <option value="Boards">Boards</option>
-        <option value="Accessories">Accessories</option>
-        <option value="Parts">Parts</option>
-        <option value="Projects">Projects</option>
-        <option value="Crafts">Crafts</option>
-        <option value="Tools">Tools</option>
-        <option value="More">More..</option>
-      </select>
-    </div>
-
-    <!-- ⚡ SLEEK DARK COLLAPSIBLE BULK IMPORTER -->
-    <div id="bulkImportDrawer" class="bulk-drawer">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <span style="color: #38bdf8; font-weight: 700; font-size: 15px;">⚡ Bulk JSON Product Importer</span>
-        <div style="display: flex; gap: 8px;">
-          <button type="button" id="loadSampleJsonBtn" style="background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;">
-            📋 Sample JSON
-          </button>
-          <button type="button" id="closeBulkDrawerBtn" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <textarea id="bulkJsonInput" rows="5" placeholder='Paste JSON array [ { "name": "...", "category": "RC", "price": 8, ... } ] here...'></textarea>
-
-      <div id="bulkStatusMsg" style="margin: 6px 0; font-size: 13px; font-weight: 600; display: none;"></div>
-
-      <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
-        <button type="button" id="validateBulkBtn" style="background: #2563eb; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
-          🔍 1. Validate & Preview
-        </button>
-        <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: not-allowed; opacity: 0.45;">
-          🚀 2. Upload All to Firestore
-        </button>
-        <button type="button" id="clearBulkBtn" style="background: #1e293b; color: #f87171; border: 1px solid #7f1d1d; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
-          Clear
-        </button>
-      </div>
-    </div>
-
-    <div id="liveList">Loading inventory...</div>
-  </div>
-
-  <!-- POPUP MODAL (ADD / EDIT) -->
-  <div id="productModal" class="modal">
-    <div class="modal-content">
-      <button id="closeFormBtn" class="close-modal">✕</button>
-      <h3 id="formTitle" style="color: #38bdf8; margin-top: 0;">Add Component</h3>
-      
-      <form id="productForm">
-        <input type="hidden" id="editDocId" value="" />
-
-        <label style="font-size:12px; color:#94a3b8;">Card Main Title (Hamesha card par dikhega — e.g. Resistors, NE555 Timer IC):</label>
-        <input type="text" id="pName" placeholder="e.g. Resistors (1/4W Carbon Film)" required />
-
-        <div class="grid-4">
-          <div>
-            <label style="font-size:11px; color:#94a3b8;">Selling Price (₹):</label>
-            <input type="number" id="pPrice" placeholder="e.g. 8" required />
-          </div>
-          <div>
-            <label style="font-size:11px; color:#94a3b8;">Cut Price / MRP (₹):</label>
-            <input type="number" id="pMrp" placeholder="e.g. 10" />
-          </div>
-          <div>
-            <label style="font-size:11px; color:#94a3b8;">Offer Badge (Auto/Manual):</label>
-            <input type="text" id="pOffer" placeholder="e.g. 20% OFF" />
-          </div>
-          <div>
-            <label style="font-size:11px; color:#94a3b8;">Stock Qty:</label>
-            <input type="number" id="pQty" placeholder="e.g. 50" value="10" />
-          </div>
-        </div>
-
-        <label style="font-size:12px; color:#94a3b8;">Category:</label>
-        <select id="pCategory" required>
+    <main class="main-workspace">
+      <div class="filter-toolbar">
+        <input type="text" id="adminSearch" placeholder="🔍 Search component by name, value, or keyword..." />
+        <select id="adminCatFilter">
+          <option value="all">All Categories</option>
           <option value="RC">R,L,C</option>
           <option value="LEDs">LEDs & Diodes</option>
           <option value="IC">IC & Trans</option>
@@ -181,79 +160,225 @@
           <option value="Tools">Tools</option>
           <option value="More">More..</option>
         </select>
+      </div>
 
-        <!-- MULTI-VARIANTS SECTION -->
-        <div class="variants-section">
-          <label style="font-weight: bold; cursor: pointer; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
-            <input type="checkbox" id="hasVariantsCheck" style="width: auto; margin: 0;"> 
-            Enable Multiple Variants (Dropdown below Card Title + Chips in Full Specs)
-          </label>
-          <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 10px 0;">
-            Upar wala <strong>Card Main Title</strong> (jaise "Resistors") card par fixed rahega aur uske niche variants dropdown dikhega.
-          </p>
+      <!-- COLLAPSIBLE BULK JSON IMPORTER -->
+      <div id="bulkImportDrawer" class="bulk-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+          <span style="color: #38bdf8; font-weight: 700; font-size: 15px;">⚡ Bulk JSON Product Importer (Auto-Converts Google Drive Links)</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="loadSampleJsonBtn" style="background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;">📋 Load Sample</button>
+            <button type="button" id="closeBulkDrawerBtn" style="background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;">✕</button>
+          </div>
+        </div>
+        <textarea id="bulkJsonInput" rows="5" placeholder='Paste JSON array [ { "name": "...", "category": "RC", "price": 8, "image": "https://drive.google.com/file/d/..." } ]'></textarea>
+        <div id="bulkStatusMsg" style="margin: 6px 0; font-size: 13px; font-weight: 600; display: none;"></div>
+        <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+          <button type="button" id="validateBulkBtn" class="btn-primary">🔍 1. Validate & Preview</button>
+          <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: not-allowed; opacity: 0.45;">🚀 2. Upload All to Firestore</button>
+          <button type="button" id="clearBulkBtn" class="btn-danger-outline">Clear</button>
+        </div>
+      </div>
 
-          <div id="variantsWrap" style="display: none;">
-            <div id="variantsList"></div>
-            <button type="button" id="addVariantRowBtn" style="background: #0284c7; color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;">
-              ➕ Add Another Variant
-            </button>
+      <div id="liveList" class="inventory-grid">Loading inventory...</div>
+    </main>
+  </div>
+
+  <!-- FULL-SCREEN ADD / EDIT COMPONENT WORKSPACE -->
+  <div id="productModal" class="modal">
+    <form id="productForm">
+      <input type="hidden" id="editDocId" value="" />
+
+      <div class="modal-header-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <h3 id="formTitle">Add Component</h3>
+          <span style="font-size:12px; color:#94a3b8;">Google Drive links auto-convert automatically</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="closeFormBtn" class="close-modal">✕ Cancel</button>
+          <button type="submit" id="saveBtn" class="btn-primary">💾 Save Component</button>
+        </div>
+      </div>
+
+      <div class="modal-body-grid">
+        <!-- LEFT COLUMN: Core Details, Variants & Description -->
+        <div>
+          <div class="editor-card">
+            <h4 class="editor-card-title">📦 Basic Details & Pricing</h4>
+            <label>Card Main Title (Hamesha card par dikhega — e.g. Resistors, NE555 Timer IC):</label>
+            <input type="text" id="pName" placeholder="e.g. 5mm Diffused LED Pack" required />
+
+            <div class="grid-4">
+              <div>
+                <label>Selling Price (₹):</label>
+                <input type="number" id="pPrice" placeholder="e.g. 10" required />
+              </div>
+              <div>
+                <label>Cut Price / MRP (₹):</label>
+                <input type="number" id="pMrp" placeholder="e.g. 15" />
+              </div>
+              <div>
+                <label>Offer Badge:</label>
+                <input type="text" id="pOffer" placeholder="e.g. 33% OFF" />
+              </div>
+              <div>
+                <label>Stock Qty:</label>
+                <input type="number" id="pQty" placeholder="50" value="50" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label>Category:</label>
+                <select id="pCategory" required>
+                  <option value="RC">R,L,C</option>
+                  <option value="LEDs">LEDs & Diodes</option>
+                  <option value="IC">IC & Trans</option>
+                  <option value="Modules">Modules</option>
+                  <option value="Motors">Motors</option>
+                  <option value="Boards">Boards</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Parts">Parts</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Crafts">Crafts</option>
+                  <option value="Tools">Tools</option>
+                  <option value="More">More..</option>
+                </select>
+              </div>
+              <div>
+                <label>Search Keywords:</label>
+                <input type="text" id="pKeywords" placeholder="led 5mm red green blue resistor" />
+              </div>
+            </div>
+
+            <label>Main Description (Har line me Enter press karke point likhein):</label>
+            <textarea id="pDesc" rows="4" placeholder="• Tolerance: ±5%&#10;• Power Rating: 0.25 Watt&#10;• Package: Axial Lead"></textarea>
+          </div>
+
+          <!-- MULTI-VARIANTS CARD -->
+          <div class="editor-card">
+            <div class="editor-card-title">
+              <label style="color: #38bdf8; font-size: 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+                <input type="checkbox" id="hasVariantsCheck" style="width: auto; margin: 0;" />
+                Enable Multiple Variants (Upload File / Drive Link / GitHub Path per variant)
+              </label>
+            </div>
+            <p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">
+              Har variant ke liye alag photo upload kar sakte hain ya seedha Google Drive / GitHub link paste kar sakte hain.
+            </p>
+
+            <div id="variantsWrap" style="display: none;">
+              <div id="variantsList"></div>
+              <button type="button" id="addVariantRowBtn" class="btn-secondary" style="width: 100%; justify-content: center;">
+                ➕ Add Another Variant
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Image Options -->
-        <label style="font-size:12px; color:#94a3b8;">Default Image: Upload File OR Link</label>
-        <input type="file" id="pFile" accept="image/*" />
-        <input type="text" id="pUrl" placeholder="Or enter URL: images/ne555.webp / https://..." />
+        <!-- RIGHT COLUMN: Main Image, Customer Review Photos (Drive), Datasheet -->
+        <div>
+          <div class="editor-card">
+            <h4 class="editor-card-title">🖼️ Default Product Image (Upload / Drive / GitHub)</h4>
+            <label>Option 1: Upload Photo from Device (Auto-Compressed WebP)</label>
+            <input type="file" id="pFile" accept="image/*" />
 
-        <div class="preview-frame">
-          <img id="imagePreview" src="" alt="Preview Image" />
-        </div>
+            <label>Option 2: Paste Google Drive Link OR GitHub Path (`images/...`)</label>
+            <input type="text" id="pUrl" placeholder="https://drive.google.com/file/d/... OR images/led.webp" />
 
-        <!-- Datasheet Options with Enable/Disable Checkbox -->
-        <div class="datasheet-section">
-          <label style="font-size:13px; color:#38bdf8; font-weight: bold; display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
-            <input type="checkbox" id="enableDatasheetCheck" checked style="width: auto; margin: 0;" />
-            Show "Download Datasheet" Button in Full Specs
-          </label>
-          <div id="datasheetInputsWrap">
-            <input type="file" id="pPdfFile" accept="application/pdf" />
-            <input type="text" id="pPdfUrl" placeholder="Or PDF Link: datasheets/ne555.pdf / https://..." style="margin-bottom: 4px;" />
-            <span id="pdfNotice" style="font-size: 11px; color: #94a3b8; display: block;"></span>
+            <div class="preview-frame">
+              <img id="imagePreview" src="" alt="Product Preview" />
+            </div>
+          </div>
+
+          <!-- CUSTOMER REVIEW PHOTOS (ADMIN ONLY - GOOGLE DRIVE LINKS, UNLIMITED) -->
+          <div class="editor-card">
+            <div class="editor-card-title">
+              <span>📸 Customer Review Photos (Drive Links)</span>
+              <button type="button" id="addRevPhotoBtn" class="btn-secondary" style="padding: 5px 11px; font-size: 12px;">➕ Add Photo</button>
+            </div>
+            <p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">
+              Sirf <strong>Expand Full Specs Modal</strong> ke description ke niche dikhengi. Jitni chahein utni Google Drive image links add karein (Drive file "Anyone with the link" honi chahiye).
+            </p>
+            <div id="reviewPhotosList"></div>
+          </div>
+
+          <!-- DATASHEET CARD -->
+          <div class="editor-card">
+            <div class="editor-card-title">
+              <label style="color: #38bdf8; font-size: 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
+                <input type="checkbox" id="enableDatasheetCheck" checked style="width: auto; margin: 0;" />
+                Show "Download Datasheet" Button in Full Specs
+              </label>
+            </div>
+            <div id="datasheetInputsWrap">
+              <input type="file" id="pPdfFile" accept="application/pdf" />
+              <input type="text" id="pPdfUrl" placeholder="Or PDF Link: datasheets/ne555.pdf / Drive link" style="margin-bottom: 4px;" />
+              <span id="pdfNotice" style="font-size: 11.5px; color: #94a3b8; display: block;"></span>
+            </div>
           </div>
         </div>
-
-        <label style="font-size:12px; color:#94a3b8;">Search Keywords:</label>
-        <input type="text" id="pKeywords" placeholder="resistor 10 ohm 100 ohm carbon film 1/4w" />
-
-        <label style="font-size:12px; color:#94a3b8;">Main Description (Har line me Enter press karke point likhein):</label>
-        <textarea id="pDesc" rows="3" placeholder="• Tolerance: ±5%&#10;• Power Rating: 0.25 Watt&#10;• Package: Axial Lead"></textarea>
-
-        <button type="submit" id="saveBtn" class="add-btn" style="width: 100%; justify-content: center; padding: 12px;">Save Component</button>
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
 
   <script type="module">
     import { auth, db, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "./firebase-config.js";
 
-    // Branded 0KB SVG Placeholder (Jab product image missing ho ya path galat ho)
-    const FALLBACK_PRODUCT_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
-        <rect width="300" height="300" rx="24" fill="#f1f5f9"/>
-        <rect x="20" y="20" width="260" height="260" rx="18" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6"/>
-        <rect x="115" y="75" width="70" height="70" rx="12" fill="#0052ff" opacity="0.12"/>
-        <rect x="128" y="88" width="44" height="44" rx="8" fill="#0052ff"/>
-        <circle cx="139" cy="99" r="3" fill="#ffffff"/>
-        <line x1="120" y1="98" x2="128" y2="98" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="120" y1="110" x2="128" y2="110" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="120" y1="122" x2="128" y2="122" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="98" x2="180" y2="98" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="110" x2="180" y2="110" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <line x1="172" y1="122" x2="180" y2="122" stroke="#0052ff" stroke-width="3" stroke-linecap="round"/>
-        <text x="150" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">TRP ELECTRONICS</text>
-        <text x="150" y="206" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#64748b">Photo Updating Soon</text>
-      </svg>
-    `);
+    const NO_IMG_SVG = "images/svg22.svg";
+
+    // Universal Image URL Normalizer (Converts any Google Drive sharing link into direct displayable image URL)
+    function normalizeImageUrl(rawUrl, forPreview = true) {
+      const val = (rawUrl || "").trim();
+      if (!val || val.includes("all.png") || val.includes("logo.png")) return NO_IMG_SVG;
+      if (val.startsWith("data:")) return val;
+
+      // Match Google Drive File ID from /file/d/ID/, open?id=ID, uc?id=ID, thumbnail?id=ID
+      const driveMatch = val.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      }
+
+      if (val.startsWith("http://") || val.startsWith("https://") || val.startsWith("/") || val.startsWith("../")) {
+        return val;
+      }
+      if (forPreview && window.location.pathname.includes("/eshop/")) {
+        return `../${val}`;
+      }
+      return val;
+    }
+
+    // Compress any uploaded image file to 420px WebP (~25KB)
+    function compressFileToWebP(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_SIZE = 420;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > MAX_SIZE) {
+              h = Math.round((h * MAX_SIZE) / w);
+              w = MAX_SIZE;
+            } else if (h > MAX_SIZE) {
+              w = Math.round((w * MAX_SIZE) / h);
+              h = MAX_SIZE;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/webp", 0.8));
+          };
+          img.onerror = reject;
+          img.src = evt.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
     const loginScreen = document.getElementById("loginScreen");
     const adminScreen = document.getElementById("adminScreen");
@@ -270,30 +395,18 @@
     const variantsWrap = document.getElementById("variantsWrap");
     const variantsList = document.getElementById("variantsList");
     const addVariantRowBtn = document.getElementById("addVariantRowBtn");
-    
+    const reviewPhotosList = document.getElementById("reviewPhotosList");
+    const addRevPhotoBtn = document.getElementById("addRevPhotoBtn");
+
     let currentImageBase64 = "";
     let currentPdfBase64 = "";
     let cachedProducts = [];
 
-    imagePreview.src = FALLBACK_PRODUCT_SVG;
-
-    function resolveAdminPreviewUrl(rawPath) {
-      const val = (rawPath || "").trim();
-      if (!val || val.includes("all.png") || val.includes("logo.png")) return FALLBACK_PRODUCT_SVG;
-      if (val.startsWith("data:") || val.startsWith("http://") || val.startsWith("https://") || val.startsWith("/") || val.startsWith("../")) {
-        return val;
-      }
-      const isSubfolder = window.location.pathname.includes("/eshop/");
-      return isSubfolder ? `../${val}` : val;
-    }
-
+    imagePreview.src = NO_IMG_SVG;
     imagePreview.addEventListener("error", () => {
-      if (imagePreview.src !== FALLBACK_PRODUCT_SVG) {
-        imagePreview.src = FALLBACK_PRODUCT_SVG;
-      }
+      if (!imagePreview.src.endsWith(NO_IMG_SVG)) imagePreview.src = NO_IMG_SVG;
     });
 
-    // Auto-calculate offer badge from Selling Price & Cut Price (MRP)
     function calcOfferText(price, mrp) {
       const p = parseFloat(price);
       const m = parseFloat(mrp);
@@ -313,7 +426,6 @@
       if (auto) document.getElementById("pOffer").value = auto;
     });
 
-    // Datasheet Enable/Disable Toggle
     function syncDatasheetToggle() {
       const enabled = enableDatasheetCheck.checked;
       pPdfFile.disabled = !enabled;
@@ -322,25 +434,56 @@
     }
     enableDatasheetCheck.addEventListener("change", syncDatasheetToggle);
 
-    // Variant Row Builder
+    // Multi-Source Variant Row Builder (File Upload + Google Drive Link + GitHub Path + Live Thumb)
     function addVariantRow(name = "", price = "", mrp = "", image = "", outOfStock = false, desc = "") {
       const row = document.createElement("div");
       row.className = "variant-row-item";
+      const initialThumb = normalizeImageUrl(image, true);
+      const isBase64 = (image || "").startsWith("data:");
+
       row.innerHTML = `
-        <div style="display: flex; gap: 8px; align-items: center; width: 100%; flex-wrap: wrap;">
-          <input type="text" placeholder="Variant (e.g. 10Ω)" class="v-name" value="${name}" style="flex: 2; min-width: 110px; margin:0;" required />
-          <input type="number" placeholder="Price ₹" class="v-price" value="${price}" style="flex: 1; min-width: 72px; margin:0;" required />
-          <input type="number" placeholder="Cut ₹ (MRP)" class="v-mrp" value="${mrp}" style="flex: 1; min-width: 82px; margin:0;" />
-          <input type="text" placeholder="Image URL (opt)" class="v-img" value="${image}" style="flex: 2; min-width: 110px; margin:0;" />
-          <label style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #ef4444; cursor: pointer; white-space: nowrap;">
-            <input type="checkbox" class="v-out" ${outOfStock ? 'checked' : ''} style="width: auto; margin:0;" /> Out
+        <div class="variant-top-grid">
+          <input type="text" placeholder="Variant (e.g. Red 5mm)" class="v-name" value="${name}" style="margin:0;" required />
+          <input type="number" placeholder="Price ₹" class="v-price" value="${price}" style="margin:0;" required />
+          <input type="number" placeholder="MRP ₹" class="v-mrp" value="${mrp}" style="margin:0;" />
+          <label style="display:flex; align-items:center; gap:5px; font-size:12px; color:#f87171; cursor:pointer; margin:0; white-space:nowrap;">
+            <input type="checkbox" class="v-out" ${outOfStock ? 'checked' : ''} style="width:auto; margin:0;" /> Out
           </label>
           <button type="button" class="del-var-btn" title="Remove Variant">✕</button>
         </div>
-        <div>
-          <textarea placeholder="Variant Specs (Har line me Enter dabakar point likhein):&#10;• Resistance: 10 Ohm&#10;• Power: 0.25W" class="v-desc" rows="2" style="width: 100%; margin: 0; font-size: 12px; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 6px; padding: 6px;">${desc}</textarea>
+
+        <div class="variant-media-bar">
+          <img src="${initialThumb}" class="v-thumb" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
+          <label class="v-upload-label">
+            📁 Upload Photo
+            <input type="file" accept="image/*" class="v-file" style="display:none;" />
+          </label>
+          <input type="text" placeholder="Or Google Drive link / images/red.webp" class="v-img" value="${isBase64 ? '' : (image || '')}" style="margin:0; font-size:12.5px;" />
         </div>
+
+        <textarea placeholder="Variant Specs (Har line me Enter dabakar point likhein):&#10;• Forward Voltage: 2.0V&#10;• Current: 20mA" class="v-desc" rows="2" style="margin:0; font-size:12.5px;">${desc}</textarea>
       `;
+
+      row._variantBase64 = isBase64 ? image : "";
+      const thumbEl = row.querySelector(".v-thumb");
+      const fileInp = row.querySelector(".v-file");
+      const urlInp = row.querySelector(".v-img");
+
+      fileInp.addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const b64 = await compressFileToWebP(f);
+        row._variantBase64 = b64;
+        thumbEl.src = b64;
+        urlInp.value = "";
+      });
+
+      urlInp.addEventListener("input", () => {
+        const val = urlInp.value.trim();
+        row._variantBase64 = "";
+        fileInp.value = "";
+        thumbEl.src = normalizeImageUrl(val, true);
+      });
 
       row.querySelector(".del-var-btn").onclick = () => row.remove();
       variantsList.appendChild(row);
@@ -351,13 +494,32 @@
       if (hasVariantsCheck.checked && variantsList.children.length === 0) {
         const defaultPrice = document.getElementById("pPrice").value.trim() || "";
         const defaultMrp = document.getElementById("pMrp").value.trim() || "";
-        const defaultImg = pUrl.value.trim() || "";
+        const defaultImg = pUrl.value.trim() || currentImageBase64 || "";
         const defaultDesc = document.getElementById("pDesc").value.trim() || "";
         addVariantRow("", defaultPrice, defaultMrp, defaultImg, false, defaultDesc);
       }
     });
-
     addVariantRowBtn.addEventListener("click", () => addVariantRow());
+
+    // Customer Review Photos Row Builder (Google Drive Links Only, Unlimited)
+    function addReviewPhotoRow(url = "") {
+      const row = document.createElement("div");
+      row.className = "rev-photo-row";
+      const thumbSrc = normalizeImageUrl(url, true);
+      row.innerHTML = `
+        <img src="${thumbSrc}" class="rev-photo-thumb" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
+        <input type="text" class="rev-photo-url" placeholder="Paste Google Drive Image Link (https://drive.google.com/file/d/...)" value="${url}" style="margin:0; font-size:12.5px;" />
+        <button type="button" class="del-var-btn" title="Remove Photo">✕</button>
+      `;
+      const inp = row.querySelector(".rev-photo-url");
+      const img = row.querySelector(".rev-photo-thumb");
+      inp.addEventListener("input", () => {
+        img.src = normalizeImageUrl(inp.value, true);
+      });
+      row.querySelector(".del-var-btn").onclick = () => row.remove();
+      reviewPhotosList.appendChild(row);
+    }
+    addRevPhotoBtn.addEventListener("click", () => addReviewPhotoRow(""));
 
     // Auth Login
     document.getElementById("loginBtn").addEventListener("click", async () => {
@@ -376,19 +538,19 @@
         adminScreen.style.display = "block";
         loadProducts();
       } else {
-        loginScreen.style.display = "block";
+        loginScreen.style.display = "flex";
         adminScreen.style.display = "none";
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // Modal Triggers
+    // Open Add Modal
     document.getElementById("openModalBtn").addEventListener("click", () => {
       document.getElementById("productForm").reset();
       document.getElementById("editDocId").value = "";
-      document.getElementById("formTitle").textContent = "Add Component";
-      imagePreview.src = FALLBACK_PRODUCT_SVG;
+      document.getElementById("formTitle").textContent = "Add New Component";
+      imagePreview.src = NO_IMG_SVG;
       currentImageBase64 = "";
       currentPdfBase64 = "";
       pdfNotice.textContent = "";
@@ -399,73 +561,45 @@
       hasVariantsCheck.checked = false;
       variantsWrap.style.display = "none";
       variantsList.innerHTML = "";
+      reviewPhotosList.innerHTML = "";
 
       productModal.classList.add("active");
     });
     document.getElementById("closeFormBtn").addEventListener("click", () => productModal.classList.remove("active"));
 
-    // Auto-Compress & Resize Image to 420px WebP (~25KB) before saving
-    pFile.addEventListener("change", (e) => {
+    // Main Image Upload
+    pFile.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const MAX_SIZE = 420;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > MAX_SIZE) {
-            h = Math.round((h * MAX_SIZE) / w);
-            w = MAX_SIZE;
-          } else if (h > MAX_SIZE) {
-            w = Math.round((w * MAX_SIZE) / h);
-            h = MAX_SIZE;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-
-          currentImageBase64 = canvas.toDataURL("image/webp", 0.8);
-          imagePreview.src = currentImageBase64;
-          pUrl.value = "";
-        };
-        img.src = evt.target.result;
-      };
-      reader.readAsDataURL(file);
+      currentImageBase64 = await compressFileToWebP(file);
+      imagePreview.src = currentImageBase64;
+      pUrl.value = "";
     });
 
-    // Live Preview when typing or pasting Image Path / URL
-    pUrl.addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      if (val) {
-        currentImageBase64 = "";
-        pFile.value = "";
-        imagePreview.src = resolveAdminPreviewUrl(val);
-      } else {
-        imagePreview.src = FALLBACK_PRODUCT_SVG;
-      }
+    // Main Image URL / Google Drive Live Preview
+    pUrl.addEventListener("input", () => {
+      const val = pUrl.value.trim();
+      currentImageBase64 = "";
+      pFile.value = "";
+      imagePreview.src = normalizeImageUrl(val, true);
     });
-    
+
     // PDF Reader
     pPdfFile.addEventListener("change", (e) => {
       const file = e.target.files[0];
-      if (file) {
-        if (file.size > 1048576) {
-          alert("⚠️ PDF file is too large for direct upload. Please keep under 1MB or use a URL link.");
-          pPdfFile.value = "";
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          currentPdfBase64 = evt.target.result;
-          pdfNotice.textContent = `✔ Selected: ${file.name} (Ready to save)`;
-          pPdfUrl.value = "";
-        };
-        reader.readAsDataURL(file);
+      if (!file) return;
+      if (file.size > 1048576) {
+        alert("PDF file is too large for direct upload. Keep under 1MB or use a Drive/URL link.");
+        pPdfFile.value = "";
+        return;
       }
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        currentPdfBase64 = evt.target.result;
+        pdfNotice.textContent = `✔ Selected: ${file.name} (Ready to save)`;
+        pPdfUrl.value = "";
+      };
+      reader.readAsDataURL(file);
     });
     pPdfUrl.addEventListener("input", (e) => {
       if (e.target.value.trim()) {
@@ -474,7 +608,7 @@
       }
     });
 
-    // Load & Render Products
+    // Load & Render Inventory
     async function loadProducts() {
       const liveList = document.getElementById("liveList");
       liveList.innerHTML = "<p style='color:#94a3b8;'>Loading inventory...</p>";
@@ -491,13 +625,13 @@
 
       const filtered = cachedProducts.filter(item => {
         const matchesCat = (cat === "all" || item.category === cat);
-        const matchesSearch = !search || 
-          (item.name || "").toLowerCase().includes(search) || 
+        const matchesSearch = !search ||
+          (item.name || "").toLowerCase().includes(search) ||
           (item.keywords || "").toLowerCase().includes(search);
         return matchesCat && matchesSearch;
       });
 
-      document.getElementById("totalItems").textContent = `${filtered.length} Components Showing`;
+      document.getElementById("totalItems").textContent = `${filtered.length} Components`;
       liveList.innerHTML = "";
 
       if (filtered.length === 0) {
@@ -508,19 +642,24 @@
       filtered.forEach(item => {
         const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
         const showPdf = (item.datasheetEnabled !== false) && Boolean(item.datasheet);
-        const rowImgSrc = resolveAdminPreviewUrl(item.image);
+        const revPhotosCount = Array.isArray(item.reviewPhotos) ? item.reviewPhotos.length : 0;
+        const rowImgSrc = normalizeImageUrl(item.image, true);
+
         const row = document.createElement("div");
         row.className = "product-row";
         row.innerHTML = `
           <div class="row-info">
-            <img src="${rowImgSrc}" class="row-img" onerror="this.onerror=null; this.src='${FALLBACK_PRODUCT_SVG}';" />
-            <div>
-              <strong>${item.name}</strong>
-              ${item.offer ? `<span class="badge">${item.offer}</span>` : ''}
-              ${showPdf ? `<span class="pdf-badge">PDF 📄</span>` : ''}
-              ${hasVars ? `<span class="variant-pill">${item.variants.length} Variants ▾</span>` : ''}
-              <div style="font-size:13px; color:#94a3b8;">
-                ₹${item.price} ${item.mrp ? `<del style="color:#64748b;">₹${item.mrp}</del>` : ''} | Stock: <strong>${item.qty ?? 'N/A'}</strong> | Cat: ${item.category}
+            <img src="${rowImgSrc}" class="row-img" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
+            <div class="row-text">
+              <div class="row-title" title="${item.name}">${item.name || "Untitled"}</div>
+              <div class="row-badges">
+                ${item.offer ? `<span class="badge">${item.offer}</span>` : ''}
+                ${showPdf ? `<span class="pdf-badge">PDF 📄</span>` : ''}
+                ${hasVars ? `<span class="variant-pill">${item.variants.length} Variants</span>` : ''}
+                ${revPhotosCount > 0 ? `<span class="rev-photo-pill">📸 ${revPhotosCount} Customer Photos</span>` : ''}
+              </div>
+              <div class="row-meta">
+                ₹${item.price} ${item.mrp ? `<del style="color:#64748b;">₹${item.mrp}</del>` : ''} • Stock: <strong>${item.qty ?? 'N/A'}</strong> • ${item.category}
               </div>
             </div>
           </div>
@@ -529,8 +668,10 @@
               <input type="checkbox" class="outStockCheck" data-id="${item.id}" ${item.outOfStock ? 'checked' : ''}>
               Out of Stock
             </label>
-            <button class="edit-btn" data-id="${item.id}">✏️ Edit</button>
-            <button class="del-btn" data-id="${item.id}">🗑️</button>
+            <div class="action-btns-row">
+              <button class="edit-btn" data-id="${item.id}">✏️ Edit</button>
+              <button class="del-btn" data-id="${item.id}">🗑️</button>
+            </div>
           </div>
         `;
         liveList.appendChild(row);
@@ -538,9 +679,7 @@
 
       document.querySelectorAll(".outStockCheck").forEach(chk => {
         chk.onchange = async (e) => {
-          await updateDoc(doc(db, "products", e.target.dataset.id), {
-            outOfStock: e.target.checked
-          });
+          await updateDoc(doc(db, "products", e.target.dataset.id), { outOfStock: e.target.checked });
           const target = cachedProducts.find(x => x.id === e.target.dataset.id);
           if (target) target.outOfStock = e.target.checked;
         };
@@ -559,45 +698,50 @@
         btn.onclick = () => {
           const docId = btn.dataset.id;
           const data = cachedProducts.find(x => x.id === docId);
-          if (data) {
-            document.getElementById("editDocId").value = docId;
-            document.getElementById("pName").value = data.name || "";
-            document.getElementById("pPrice").value = data.price || "";
-            document.getElementById("pMrp").value = data.mrp || "";
-            document.getElementById("pQty").value = data.qty ?? 10;
-            document.getElementById("pOffer").value = data.offer || "";
-            document.getElementById("pCategory").value = data.category || "More";
-            document.getElementById("pKeywords").value = data.keywords || "";
-            document.getElementById("pDesc").value = data.desc || "";
-            
-            const isPlaceholder = !data.image || data.image.includes("all.png") || data.image.includes("logo.png");
-            document.getElementById("pUrl").value = (data.image?.startsWith("data:") || isPlaceholder) ? "" : data.image;
-            imagePreview.src = resolveAdminPreviewUrl(data.image);
-            currentImageBase64 = (data.image?.startsWith("data:") && !data.image.startsWith("data:image/svg+xml")) ? data.image : "";
+          if (!data) return;
 
-            const dsEnabled = data.datasheetEnabled !== false;
-            enableDatasheetCheck.checked = dsEnabled;
-            syncDatasheetToggle();
-            document.getElementById("pPdfUrl").value = data.datasheet?.startsWith("data:") ? "" : (data.datasheet || "");
-            currentPdfBase64 = data.datasheet?.startsWith("data:") ? data.datasheet : "";
-            pdfNotice.textContent = data.datasheet ? "✔ Existing Datasheet attached" : "No Datasheet attached";
+          document.getElementById("editDocId").value = docId;
+          document.getElementById("pName").value = data.name || "";
+          document.getElementById("pPrice").value = data.price || "";
+          document.getElementById("pMrp").value = data.mrp || "";
+          document.getElementById("pQty").value = data.qty ?? 10;
+          document.getElementById("pOffer").value = data.offer || "";
+          document.getElementById("pCategory").value = data.category || "More";
+          document.getElementById("pKeywords").value = data.keywords || "";
+          document.getElementById("pDesc").value = data.desc || "";
 
-            variantsList.innerHTML = "";
-            if (Array.isArray(data.variants) && data.variants.length > 0) {
-              hasVariantsCheck.checked = true;
-              variantsWrap.style.display = "block";
-              data.variants.forEach(v => {
-                const cleanVImg = (!v.image || v.image.includes("all.png") || v.image.includes("logo.png")) ? "" : v.image;
-                addVariantRow(v.name, v.price, v.mrp || "", cleanVImg, v.outOfStock || false, v.desc || "");
-              });
-            } else {
-              hasVariantsCheck.checked = false;
-              variantsWrap.style.display = "none";
-            }
+          const isPlaceholder = !data.image || data.image.includes("all.png") || data.image.includes("logo.png") || data.image.includes("svg22.svg");
+          document.getElementById("pUrl").value = (data.image?.startsWith("data:") || isPlaceholder) ? "" : data.image;
+          imagePreview.src = normalizeImageUrl(data.image, true);
+          currentImageBase64 = (data.image?.startsWith("data:") && !data.image.startsWith("data:image/svg+xml")) ? data.image : "";
 
-            document.getElementById("formTitle").textContent = "Edit Component";
-            productModal.classList.add("active");
+          const dsEnabled = data.datasheetEnabled !== false;
+          enableDatasheetCheck.checked = dsEnabled;
+          syncDatasheetToggle();
+          document.getElementById("pPdfUrl").value = data.datasheet?.startsWith("data:") ? "" : (data.datasheet || "");
+          currentPdfBase64 = data.datasheet?.startsWith("data:") ? data.datasheet : "";
+          pdfNotice.textContent = data.datasheet ? "✔ Existing Datasheet attached" : "No Datasheet attached";
+
+          variantsList.innerHTML = "";
+          if (Array.isArray(data.variants) && data.variants.length > 0) {
+            hasVariantsCheck.checked = true;
+            variantsWrap.style.display = "block";
+            data.variants.forEach(v => {
+              const cleanVImg = (!v.image || v.image.includes("all.png") || v.image.includes("logo.png") || v.image.includes("svg22.svg")) ? "" : v.image;
+              addVariantRow(v.name, v.price, v.mrp || "", cleanVImg, v.outOfStock || false, v.desc || "");
+            });
+          } else {
+            hasVariantsCheck.checked = false;
+            variantsWrap.style.display = "none";
           }
+
+          reviewPhotosList.innerHTML = "";
+          if (Array.isArray(data.reviewPhotos) && data.reviewPhotos.length > 0) {
+            data.reviewPhotos.forEach(url => addReviewPhotoRow(url));
+          }
+
+          document.getElementById("formTitle").textContent = "Edit Component";
+          productModal.classList.add("active");
         };
       });
     }
@@ -605,7 +749,7 @@
     document.getElementById("adminSearch").addEventListener("input", renderFilteredProducts);
     document.getElementById("adminCatFilter").addEventListener("change", renderFilteredProducts);
 
-    // Save/Update Form Handler
+    // Save Component
     document.getElementById("productForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const saveBtn = document.getElementById("saveBtn");
@@ -613,7 +757,10 @@
       saveBtn.disabled = true;
 
       const editId = document.getElementById("editDocId").value;
-      const finalImage = currentImageBase64 || pUrl.value.trim() || "";
+      const rawMainUrl = pUrl.value.trim();
+      const normalizedMainUrl = rawMainUrl ? normalizeImageUrl(rawMainUrl, false) : "";
+      const finalImage = currentImageBase64 || (normalizedMainUrl === NO_IMG_SVG ? "" : normalizedMainUrl);
+
       const dsEnabled = enableDatasheetCheck.checked;
       const finalPdf = dsEnabled ? (currentPdfBase64 || pPdfUrl.value.trim() || "") : "";
 
@@ -628,10 +775,13 @@
           const vName = r.querySelector(".v-name").value.trim();
           const vPrice = parseFloat(r.querySelector(".v-price").value) || 0;
           const vMrp = parseFloat(r.querySelector(".v-mrp").value) || baseMrp;
-          const vImg = r.querySelector(".v-img").value.trim() || finalImage;
+          const rawVUrl = r.querySelector(".v-img").value.trim();
+          const normVUrl = rawVUrl ? normalizeImageUrl(rawVUrl, false) : "";
+          const vImg = r._variantBase64 || (normVUrl === NO_IMG_SVG ? "" : normVUrl) || finalImage;
           const vOut = r.querySelector(".v-out").checked;
           const vDesc = r.querySelector(".v-desc").value.trim();
           const vOffer = calcOfferText(vPrice, vMrp) || baseOffer;
+
           if (vName) {
             variants.push({
               name: vName,
@@ -645,6 +795,18 @@
           }
         });
       }
+
+      // Collect Unlimited Customer Review Drive Links
+      const reviewPhotos = [];
+      reviewPhotosList.querySelectorAll(".rev-photo-url").forEach(inp => {
+        const raw = inp.value.trim();
+        if (raw) {
+          const converted = normalizeImageUrl(raw, false);
+          if (converted && converted !== NO_IMG_SVG) {
+            reviewPhotos.push(converted);
+          }
+        }
+      });
 
       const groupTitle = document.getElementById("pName").value.trim();
       const defaultPrice = (variants.length > 0) ? variants[0].price : basePrice;
@@ -665,7 +827,8 @@
         datasheet: finalPdf,
         keywords: document.getElementById("pKeywords").value.trim(),
         desc: defaultDesc,
-        variants: variants
+        variants: variants,
+        reviewPhotos: reviewPhotos
       };
 
       try {
@@ -681,14 +844,12 @@
       } catch (err) {
         alert("Save Error: " + err.message);
       } finally {
-        saveBtn.textContent = "Save Component";
+        saveBtn.textContent = "💾 Save Component";
         saveBtn.disabled = false;
       }
     });
 
-    // =========================================================================
-    // ⚡ BULK JSON IMPORTER WITH STRICT VALIDATION
-    // =========================================================================
+    // Bulk JSON Importer
     const bulkInput = document.getElementById("bulkJsonInput");
     const bulkStatus = document.getElementById("bulkStatusMsg");
     const validateBtn = document.getElementById("validateBulkBtn");
@@ -699,7 +860,7 @@
 
     document.getElementById("toggleBulkPanelBtn")?.addEventListener("click", () => {
       if (!bulkDrawer) return;
-      bulkDrawer.style.display = bulkDrawer.style.display === "none" || bulkDrawer.style.display === "" ? "block" : "none";
+      bulkDrawer.style.display = (bulkDrawer.style.display === "none" || bulkDrawer.style.display === "") ? "block" : "none";
     });
     document.getElementById("closeBulkDrawerBtn")?.addEventListener("click", () => {
       if (bulkDrawer) bulkDrawer.style.display = "none";
@@ -726,13 +887,10 @@
           image: "images/red.webp",
           keywords: "5mm led red green blue yellow white",
           desc: "Forward Voltage: 2.0V - 3.2V\nCurrent: 20mA\nPack of 5 Pieces",
-          datasheet: "",
-          datasheetEnabled: false,
-          outOfStock: false,
+          reviewPhotos: [],
           variants: [
             { name: "Red 5mm (5 Pcs)", price: 10, mrp: 15, offer: "33% OFF", image: "images/red.webp", outOfStock: false },
-            { name: "Green 5mm (5 Pcs)", price: 10, mrp: 15, offer: "33% OFF", image: "images/green.webp", outOfStock: false },
-            { name: "Blue 5mm (5 Pcs)", price: 12, mrp: 15, offer: "20% OFF", image: "images/blue.webp", outOfStock: false }
+            { name: "Green 5mm (5 Pcs)", price: 10, mrp: 15, offer: "33% OFF", image: "images/green.webp", outOfStock: false }
           ]
         }
       ];
@@ -741,7 +899,7 @@
       uploadBtn.disabled = true;
       uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
-      showBulkStatus("ℹ️ Sample JSON loaded. Click '1. Validate & Preview' to test.", false);
+      showBulkStatus("Sample JSON loaded. Click '1. Validate & Preview' to verify.", false);
     });
 
     bulkInput?.addEventListener("input", () => {
@@ -754,14 +912,14 @@
     validateBtn?.addEventListener("click", () => {
       const raw = (bulkInput?.value || "").trim();
       if (!raw) {
-        showBulkStatus("❌ Paste JSON data first.", true);
+        showBulkStatus("Paste JSON data first.", true);
         return;
       }
 
       try {
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) {
-          showBulkStatus("❌ JSON must be a non-empty array: [ { ... } ]", true);
+          showBulkStatus("JSON must be a non-empty array: [ { ... } ]", true);
           return;
         }
 
@@ -770,36 +928,37 @@
 
         for (let i = 0; i < parsed.length; i++) {
           const item = parsed[i];
-          if (!item.name || typeof item.name !== "string") {
-            throw new Error(`Item #${i + 1} is missing a valid "name".`);
-          }
-          if (!item.category || typeof item.category !== "string") {
-            throw new Error(`Item #${i + 1} ("${item.name}") is missing "category".`);
-          }
-          if (item.price === undefined || item.price === "") {
-            throw new Error(`Item #${i + 1} ("${item.name}") is missing "price".`);
-          }
+          if (!item.name || typeof item.name !== "string") throw new Error(`Item #${i + 1} missing "name".`);
+          if (!item.category || typeof item.category !== "string") throw new Error(`Item #${i + 1} missing "category".`);
+          if (item.price === undefined || item.price === "") throw new Error(`Item #${i + 1} missing "price".`);
 
           const basePrice = parseFloat(item.price) || 0;
           const baseMrp = parseFloat(item.mrp) || 0;
           const baseOffer = String(item.offer || calcOfferText(basePrice, baseMrp) || "").trim();
+          const normImg = item.image ? normalizeImageUrl(String(item.image), false) : "";
+          const finalImg = normImg === NO_IMG_SVG ? "" : normImg;
 
           const cleanVariants = Array.isArray(item.variants)
             ? item.variants.map((v, vIdx) => {
-                if (!v.name) throw new Error(`Variant #${vIdx + 1} in "${item.name}" is missing "name".`);
+                if (!v.name) throw new Error(`Variant #${vIdx + 1} in "${item.name}" missing "name".`);
                 totalVariantsCount++;
                 const vPrice = parseFloat(v.price ?? basePrice) || 0;
                 const vMrp = parseFloat(v.mrp ?? baseMrp) || 0;
+                const normVImg = v.image ? normalizeImageUrl(String(v.image), false) : "";
                 return {
                   name: String(v.name).trim(),
                   price: vPrice,
                   mrp: vMrp,
                   offer: String(v.offer || calcOfferText(vPrice, vMrp) || baseOffer).trim(),
-                  image: String(v.image ?? item.image ?? "").trim(),
+                  image: (normVImg === NO_IMG_SVG ? "" : normVImg) || finalImg,
                   desc: String(v.desc ?? item.desc ?? "").trim(),
                   outOfStock: Boolean(v.outOfStock)
                 };
               })
+            : [];
+
+          const cleanRevPhotos = Array.isArray(item.reviewPhotos)
+            ? item.reviewPhotos.map(u => normalizeImageUrl(String(u), false)).filter(u => u && u !== NO_IMG_SVG)
             : [];
 
           cleanList.push({
@@ -809,13 +968,14 @@
             mrp: cleanVariants.length > 0 && cleanVariants[0].mrp ? cleanVariants[0].mrp : baseMrp,
             offer: cleanVariants.length > 0 && cleanVariants[0].offer ? cleanVariants[0].offer : baseOffer,
             qty: parseInt(item.qty) || 50,
-            image: String(item.image || "").trim(),
+            image: finalImg,
             keywords: String(item.keywords || "").trim(),
             desc: String(item.desc || "High quality electronic component for DIY projects.").trim(),
             datasheet: String(item.datasheet || "").trim(),
             datasheetEnabled: Boolean(item.datasheet && item.datasheet.trim() !== ""),
             outOfStock: Boolean(item.outOfStock),
             variants: cleanVariants,
+            reviewPhotos: cleanRevPhotos,
             timestamp: Date.now() + i
           });
         }
@@ -824,11 +984,7 @@
         uploadBtn.disabled = false;
         uploadBtn.style.opacity = "1";
         uploadBtn.style.cursor = "pointer";
-
-        showBulkStatus(
-          `✅ Ready! Validated <strong>${cleanList.length} products</strong> (with <strong>${totalVariantsCount} total variants</strong>). Click <strong>"2. Upload All to Firestore"</strong> to publish.`,
-          false
-        );
+        showBulkStatus(`✅ Ready! Validated <strong>${cleanList.length} products</strong> (${totalVariantsCount} variants).`, false);
       } catch (err) {
         validatedProductsQueue = [];
         uploadBtn.disabled = true;
@@ -840,19 +996,17 @@
 
     uploadBtn?.addEventListener("click", async () => {
       if (validatedProductsQueue.length === 0) return;
-
       uploadBtn.disabled = true;
       validateBtn.disabled = true;
       let uploaded = 0;
 
       try {
         for (const prod of validatedProductsQueue) {
-          showBulkStatus(`⏳ Uploading ${uploaded + 1} of ${validatedProductsQueue.length}: <strong>${prod.name}</strong>...`, false);
+          showBulkStatus(`Uploading ${uploaded + 1} of ${validatedProductsQueue.length}: <strong>${prod.name}</strong>...`, false);
           await addDoc(collection(db, "products"), prod);
           uploaded++;
         }
-
-        showBulkStatus(`🎉 Success! All <strong>${uploaded} products</strong> uploaded to Firestore!`, false);
+        showBulkStatus(`🎉 All <strong>${uploaded} products</strong> uploaded!`, false);
         bulkInput.value = "";
         validatedProductsQueue = [];
         await loadProducts();
