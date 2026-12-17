@@ -335,7 +335,10 @@ function updateHeaderCount() {
         "name": "TRP Electronics",
         "description": "Components Purchase",
         "image": "images/logo.png",
-        "handler": function (response) {
+          "handler": async function (response) {
+          if (typeof window.recordVerifiedOrder === "function") {
+            await window.recordVerifiedOrder(response.razorpay_payment_id, name, phone, totalAmount);
+          }
           alert(`🎉 Payment Successful! Payment ID: ${response.razorpay_payment_id}`);
 
           const orderText = cart.map(i => `• ${i.name} - ₹${i.price} x ${i.qty}`).join("\n");
