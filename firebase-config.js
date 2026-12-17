@@ -6,6 +6,7 @@ import {
   addDoc, 
   getDocs, 
   doc, 
+  setDoc,
   deleteDoc, 
   updateDoc 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -31,7 +32,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// ✅ Sabhi functions ko export karein taaki components.html aur admin.html dono inhe use kar sakein
+// ✅ Sabhi functions ko export karein taaki eshop, cart aur admin dono inhe use kar sakein
 export { 
   db, 
   auth, 
@@ -39,6 +40,7 @@ export {
   addDoc, 
   getDocs, 
   doc, 
+  setDoc,
   deleteDoc, 
   updateDoc, 
   signInWithEmailAndPassword, 
