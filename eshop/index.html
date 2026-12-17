@@ -53,8 +53,7 @@
       border: 1px solid rgba(37, 99, 235, 0.22);
       pointer-events: none;
     }
-    body.dark-mode .no-img-caption,
-    body.dark .no-img-caption {
+    body.dark-mode .no-img-caption {
       background: rgba(56, 189, 248, 0.14);
       color: #7dd3fc;
       border-color: rgba(56, 189, 248, 0.3);
@@ -69,6 +68,391 @@
     .modal-left.is-no-img img {
       max-height: 115px !important;
       width: auto;
+    }
+
+    /* EXPAND MODAL: CUSTOMER REVIEW PHOTOS ACCORDION */
+    .modal-cust-photos-wrap {
+      margin-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 12px;
+    }
+    .cust-photos-toggle-btn {
+      width: 100%;
+      background: rgba(37, 99, 235, 0.07);
+      color: #0052ff;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s;
+    }
+    body.dark-mode .cust-photos-toggle-btn {
+      background: rgba(56, 189, 248, 0.1);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .cust-photos-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 14px;
+    }
+    .cust-photos-toggle-btn.open .cust-photos-arrow {
+      transform: rotate(180deg);
+    }
+    .cust-photos-strip {
+      display: none;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 2px 6px;
+      scroll-behavior: smooth;
+    }
+    .cust-photos-strip.open {
+      display: flex;
+    }
+    .cust-photo-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      background: #0f172a;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .cust-photo-thumb:hover {
+      transform: scale(1.04);
+      border-color: #0052ff;
+    }
+
+    /* FULLSCREEN FLIPKART/AMAZON STYLE LIGHTBOX WITH DOTS */
+    .trp-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(5, 9, 20, 0.94);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .trp-lightbox.active {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lb-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lb-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    /* BOTTOM PUBLIC STORE REVIEWS SECTION (NON-BOX SLEEK GLASS STRIP) */
+    .trp-reviews-section {
+      width: 100%;
+      max-width: 1280px;
+      margin: 38px auto 16px;
+      padding: 0 16px;
+    }
+    .trp-rev-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .trp-rev-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .trp-rev-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      color: #0f172a;
+    }
+    body.dark-mode .trp-rev-title {
+      color: #f8fafc;
+    }
+    .trp-avg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(0,82,255,0.12), rgba(56,189,248,0.14));
+      border: 1px solid rgba(0,82,255,0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0052ff;
+    }
+    body.dark-mode .trp-avg-pill {
+      color: #38bdf8;
+      border-color: rgba(56,189,248,0.3);
+    }
+    .trp-feedback-trigger {
+      background: #0052ff;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 82, 255, 0.25);
+    }
+
+    /* Inline Feedback Drawer (No New Page, No Browser Alert) */
+    .trp-feedback-drawer {
+      display: none;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+    body.dark-mode .trp-feedback-drawer {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: #334155;
+    }
+    .trp-fb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .trp-fb-grid { grid-template-columns: 1fr; }
+    }
+    .trp-fb-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 13.5px;
+      outline: none;
+    }
+    body.dark-mode .trp-fb-input {
+      background: #090f1d;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    /* Interactive Half & Full Star Selector */
+    .star-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .star-picker-stars {
+      display: inline-flex;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star-unit {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: inline-block;
+    }
+    .star-unit svg {
+      width: 28px;
+      height: 28px;
+    }
+    .star-half-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 2;
+    }
+    .star-half-zone.left { left: 0; }
+    .star-half-zone.right { right: 0; }
+
+    .trp-fb-notice {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 6px 0 10px;
+      display: none;
+    }
+
+    /* Special Animated Thank You Celebration Card */
+    .trp-thankyou-card {
+      display: none;
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0,82,255,0.12), rgba(16,185,129,0.14));
+      border: 1px solid rgba(16,185,129,0.35);
+      margin-bottom: 18px;
+      animation: popCelebrate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popCelebrate {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .ty-emoji {
+      font-size: 38px;
+      display: inline-block;
+      animation: bounceWave 1.4s infinite ease-in-out;
+    }
+    @keyframes bounceWave {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(8deg); }
+    }
+
+    /* Horizontal Moveable + Auto-Scrolling Strip */
+    .trp-rev-track-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .trp-rev-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 6px 2px 12px;
+      width: 100%;
+      scrollbar-width: none;
+    }
+    .trp-rev-track::-webkit-scrollbar { display: none; }
+    .trp-rev-item {
+      min-width: 270px;
+      max-width: 310px;
+      flex-shrink: 0;
+      padding: 15px 17px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    body.dark-mode .trp-rev-item {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(51, 65, 85, 0.8);
+    }
+    .trp-rev-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #1e293b;
+      margin: 0;
+    }
+    body.dark-mode .trp-rev-text {
+      color: #e2e8f0;
+    }
+    .trp-rev-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+    body.dark-mode .trp-rev-author {
+      color: #94a3b8;
+    }
+    .verified-tick {
+      color: #10b981;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .trp-rev-arrow {
+      background: rgba(15, 23, 42, 0.08);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+      color: #0f172a;
+    }
+    body.dark-mode .trp-rev-arrow {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
     }
   </style>
 </head>
@@ -177,6 +561,59 @@
         <div class="skeleton-card shimmer"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line title"></div><div class="skeleton-line btn-bar"><div class="skeleton-price"></div><div class="skeleton-btn"></div></div></div></div>
       </div>
     </section>
+
+    <!-- PUBLIC VERIFIED STORE REVIEWS SECTION (BELOW E-SHOP) -->
+    <section class="trp-reviews-section" id="trpStoreReviewsSection">
+      <div class="trp-rev-header">
+        <div class="trp-rev-summary">
+          <h3 class="trp-rev-title">Maker & Buyer Reviews</h3>
+          <span class="trp-avg-pill" id="trpAvgRatingPill">★ 5.0 (0)</span>
+        </div>
+        <button type="button" id="toggleFeedbackDrawerBtn" class="trp-feedback-trigger">✍️ Feedback</button>
+      </div>
+
+      <!-- Inline Feedback Form (Verified Buyers Only) -->
+      <div id="trpFeedbackDrawer" class="trp-feedback-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:14px; color:#0052ff;">Rate Your TRP E-Shop Experience</strong>
+          <button type="button" id="closeFeedbackDrawerBtn" style="background:none; border:none; font-size:16px; cursor:pointer; color:#94a3b8;">✕</button>
+        </div>
+
+        <div class="star-picker-row">
+          <span style="font-size:12.5px; font-weight:700;">Tap Star (Half / Full):</span>
+          <div id="starPickerStars" class="star-picker-stars"></div>
+          <span id="selectedStarLabel" style="font-size:13px; font-weight:800; color:#f59e0b;">5.0 ★</span>
+        </div>
+
+        <div class="trp-fb-grid">
+          <input type="text" id="fbBuyerName" class="trp-fb-input" placeholder="Your Full Name" maxlength="40" />
+          <input type="text" id="fbOrderVerifyInput" class="trp-fb-input" placeholder="Order Phone (10-digit) OR Razorpay Payment ID" />
+        </div>
+
+        <textarea id="fbCommentInput" class="trp-fb-input" rows="2" placeholder="Write your honest feedback about components & delivery..." maxlength="220" style="resize:vertical; margin-bottom:8px;"></textarea>
+
+        <div id="trpFbNotice" class="trp-fb-notice"></div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="submitFeedbackBtn" class="trp-feedback-trigger">🚀 Send Feedback</button>
+          <span style="font-size:11.5px; color:#64748b;">Verified buyers can update their rating anytime.</span>
+        </div>
+      </div>
+
+      <!-- Custom Animated Celebration Card (Replaces Browser Alert) -->
+      <div id="trpThankYouCard" class="trp-thankyou-card">
+        <div class="ty-emoji">🎉</div>
+        <h4 style="margin:6px 0 4px; font-size:17px; color:#10b981;">Thank You for Your Feedback!</h4>
+        <p style="margin:0; font-size:13.5px; opacity:0.9;">Have a Happy Day! Your verified rating is now live on TRP E-Shop ✨</p>
+      </div>
+
+      <!-- Moveable + Auto-Scrolling Review Cards -->
+      <div class="trp-rev-track-wrap">
+        <button type="button" id="revScrollLeft" class="trp-rev-arrow" aria-label="Previous">‹</button>
+        <div id="trpReviewsTrack" class="trp-rev-track"></div>
+        <button type="button" id="revScrollRight" class="trp-rev-arrow" aria-label="Next">›</button>
+      </div>
+    </section>
   </main>
 
   <!-- UPGRADED POPUP SPECS MODAL -->
@@ -201,7 +638,7 @@
           </div>
         </div>
 
-        <!-- SCROLLABLE MIDDLE: Variants + Description -->
+        <!-- SCROLLABLE MIDDLE: Variants + Description + Customer Photos (Expandable) -->
         <div class="modal-full-body">
           <div id="modalVariantsContainer" class="modal-variants-box" style="display:none;">
             <span class="modal-variants-label">Select Option / Value:</span>
@@ -209,6 +646,15 @@
           </div>
 
           <div id="modalDesc" class="modal-desc"></div>
+
+          <!-- CUSTOMER PHOTOS SECTION (ONLY IN EXPAND MODAL WHEN AVAILABLE) -->
+          <div id="modalCustPhotosWrap" class="modal-cust-photos-wrap" style="display:none;">
+            <button type="button" id="toggleCustPhotosBtn" class="cust-photos-toggle-btn">
+              <span id="custPhotosLabel">📸 Customer Photos</span>
+              <span class="cust-photos-arrow">⌄</span>
+            </button>
+            <div id="custPhotosStrip" class="cust-photos-strip"></div>
+          </div>
         </div>
 
         <!-- BOTTOM FIXED ACTIONS -->
@@ -218,6 +664,17 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX FOR CUSTOMER PHOTOS (FLIPKART/AMAZON STYLE WITH DOTS) -->
+  <div id="trpPhotoLightbox" class="trp-lightbox">
+    <button type="button" id="lbCloseBtn" class="lb-close" aria-label="Close">✕</button>
+    <div class="lb-stage" id="lbStage">
+      <button type="button" id="lbPrevBtn" class="lb-nav lb-prev" aria-label="Previous">‹</button>
+      <img id="lbActiveImg" src="" alt="Customer Review Photo" />
+      <button type="button" id="lbNextBtn" class="lb-nav lb-next" aria-label="Next">›</button>
+    </div>
+    <div id="lbDotsContainer" class="lb-dots"></div>
   </div>
   
   <!-- FOOTER -->
@@ -231,18 +688,27 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script type="module">
-    import { db, collection, getDocs } from "../firebase-config.js";
+    import { db, collection, getDocs, doc, setDoc, query, where } from "../firebase-config.js";
 
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljewbda";
     const NO_IMG_SVG = "../images/svg22.svg";
 
+    // Universal Image URL Normalizer (Supports Google Drive links, local paths, HTTP URLs, Base64)
     function resolveImg(url) {
-      if (!url || url.trim() === "" || url.includes("logo.png") || url.includes("all.png")) {
+      const val = (url || "").trim();
+      if (!val || val.includes("logo.png") || val.includes("all.png")) {
         return NO_IMG_SVG;
       }
-      if (url.startsWith("data:") || url.startsWith("http://") || url.startsWith("https://")) return url;
-      if (url.startsWith("/")) return url;
-      if (url.startsWith("../")) return url;
+      if (val.startsWith("data:")) return val;
+
+      const driveMatch = val.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      }
+
+      if (val.startsWith("http://") || val.startsWith("https://")) return val;
+      if (val.startsWith("/")) return val;
+      if (val.startsWith("../")) return val;
       return "../" + url;
     }
 
@@ -271,6 +737,89 @@
       }
       return `<strong>Description:</strong> ${descText}`;
     }
+
+    // =========================================================================
+    // FULLSCREEN LIGHTBOX VIEWER FOR CUSTOMER REVIEW PHOTOS (WITH DOTS & SWIPE)
+    // =========================================================================
+    let lightboxPhotos = [];
+    let lightboxIdx = 0;
+
+    function openPhotoLightbox(photos, startIndex = 0) {
+      if (!Array.isArray(photos) || photos.length === 0) return;
+      lightboxPhotos = photos;
+      lightboxIdx = startIndex;
+      const lb = document.getElementById("trpPhotoLightbox");
+      renderLightboxSlide();
+      lb?.classList.add("active");
+    }
+
+    function renderLightboxSlide() {
+      const imgEl = document.getElementById("lbActiveImg");
+      const dotsEl = document.getElementById("lbDotsContainer");
+      const prevBtn = document.getElementById("lbPrevBtn");
+      const nextBtn = document.getElementById("lbNextBtn");
+
+      if (imgEl) {
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = NO_IMG_SVG; };
+        imgEl.src = lightboxPhotos[lightboxIdx];
+      }
+      if (prevBtn) prevBtn.style.display = lightboxPhotos.length > 1 ? "block" : "none";
+      if (nextBtn) nextBtn.style.display = lightboxPhotos.length > 1 ? "block" : "none";
+
+      if (dotsEl) {
+        dotsEl.innerHTML = lightboxPhotos.map((_, i) => `
+          <button type="button" class="lb-dot ${i === lightboxIdx ? 'active' : ''}" data-i="${i}" aria-label="Photo ${i + 1}"></button>
+        `).join("");
+        dotsEl.querySelectorAll(".lb-dot").forEach(dot => {
+          dot.onclick = () => {
+            lightboxIdx = parseInt(dot.dataset.i, 10);
+            renderLightboxSlide();
+          };
+        });
+      }
+    }
+
+    document.getElementById("lbPrevBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      lightboxIdx = (lightboxIdx - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+      renderLightboxSlide();
+    });
+    document.getElementById("lbNextBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      lightboxIdx = (lightboxIdx + 1) % lightboxPhotos.length;
+      renderLightboxSlide();
+    });
+    document.getElementById("lbCloseBtn")?.addEventListener("click", () => {
+      document.getElementById("trpPhotoLightbox")?.classList.remove("active");
+    });
+    document.getElementById("trpPhotoLightbox")?.addEventListener("click", (e) => {
+      if (e.target.id === "trpPhotoLightbox" || e.target.id === "lbStage") {
+        document.getElementById("trpPhotoLightbox")?.classList.remove("active");
+      }
+    });
+
+    // Touch swipe support inside Lightbox
+    let lbTouchStartX = 0;
+    document.getElementById("lbStage")?.addEventListener("touchstart", (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById("lbStage")?.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 45 && lightboxPhotos.length > 1) {
+        lightboxIdx = diff < 0
+          ? (lightboxIdx + 1) % lightboxPhotos.length
+          : (lightboxIdx - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+        renderLightboxSlide();
+      }
+    }, { passive: true });
+
+    // Toggle Customer Photos Accordion inside Expand Modal
+    document.getElementById("toggleCustPhotosBtn")?.addEventListener("click", () => {
+      const btn = document.getElementById("toggleCustPhotosBtn");
+      const strip = document.getElementById("custPhotosStrip");
+      btn?.classList.toggle("open");
+      strip?.classList.toggle("open");
+    });
 
     function applyVariantToCard(card, idx) {
       const variants = card._variantsData;
@@ -359,6 +908,7 @@
       const desc = card.getAttribute("data-desc") || "High quality electronic component for DIY projects.";
       const isOut = card.getAttribute("data-out-of-stock") === "true";
       const datasheet = card.getAttribute("data-datasheet") || "";
+      const reviewPhotos = Array.isArray(card._reviewPhotos) ? card._reviewPhotos : [];
 
       const updateDOM = () => {
         const modalLeft = document.querySelector(".modal-left");
@@ -371,6 +921,34 @@
         const modalDesc = document.getElementById("modalDesc");
         const modalCartBtn = document.getElementById("modalAddCart");
         const modalPdfBtn = document.getElementById("modalDatasheet");
+
+        // Customer Photos Section (Only inside Expand Modal)
+        const custWrap = document.getElementById("modalCustPhotosWrap");
+        const custLabel = document.getElementById("custPhotosLabel");
+        const custStrip = document.getElementById("custPhotosStrip");
+        const custBtn = document.getElementById("toggleCustPhotosBtn");
+
+        if (custWrap && custStrip && custLabel && custBtn) {
+          if (reviewPhotos.length > 0) {
+            custWrap.style.display = "block";
+            custLabel.textContent = `📸 Customer Review Photos (${reviewPhotos.length})`;
+            custBtn.classList.remove("open");
+            custStrip.classList.remove("open");
+            custStrip.innerHTML = reviewPhotos.map((u, i) => `
+              <img src="${resolveImg(u)}" class="cust-photo-thumb" data-idx="${i}" alt="Customer Photo ${i + 1}" onerror="this.style.display='none';" />
+            `).join("");
+            const resolvedList = reviewPhotos.map(u => resolveImg(u));
+            custStrip.querySelectorAll(".cust-photo-thumb").forEach(thumb => {
+              thumb.onclick = (ev) => {
+                ev.stopPropagation();
+                openPhotoLightbox(resolvedList, parseInt(thumb.dataset.idx, 10));
+              };
+            });
+          } else {
+            custWrap.style.display = "none";
+            custStrip.innerHTML = "";
+          }
+        }
 
         if (modalImg) {
           syncNoImgBadge(modalLeft, isFallback);
@@ -521,6 +1099,7 @@
               card.setAttribute("data-image", cardImg);
               card.setAttribute("data-datasheet", showDatasheet ? p.datasheet : "");
               card.setAttribute("data-out-of-stock", currentItem.outOfStock ? "true" : "false");
+              card._reviewPhotos = Array.isArray(p.reviewPhotos) ? p.reviewPhotos : [];
 
               if (hasVariants) {
                 card._variantsData = p.variants;
@@ -528,7 +1107,6 @@
                 card._selectedVariantIndex = 0;
                 card._userManuallyPicked = false;
              
-                // Preload all variant images in background so switching is 100% instant (0ms delay)
                 p.variants.forEach((v, idx) => {
                   if (idx > 0 && v.image) {
                     const preloadImg = new Image();
@@ -1006,15 +1584,230 @@
       });
     }
 
-    fetchLiveComponents();
-    function syncShopCartCount() {
-      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-      const total = cart.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 1), 0);
-      document.querySelectorAll(".cart-count-val, #cart-count").forEach(el => el.innerText = total);
+    // =========================================================================
+    // PUBLIC VERIFIED STORE REVIEWS (HALF/FULL STARS + 1 CARD PER BUYER)
+    // =========================================================================
+    let chosenRating = 5.0;
+    let autoScrollTimer = null;
+
+    function renderStarSVG(fillType) {
+      // fillType: "full", "half", "empty"
+      const gradId = "halfG_" + Math.random().toString(36).slice(2, 7);
+      if (fillType === "full") {
+        return `<svg viewBox="0 0 24 24" width="16" height="16" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+      }
+      if (fillType === "half") {
+        return `<svg viewBox="0 0 24 24" width="16" height="16"><defs><linearGradient id="${gradId}"><stop offset="50%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#cbd5e1"/></linearGradient></defs><path fill="url(#${gradId})" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" width="16" height="16" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
     }
-    syncShopCartCount();
-    window.addEventListener("pageshow", syncShopCartCount);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncShopCartCount(); });
+
+    function buildStarsHTML(ratingVal) {
+      const r = Math.max(0.5, Math.min(5, parseFloat(ratingVal) || 5));
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        if (r >= i) html += renderStarSVG("full");
+        else if (r >= i - 0.5) html += renderStarSVG("half");
+        else html += renderStarSVG("empty");
+      }
+      return html;
+    }
+
+    function renderStarPicker() {
+      const picker = document.getElementById("starPickerStars");
+      const label = document.getElementById("selectedStarLabel");
+      if (!picker) return;
+      picker.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const unit = document.createElement("span");
+        unit.className = "star-unit";
+        const state = chosenRating >= i ? "full" : (chosenRating >= i - 0.5 ? "half" : "empty");
+        unit.innerHTML = `
+          ${renderStarSVG(state)}
+          <span class="star-half-zone left" data-val="${i - 0.5}"></span>
+          <span class="star-half-zone right" data-val="${i}"></span>
+        `;
+        unit.querySelectorAll(".star-half-zone").forEach(zone => {
+          zone.onclick = () => {
+            chosenRating = parseFloat(zone.dataset.val);
+            if (label) label.textContent = `${chosenRating.toFixed(1)} ★`;
+            renderStarPicker();
+          };
+        });
+        picker.appendChild(unit);
+      }
+    }
+    renderStarPicker();
+
+    function showFbNotice(msg, isError = true) {
+      const box = document.getElementById("trpFbNotice");
+      if (!box) return;
+      box.style.display = "block";
+      box.style.color = isError ? "#ef4444" : "#10b981";
+      box.textContent = msg;
+    }
+
+    document.getElementById("toggleFeedbackDrawerBtn")?.addEventListener("click", () => {
+      const drawer = document.getElementById("trpFeedbackDrawer");
+      const tyCard = document.getElementById("trpThankYouCard");
+      if (tyCard) tyCard.style.display = "none";
+      if (!drawer) return;
+
+      const isOpen = drawer.style.display === "block";
+      drawer.style.display = isOpen ? "none" : "block";
+
+      // Auto-fill if buyer completed an order on this device
+      if (!isOpen) {
+        try {
+          const savedOrder = JSON.parse(localStorage.getItem("trp_last_verified_order") || "null");
+          if (savedOrder) {
+            const nameInp = document.getElementById("fbBuyerName");
+            const verInp = document.getElementById("fbOrderVerifyInput");
+            if (nameInp && !nameInp.value && savedOrder.buyerName) nameInp.value = savedOrder.buyerName;
+            if (verInp && !verInp.value) verInp.value = savedOrder.paymentId || savedOrder.phone || "";
+          }
+        } catch (_) {}
+      }
+    });
+
+    document.getElementById("closeFeedbackDrawerBtn")?.addEventListener("click", () => {
+      const drawer = document.getElementById("trpFeedbackDrawer");
+      if (drawer) drawer.style.display = "none";
+    });
+
+    async function loadStoreReviews() {
+      const track = document.getElementById("trpReviewsTrack");
+      const avgPill = document.getElementById("trpAvgRatingPill");
+      if (!track) return;
+
+      try {
+        const snap = await getDocs(collection(db, "store_reviews"));
+        const reviews = [];
+        snap.forEach(d => reviews.push({ id: d.id, ...d.data() }));
+        reviews.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        if (reviews.length === 0) {
+          if (avgPill) avgPill.textContent = "★ 5.0 (Verified Store)";
+          track.innerHTML = `
+            <div class="trp-rev-item">
+              <p class="trp-rev-text">Genuine electronics components, fast dispatch, and accurate specifications for DIY projects.</p>
+              <div style="display:flex; gap:2px;">${buildStarsHTML(5)}</div>
+              <div class="trp-rev-author"><span>TRP Community</span><span class="verified-tick">✔ Verified Store</span></div>
+            </div>
+          `;
+          return;
+        }
+
+        const avg = (reviews.reduce((s, r) => s + (parseFloat(r.rating) || 5), 0) / reviews.length).toFixed(1);
+        if (avgPill) avgPill.textContent = `★ ${avg} (${reviews.length})`;
+
+        track.innerHTML = reviews.map(r => `
+          <div class="trp-rev-item">
+            <p class="trp-rev-text">${(r.comment || "").replace(/</g, "&lt;")}</p>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="display:inline-flex;">${buildStarsHTML(r.rating)}</span>
+              <span style="font-size:11.5px; font-weight:700; color:#f59e0b;">${Number(r.rating).toFixed(1)}</span>
+            </div>
+            <div class="trp-rev-author">
+              <span>${(r.buyerName || "Verified Buyer").replace(/</g, "&lt;")}</span>
+              <span class="verified-tick">✔ Verified Buyer</span>
+            </div>
+          </div>
+        `).join("");
+
+        startReviewsAutoScroll();
+      } catch (err) {
+        console.error("Reviews load error:", err);
+      }
+    }
+
+    function startReviewsAutoScroll() {
+      const track = document.getElementById("trpReviewsTrack");
+      if (!track) return;
+      if (autoScrollTimer) clearInterval(autoScrollTimer);
+
+      autoScrollTimer = setInterval(() => {
+        if (track.matches(":hover") || track.scrollWidth <= track.clientWidth) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (track.scrollLeft >= maxScroll - 10) {
+          track.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          track.scrollBy({ left: 290, behavior: "smooth" });
+        }
+      }, 3400);
+    }
+
+    document.getElementById("revScrollLeft")?.addEventListener("click", () => {
+      document.getElementById("trpReviewsTrack")?.scrollBy({ left: -290, behavior: "smooth" });
+    });
+    document.getElementById("revScrollRight")?.addEventListener("click", () => {
+      document.getElementById("trpReviewsTrack")?.scrollBy({ left: 290, behavior: "smooth" });
+    });
+
+    // Submit / Update Verified Buyer Review (Strict Order Verification)
+    document.getElementById("submitFeedbackBtn")?.addEventListener("click", async () => {
+      const buyerName = (document.getElementById("fbBuyerName")?.value || "").trim();
+      const verifyKey = (document.getElementById("fbOrderVerifyInput")?.value || "").trim();
+      const comment = (document.getElementById("fbCommentInput")?.value || "").trim();
+      const submitBtn = document.getElementById("submitFeedbackBtn");
+
+      if (!buyerName) return showFbNotice("Please enter your name.", true);
+      if (!verifyKey) return showFbNotice("Enter your 10-digit order phone number or Razorpay Payment ID.", true);
+      if (!comment) return showFbNotice("Please write a short review message.", true);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Verifying Order...";
+
+      try {
+        // Verify against Firestore verified_orders collection
+        const ordersSnap = await getDocs(collection(db, "verified_orders"));
+        let matchedOrder = null;
+
+        ordersSnap.forEach(d => {
+          const o = d.data();
+          if (
+            (o.paymentId && o.paymentId.toLowerCase() === verifyKey.toLowerCase()) ||
+            (o.phone && o.phone === verifyKey)
+          ) {
+            matchedOrder = o;
+          }
+        });
+
+        if (!matchedOrder) {
+          showFbNotice("Only verified buyers who have completed at least one purchase can submit ratings.", true);
+          submitBtn.disabled = false;
+          submitBtn.textContent = "🚀 Send Feedback";
+          return;
+        }
+
+        // One-card-per-buyer key (uses verified phone or paymentId so editing overwrites same card)
+        const buyerDocKey = "buyer_" + (matchedOrder.phone || matchedOrder.paymentId).replace(/[^a-zA-Z0-9]/g, "_");
+
+        await setDoc(doc(db, "store_reviews", buyerDocKey), {
+          buyerName: buyerName,
+          rating: chosenRating,
+          comment: comment,
+          verifiedPaymentId: matchedOrder.paymentId,
+          updatedAt: Date.now()
+        });
+
+        // Hide drawer and show custom animated celebration card
+        const drawer = document.getElementById("trpFeedbackDrawer");
+        const tyCard = document.getElementById("trpThankYouCard");
+        if (drawer) drawer.style.display = "none";
+        if (tyCard) tyCard.style.display = "block";
+
+        await loadStoreReviews();
+      } catch (err) {
+        showFbNotice("Could not submit feedback: " + err.message, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🚀 Send Feedback";
+      }
+    });
+
+    fetchLiveComponents();
+    loadStoreReviews();
   </script>
 </body>
 </html>
