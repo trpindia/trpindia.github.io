@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- 4. SHARED CART STORAGE GLOBAL LOGIC ---------- */
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
-  const deliveryCharge = 89;
+  const deliveryCharge = 0;
   const freeDeliveryLimit = 699;
 
   function saveCart() {
