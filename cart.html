@@ -156,6 +156,36 @@
 
   <button id="darkModeToggle" class="tap-effect">🌙 Dark Mode</button>
 
+  <!-- Verified Order Recorder (Connects Razorpay to Firestore) -->
+  <script type="module">
+    import { db, doc, setDoc } from "./firebase-config.js";
+
+    window.recordVerifiedOrder = async function(paymentId, buyerName, phone, totalAmount) {
+      const cleanId = String(paymentId || "").trim();
+      const cleanPhone = String(phone || "").trim();
+      if (!cleanId) return;
+
+      // Local backup so E-Shop auto-fills buyer details for feedback
+      localStorage.setItem("trp_last_verified_order", JSON.stringify({
+        paymentId: cleanId,
+        phone: cleanPhone,
+        buyerName: buyerName || "Verified Buyer",
+        timestamp: Date.now()
+      }));
+
+      try {
+        await setDoc(doc(db, "verified_orders", cleanId), {
+          paymentId: cleanId,
+          phone: cleanPhone,
+          buyerName: buyerName || "Verified Buyer",
+          totalAmount: Number(totalAmount) || 0,
+          createdAt: Date.now()
+        });
+      } catch (err) {
+        console.error("Order record error:", err);
+      }
+    };
+  </script>
   <script src="script.js"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </body>
