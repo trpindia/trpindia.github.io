@@ -214,32 +214,35 @@
       background: #38bdf8;
     }
 
-    /* BOTTOM PUBLIC STORE REVIEWS SECTION (MOBILE + DESKTOP UPGRADE) */
+  /* BOTTOM PUBLIC STORE REVIEWS SECTION (MOBILE + DESKTOP UPGRADE) */
     .trp-reviews-section {
       width: 100%;
       max-width: 1280px;
       margin: 34px auto 24px;
       padding: 0 14px;
+      box-sizing: border-box;
     }
     .trp-rev-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 10px;
       margin-bottom: 14px;
     }
     .trp-rev-summary {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
     .trp-rev-title {
       font-size: 18px;
       font-weight: 800;
       margin: 0;
       color: #0f172a;
+      white-space: nowrap;
     }
     body.dark-mode .trp-rev-title {
       color: #f8fafc;
@@ -255,6 +258,7 @@
       font-size: 13px;
       font-weight: 800;
       color: #0052ff;
+      white-space: nowrap;
     }
     body.dark-mode .trp-avg-pill {
       color: #38bdf8;
@@ -272,6 +276,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 82, 255, 0.25);
     }
 
@@ -295,9 +300,6 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    @media (max-width: 640px) {
-      .trp-fb-grid { grid-template-columns: 1fr; }
-    }
     .trp-fb-input {
       width: 100%;
       padding: 10px 13px;
@@ -307,11 +309,192 @@
       color: #0f172a;
       font-size: 13.5px;
       outline: none;
+      box-sizing: border-box;
     }
     body.dark-mode .trp-fb-input {
       background: #090f1d;
       border-color: #334155;
       color: #f8fafc;
+    }
+
+    /* Interactive Half & Full Star Selector */
+    .star-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .star-picker-stars {
+      display: inline-flex;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star-unit {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: inline-block;
+    }
+    .star-unit svg {
+      width: 28px;
+      height: 28px;
+    }
+    .star-half-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 2;
+    }
+    .star-half-zone.left { left: 0; }
+    .star-half-zone.right { right: 0; }
+
+    .trp-fb-notice {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 6px 0 10px;
+      display: none;
+    }
+
+    /* Special Animated Thank You Celebration Card */
+    .trp-thankyou-card {
+      display: none;
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0,82,255,0.12), rgba(16,185,129,0.14));
+      border: 1px solid rgba(16,185,129,0.35);
+      margin-bottom: 18px;
+      animation: popCelebrate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popCelebrate {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .ty-emoji {
+      font-size: 38px;
+      display: inline-block;
+      animation: bounceWave 1.4s infinite ease-in-out;
+    }
+    @keyframes bounceWave {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(8deg); }
+    }
+
+    /* Horizontal Moveable + Auto-Scrolling Strip */
+    .trp-rev-track-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trp-rev-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding: 6px 0 14px;
+      width: 100%;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .trp-rev-track::-webkit-scrollbar { display: none; }
+
+    /* Desktop: Exact 3 Full Cards (No cutting) */
+    .trp-rev-item {
+      flex: 0 0 calc((100% - 28px) / 3);
+      min-width: calc((100% - 28px) / 3);
+      max-width: calc((100% - 28px) / 3);
+      scroll-snap-align: start;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 82, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+    body.dark-mode .trp-rev-item {
+      background: #0f172a;
+      border-color: rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .trp-rev-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      margin: 0;
+      word-break: break-word;
+    }
+    body.dark-mode .trp-rev-text {
+      color: #e2e8f0;
+    }
+    .trp-rev-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 8px;
+    }
+    body.dark-mode .trp-rev-author {
+      color: #cbd5e1;
+    }
+    .verified-tick {
+      color: #10b981;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .trp-rev-arrow {
+      background: #ffffff;
+      border: 1px solid rgba(0, 82, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+      color: #0052ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark-mode .trp-rev-arrow {
+      background: #1e293b;
+      border-color: #334155;
+      color: #38bdf8;
+    }
+
+    /* Tablet: Exact 2 Full Cards */
+    @media (max-width: 960px) {
+      .trp-rev-item {
+        flex: 0 0 calc((100% - 14px) / 2);
+        min-width: calc((100% - 14px) / 2);
+        max-width: calc((100% - 14px) / 2);
+      }
+    }
+
+    /* Mobile: Exact 1 Full Card + Header & Feedback on Same Line */
+    @media (max-width: 640px) {
+      .trp-fb-grid { grid-template-columns: 1fr; }
+      .trp-rev-arrow { display: none !important; }
+      .trp-rev-title { font-size: 16.5px; }
+      .trp-avg-pill { font-size: 12px; padding: 3px 9px; }
+      .trp-feedback-trigger { padding: 7px 12px; font-size: 12px; }
+      .trp-rev-item {
+        flex: 0 0 100%;
+        min-width: 100%;
+        max-width: 100%;
+      }
     }
 
     /* Interactive Half & Full Star Selector */
@@ -587,7 +770,7 @@
     <section class="trp-reviews-section" id="trpStoreReviewsSection">
       <div class="trp-rev-header">
         <div class="trp-rev-summary">
-          <h3 class="trp-rev-title">Maker & Buyer Reviews</h3>
+          <h3 class="trp-rev-title">Reviews</h3>
           <span class="trp-avg-pill" id="trpAvgRatingPill">★ 5.0</span>
         </div>
         <button type="button" id="toggleFeedbackDrawerBtn" class="trp-feedback-trigger">✍️ Feedback</button>
