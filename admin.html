@@ -120,7 +120,7 @@
       <h2>TRP Admin Center</h2>
       <p>Sign in to manage E-Shop inventory & customer galleries</p>
       <label>Admin Email</label>
-      <input type="email" id="adminEmail" placeholder="admin@trpelectronics.in" />
+      <input type="email" id="adminEmail" placeholder="SOORY, YOU AREN'T ADMIN" />
       <label>Password</label>
       <input type="password" id="adminPass" placeholder="••••••••" />
       <button id="loginBtn" class="btn-primary" style="width:100%; justify-content:center; padding:13px; margin-top:6px;">Login to Dashboard</button>
@@ -138,6 +138,7 @@
       <div class="topbar-actions">
         <button id="openModalBtn" class="btn-primary">➕ Add New Component</button>
         <button type="button" id="toggleBulkPanelBtn" class="btn-secondary">⚡ Bulk JSON Import</button>
+        <button type="button" id="toggleReviewsPanelBtn" class="btn-secondary">⭐ Reviews</button>
         <button id="logoutBtn" class="btn-danger-outline">Logout</button>
       </div>
     </header>
@@ -177,6 +178,17 @@
           <button type="button" id="validateBulkBtn" class="btn-primary">🔍 1. Validate & Preview</button>
           <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: not-allowed; opacity: 0.45;">🚀 2. Upload All to Firestore</button>
           <button type="button" id="clearBulkBtn" class="btn-danger-outline">Clear</button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE MANAGE REVIEWS PANEL -->
+      <div id="manageReviewsDrawer" class="bulk-drawer" style="border-left-color: #f59e0b;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="color:#f59e0b; font-weight:700; font-size:15px;">⭐ Customer Reviews</span>
+          <button type="button" id="closeReviewsDrawerBtn" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; padding:6px 10px; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div id="adminReviewsList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:10px;">
+          <p style="color:#94a3b8; font-size:13px;">Loading reviews...</p>
         </div>
       </div>
 
@@ -1027,6 +1039,61 @@
       uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
     });
+
+    // Manage & Delete Store Reviews
+    const reviewsDrawer = document.getElementById("manageReviewsDrawer");
+    const adminReviewsList = document.getElementById("adminReviewsList");
+
+    document.getElementById("toggleReviewsPanelBtn")?.addEventListener("click", () => {
+      if (!reviewsDrawer) return;
+      const isHidden = (reviewsDrawer.style.display === "none" || reviewsDrawer.style.display === "");
+      reviewsDrawer.style.display = isHidden ? "block" : "none";
+      if (isHidden) loadAdminReviews();
+    });
+
+    document.getElementById("closeReviewsDrawerBtn")?.addEventListener("click", () => {
+      if (reviewsDrawer) reviewsDrawer.style.display = "none";
+    });
+
+    async function loadAdminReviews() {
+      if (!adminReviewsList) return;
+      adminReviewsList.innerHTML = "<p style='color:#94a3b8; font-size:13px;'>Loading reviews...</p>";
+      try {
+        const snap = await getDocs(collection(db, "store_reviews"));
+        const reviews = [];
+        snap.forEach(d => reviews.push({ id: d.id, ...d.data() }));
+        reviews.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        if (reviews.length === 0) {
+          adminReviewsList.innerHTML = "<p style='color:#94a3b8; font-size:13px;'>No customer reviews yet.</p>";
+          return;
+        }
+
+        adminReviewsList.innerHTML = reviews.map(r => `
+          <div style="background:#090f1d; border:1px solid #334155; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#f8fafc; font-size:13.5px;">${(r.buyerName || "Buyer").replace(/</g, "&lt;")}</strong>
+              <span style="color:#f59e0b; font-size:12px; font-weight:700;">★ ${Number(r.rating || 5).toFixed(1)}</span>
+            </div>
+            <p style="margin:0; font-size:12.5px; color:#cbd5e1;">${(r.comment || "").replace(/</g, "&lt;")}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <span style="font-size:10.5px; color:#64748b;">ID: ${r.verifiedPaymentId || "N/A"}</span>
+              <button type="button" class="del-rev-btn del-btn" data-id="${r.id}">🗑️ Delete</button>
+            </div>
+          </div>
+        `).join("");
+
+        adminReviewsList.querySelectorAll(".del-rev-btn").forEach(btn => {
+          btn.onclick = async () => {
+            if (!confirm("Delete this review permanently?")) return;
+            await deleteDoc(doc(db, "store_reviews", btn.dataset.id));
+            loadAdminReviews();
+          };
+        });
+      } catch (err) {
+        adminReviewsList.innerHTML = `<p style='color:#f87171; font-size:13px;'>Error: ${err.message}</p>`;
+      }
+    }
   </script>
 </body>
 </html>
