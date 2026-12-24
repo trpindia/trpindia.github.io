@@ -214,19 +214,19 @@
       background: #38bdf8;
     }
 
-    /* BOTTOM PUBLIC STORE REVIEWS SECTION (NON-BOX SLEEK GLASS STRIP) */
+    /* BOTTOM PUBLIC STORE REVIEWS SECTION (MOBILE + DESKTOP UPGRADE) */
     .trp-reviews-section {
       width: 100%;
       max-width: 1280px;
-      margin: 38px auto 16px;
-      padding: 0 16px;
+      margin: 34px auto 24px;
+      padding: 0 14px;
     }
     .trp-rev-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
     .trp-rev-summary {
@@ -275,10 +275,10 @@
       box-shadow: 0 4px 12px rgba(0, 82, 255, 0.25);
     }
 
-    /* Inline Feedback Drawer (No New Page, No Browser Alert) */
+    /* Inline Feedback Drawer */
     .trp-feedback-drawer {
       display: none;
-      background: rgba(248, 250, 252, 0.9);
+      background: rgba(248, 250, 252, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 16px;
       padding: 18px;
@@ -286,7 +286,7 @@
       backdrop-filter: blur(10px);
     }
     body.dark-mode .trp-feedback-drawer {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       border-color: #334155;
     }
     .trp-fb-grid {
@@ -385,40 +385,46 @@
       position: relative;
       display: flex;
       align-items: center;
+      gap: 10px;
     }
     .trp-rev-track {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       scroll-behavior: smooth;
-      padding: 6px 2px 12px;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 14px;
       width: 100%;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .trp-rev-track::-webkit-scrollbar { display: none; }
     .trp-rev-item {
-      min-width: 270px;
-      max-width: 310px;
+      min-width: 280px;
+      max-width: 320px;
+      scroll-snap-align: start;
       flex-shrink: 0;
-      padding: 15px 17px;
+      padding: 16px 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      backdrop-filter: blur(8px);
+      background: #ffffff;
+      border: 1px solid rgba(0, 82, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     body.dark-mode .trp-rev-item {
-      background: rgba(15, 23, 42, 0.72);
-      border-color: rgba(51, 65, 85, 0.8);
+      background: #0f172a;
+      border-color: rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
     .trp-rev-text {
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #1e293b;
       margin: 0;
+      word-break: break-word;
     }
     body.dark-mode .trp-rev-text {
       color: #e2e8f0;
@@ -427,12 +433,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #475569;
+      color: #334155;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 8px;
     }
     body.dark-mode .trp-rev-author {
-      color: #94a3b8;
+      color: #cbd5e1;
     }
     .verified-tick {
       color: #10b981;
@@ -440,19 +448,32 @@
       font-weight: 700;
     }
     .trp-rev-arrow {
-      background: rgba(15, 23, 42, 0.08);
-      border: none;
-      width: 34px;
-      height: 34px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 82, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 18px;
       flex-shrink: 0;
-      color: #0f172a;
+      color: #0052ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     body.dark-mode .trp-rev-arrow {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
+      background: #1e293b;
+      border-color: #334155;
+      color: #38bdf8;
+    }
+    @media (max-width: 640px) {
+      .trp-rev-arrow { display: none !important; }
+      .trp-rev-item {
+        min-width: 82%;
+        max-width: 82%;
+      }
+      .trp-rev-title { font-size: 16px; }
     }
   </style>
 </head>
@@ -567,7 +588,7 @@
       <div class="trp-rev-header">
         <div class="trp-rev-summary">
           <h3 class="trp-rev-title">Maker & Buyer Reviews</h3>
-          <span class="trp-avg-pill" id="trpAvgRatingPill">★ 5.0 (0)</span>
+          <span class="trp-avg-pill" id="trpAvgRatingPill">★ 5.0</span>
         </div>
         <button type="button" id="toggleFeedbackDrawerBtn" class="trp-feedback-trigger">✍️ Feedback</button>
       </div>
@@ -596,11 +617,11 @@
 
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <button type="button" id="submitFeedbackBtn" class="trp-feedback-trigger">🚀 Send Feedback</button>
-          <span style="font-size:11.5px; color:#64748b;">Verified buyers can update their rating anytime.</span>
+          <span style="font-size:11.5px; color:#64748b;">Verified buyers can share multiple reviews.</span>
         </div>
       </div>
 
-      <!-- Custom Animated Celebration Card (Replaces Browser Alert) -->
+      <!-- Custom Animated Celebration Card -->
       <div id="trpThankYouCard" class="trp-thankyou-card">
         <div class="ty-emoji">🎉</div>
         <h4 style="margin:6px 0 4px; font-size:17px; color:#10b981;">Thank You for Your Feedback!</h4>
@@ -622,7 +643,6 @@
       <button type="button" id="closeModal" class="close-modal" aria-label="Close">✕</button>
       
       <div class="modal-body" id="modalBodyAnim">
-        <!-- TOP HEADER: Left Borderless Large Image + Right Main Title, Variant & Price -->
         <div class="modal-top-header">
           <div class="modal-left">
             <img id="modalImg" src="" alt="Product Image" />
@@ -638,7 +658,6 @@
           </div>
         </div>
 
-        <!-- SCROLLABLE MIDDLE: Variants + Description + Customer Photos (Expandable) -->
         <div class="modal-full-body">
           <div id="modalVariantsContainer" class="modal-variants-box" style="display:none;">
             <span class="modal-variants-label">Select Option / Value:</span>
@@ -657,7 +676,6 @@
           </div>
         </div>
 
-        <!-- BOTTOM FIXED ACTIONS -->
         <div class="modal-actions">
           <a id="modalDatasheet" href="#" download class="datasheet-btn" target="_blank">📥 Download Datasheet</a>
           <button type="button" id="modalAddCart" class="cart-action-btn add-cart"><span>🛒</span> Pick</button>
@@ -666,7 +684,7 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN LIGHTBOX FOR CUSTOMER PHOTOS (FLIPKART/AMAZON STYLE WITH DOTS) -->
+  <!-- FULLSCREEN LIGHTBOX FOR CUSTOMER PHOTOS -->
   <div id="trpPhotoLightbox" class="trp-lightbox">
     <button type="button" id="lbCloseBtn" class="lb-close" aria-label="Close">✕</button>
     <div class="lb-stage" id="lbStage">
@@ -693,7 +711,6 @@
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljewbda";
     const NO_IMG_SVG = "../images/svg22.svg";
 
-    // Universal Image URL Normalizer (Supports Google Drive links, local paths, HTTP URLs, Base64)
     function resolveImg(url) {
       const val = (url || "").trim();
       if (!val || val.includes("logo.png") || val.includes("all.png")) {
@@ -738,9 +755,7 @@
       return `<strong>Description:</strong> ${descText}`;
     }
 
-    // =========================================================================
-    // FULLSCREEN LIGHTBOX VIEWER FOR CUSTOMER REVIEW PHOTOS (WITH DOTS & SWIPE)
-    // =========================================================================
+    // FULLSCREEN LIGHTBOX VIEWER
     let lightboxPhotos = [];
     let lightboxIdx = 0;
 
@@ -798,7 +813,6 @@
       }
     });
 
-    // Touch swipe support inside Lightbox
     let lbTouchStartX = 0;
     document.getElementById("lbStage")?.addEventListener("touchstart", (e) => {
       lbTouchStartX = e.changedTouches[0].screenX;
@@ -813,7 +827,6 @@
       }
     }, { passive: true });
 
-    // Toggle Customer Photos Accordion inside Expand Modal
     document.getElementById("toggleCustPhotosBtn")?.addEventListener("click", () => {
       const btn = document.getElementById("toggleCustPhotosBtn");
       const strip = document.getElementById("custPhotosStrip");
@@ -922,7 +935,6 @@
         const modalCartBtn = document.getElementById("modalAddCart");
         const modalPdfBtn = document.getElementById("modalDatasheet");
 
-        // Customer Photos Section (Only inside Expand Modal)
         const custWrap = document.getElementById("modalCustPhotosWrap");
         const custLabel = document.getElementById("custPhotosLabel");
         const custStrip = document.getElementById("custPhotosStrip");
@@ -1204,7 +1216,6 @@
           }
         });
 
-        // Card Dropdown interactions
         container.querySelectorAll(".custom-variant-wrap").forEach(wrap => {
           const trigger = wrap.querySelector(".custom-variant-trigger");
           const card = wrap.closest(".product-card");
@@ -1237,7 +1248,6 @@
           }
         });
 
-        // Open Full Specs Modal
         container.querySelectorAll(".expand-btn").forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
@@ -1308,7 +1318,6 @@
           };
         }
 
-        // Add to Cart
         container.querySelectorAll(".add-cart").forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
@@ -1321,7 +1330,6 @@
           };
         });
 
-        // Notify
         container.querySelectorAll(".notify-stock-btn").forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
@@ -1585,13 +1593,12 @@
     }
 
     // =========================================================================
-    // PUBLIC VERIFIED STORE REVIEWS (HALF/FULL STARS + 1 CARD PER BUYER)
+    // PUBLIC VERIFIED STORE REVIEWS (ALL REVIEWS VISIBLE + TRP SAMPLE CARD)
     // =========================================================================
     let chosenRating = 5.0;
     let autoScrollTimer = null;
 
     function renderStarSVG(fillType) {
-      // fillType: "full", "half", "empty"
       const gradId = "halfG_" + Math.random().toString(36).slice(2, 7);
       if (fillType === "full") {
         return `<svg viewBox="0 0 24 24" width="16" height="16" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
@@ -1656,7 +1663,6 @@
       const isOpen = drawer.style.display === "block";
       drawer.style.display = isOpen ? "none" : "block";
 
-      // Auto-fill if buyer completed an order on this device
       if (!isOpen) {
         try {
           const savedOrder = JSON.parse(localStorage.getItem("trp_last_verified_order") || "null");
@@ -1680,28 +1686,31 @@
       const avgPill = document.getElementById("trpAvgRatingPill");
       if (!track) return;
 
+      const trpSampleCard = {
+        buyerName: "TRP Community",
+        rating: 5.0,
+        comment: "Genuine electronics components, fast dispatch, and accurate specifications for DIY projects.",
+        badge: "✔ Verified Store"
+      };
+
       try {
         const snap = await getDocs(collection(db, "store_reviews"));
         const reviews = [];
         snap.forEach(d => reviews.push({ id: d.id, ...d.data() }));
         reviews.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
-        if (reviews.length === 0) {
-          if (avgPill) avgPill.textContent = "★ 5.0 (Verified Store)";
-          track.innerHTML = `
-            <div class="trp-rev-item">
-              <p class="trp-rev-text">Genuine electronics components, fast dispatch, and accurate specifications for DIY projects.</p>
-              <div style="display:flex; gap:2px;">${buildStarsHTML(5)}</div>
-              <div class="trp-rev-author"><span>TRP Community</span><span class="verified-tick">✔ Verified Store</span></div>
-            </div>
-          `;
-          return;
+        const allCards = [...reviews, trpSampleCard];
+        const avg = reviews.length > 0
+          ? (reviews.reduce((s, r) => s + (parseFloat(r.rating) || 5), 0) / reviews.length).toFixed(1)
+          : "5.0";
+
+        if (avgPill) {
+          avgPill.textContent = reviews.length > 0
+            ? `★ ${avg} (${reviews.length})`
+            : `★ 5.0 (Verified Store)`;
         }
 
-        const avg = (reviews.reduce((s, r) => s + (parseFloat(r.rating) || 5), 0) / reviews.length).toFixed(1);
-        if (avgPill) avgPill.textContent = `★ ${avg} (${reviews.length})`;
-
-        track.innerHTML = reviews.map(r => `
+        track.innerHTML = allCards.map(r => `
           <div class="trp-rev-item">
             <p class="trp-rev-text">${(r.comment || "").replace(/</g, "&lt;")}</p>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -1710,7 +1719,7 @@
             </div>
             <div class="trp-rev-author">
               <span>${(r.buyerName || "Verified Buyer").replace(/</g, "&lt;")}</span>
-              <span class="verified-tick">✔ Verified Buyer</span>
+              <span class="verified-tick">${r.badge || "✔ Verified Buyer"}</span>
             </div>
           </div>
         `).join("");
@@ -1744,7 +1753,7 @@
       document.getElementById("trpReviewsTrack")?.scrollBy({ left: 290, behavior: "smooth" });
     });
 
-    // Submit / Update Verified Buyer Review (Strict Order Verification)
+    // Submit Verified Buyer Review (Unique ID so previous reviews NEVER get overwritten)
     document.getElementById("submitFeedbackBtn")?.addEventListener("click", async () => {
       const buyerName = (document.getElementById("fbBuyerName")?.value || "").trim();
       const verifyKey = (document.getElementById("fbOrderVerifyInput")?.value || "").trim();
@@ -1759,7 +1768,6 @@
       submitBtn.textContent = "Verifying Order...";
 
       try {
-        // Verify against Firestore verified_orders collection
         const ordersSnap = await getDocs(collection(db, "verified_orders"));
         let matchedOrder = null;
 
@@ -1780,10 +1788,9 @@
           return;
         }
 
-        // One-card-per-buyer key (uses verified phone or paymentId so editing overwrites same card)
-        const buyerDocKey = "buyer_" + (matchedOrder.phone || matchedOrder.paymentId).replace(/[^a-zA-Z0-9]/g, "_");
+        const uniqueReviewKey = "rev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
 
-        await setDoc(doc(db, "store_reviews", buyerDocKey), {
+        await setDoc(doc(db, "store_reviews", uniqueReviewKey), {
           buyerName: buyerName,
           rating: chosenRating,
           comment: comment,
@@ -1791,7 +1798,6 @@
           updatedAt: Date.now()
         });
 
-        // Hide drawer and show custom animated celebration card
         const drawer = document.getElementById("trpFeedbackDrawer");
         const tyCard = document.getElementById("trpThankYouCard");
         if (drawer) drawer.style.display = "none";
