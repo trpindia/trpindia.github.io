@@ -1913,27 +1913,47 @@
       }
     }
 
-    function startReviewsAutoScroll() {
-      const track = document.getElementById("trpReviewsTrack");
-      if (!track) return;
-      if (autoScrollTimer) clearInterval(autoScrollTimer);
+ let revIndex = 0;
 
+    function getVisibleRevCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 960) return 2;
+      return 3;
+    }
+
+    function snapToReviewIndex(idx) {
+      const track = document.getElementById("trpReviewsTrack");
+      const cards = track ? Array.from(track.querySelectorAll(".trp-rev-item")) : [];
+      if (!track || cards.length === 0) return;
+
+      const visibleCount = getVisibleRevCount();
+      const maxIndex = Math.max(0, cards.length - visibleCount);
+
+      if (idx > maxIndex) revIndex = 0;
+      else if (idx < 0) revIndex = maxIndex;
+      else revIndex = idx;
+
+      const targetCard = cards[revIndex];
+      track.scrollTo({
+        left: targetCard.offsetLeft - track.offsetLeft,
+        behavior: "smooth"
+      });
+    }
+
+    function startReviewsAutoScroll() {
+      if (autoScrollTimer) clearInterval(autoScrollTimer);
       autoScrollTimer = setInterval(() => {
-        if (track.matches(":hover") || track.scrollWidth <= track.clientWidth) return;
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        if (track.scrollLeft >= maxScroll - 10) {
-          track.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          track.scrollBy({ left: 290, behavior: "smooth" });
-        }
+        const track = document.getElementById("trpReviewsTrack");
+        if (!track || track.matches(":hover")) return;
+        snapToReviewIndex(revIndex + 1);
       }, 3400);
     }
 
     document.getElementById("revScrollLeft")?.addEventListener("click", () => {
-      document.getElementById("trpReviewsTrack")?.scrollBy({ left: -290, behavior: "smooth" });
+      snapToReviewIndex(revIndex - 1);
     });
     document.getElementById("revScrollRight")?.addEventListener("click", () => {
-      document.getElementById("trpReviewsTrack")?.scrollBy({ left: 290, behavior: "smooth" });
+      snapToReviewIndex(revIndex + 1);
     });
 
     // Submit Verified Buyer Review (Unique ID so previous reviews NEVER get overwritten)
