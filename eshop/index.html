@@ -2004,6 +2004,22 @@
       }
     });
 
+    // Global click backup: Guarantees Customer Review Photo opens Lightbox
+    document.addEventListener("click", (e) => {
+      const thumb = e.target.closest(".cust-photo-thumb");
+      if (!thumb) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const strip = thumb.closest("#custPhotosStrip");
+      const allImgs = strip
+        ? Array.from(strip.querySelectorAll(".cust-photo-thumb")).map(el => el.src)
+        : [thumb.src];
+      const clickedIdx = parseInt(thumb.getAttribute("data-idx") || "0", 10);
+
+      openPhotoLightbox(allImgs, clickedIdx);
+    }, true);
+
     fetchLiveComponents();
     loadStoreReviews();
   </script>
