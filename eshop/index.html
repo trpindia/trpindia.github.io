@@ -131,12 +131,12 @@
     }
 
     /* FULLSCREEN FLIPKART/AMAZON STYLE LIGHTBOX WITH DOTS */
-    .trp-lightbox {
+.trp-lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 99999;
-      background: rgba(5, 9, 20, 0.94);
+      z-index: 9999999 !important;
+      background: rgba(5, 9, 20, 0.96);
       backdrop-filter: blur(10px);
       flex-direction: column;
       align-items: center;
@@ -144,7 +144,7 @@
       padding: 20px;
     }
     .trp-lightbox.active {
-      display: flex;
+      display: flex !important;
     }
     .lb-close {
       position: absolute;
@@ -382,147 +382,7 @@
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-7px) rotate(8deg); }
     }
-
-/* Horizontal Moveable + Auto-Scrolling Strip (STRICT EXACT FIT) */
-    .trp-rev-track-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-    .trp-rev-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scroll-snap-type: x mandatory;
-      padding: 6px 0 14px;
-      width: 100%;
-      flex: 1 1 auto;
-      min-width: 0;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .trp-rev-track::-webkit-scrollbar { display: none; }
-
-    /* DESKTOP: Exact 3 Full Cards (4th card bilkul hide rahega jab tak scroll na ho) */
-    .trp-rev-item {
-      flex: 0 0 calc((100% - 28px) / 3) !important;
-      width: calc((100% - 28px) / 3) !important;
-      min-width: calc((100% - 28px) / 3) !important;
-      max-width: calc((100% - 28px) / 3) !important;
-      scroll-snap-align: start;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid rgba(0, 82, 255, 0.14);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-sizing: border-box !important;
-    }
-    body.dark-mode .trp-rev-item {
-      background: #0f172a;
-      border-color: rgba(56, 189, 248, 0.22);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    }
-
-    /* TABLET: Exact 2 Full Cards */
-    @media (max-width: 960px) {
-      .trp-rev-item {
-        flex: 0 0 calc((100% - 14px) / 2) !important;
-        width: calc((100% - 14px) / 2) !important;
-        min-width: calc((100% - 14px) / 2) !important;
-        max-width: calc((100% - 14px) / 2) !important;
-      }
-    }
-
-    /* MOBILE: Exact 1 Full Card (Side wala koi extra card nahi dikhega) */
-    @media (max-width: 640px) {
-      .trp-rev-arrow { display: none !important; }
-      .trp-rev-item {
-        flex: 0 0 100% !important;
-        width: 100% !important;
-        min-width: 100% !important;
-        max-width: 100% !important;
-      }
-    }
-    .trp-rev-text {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #1e293b;
-      margin: 0;
-      word-break: break-word;
-    }
-    body.dark-mode .trp-rev-text {
-      color: #e2e8f0;
-    }
-    .trp-rev-author {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #334155;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
-      padding-top: 8px;
-    }
-    body.dark-mode .trp-rev-author {
-      color: #cbd5e1;
-    }
-    .verified-tick {
-      color: #10b981;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .trp-rev-arrow {
-      background: #ffffff;
-      border: 1px solid rgba(0, 82, 255, 0.18);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 18px;
-      flex-shrink: 0;
-      color: #0052ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.dark-mode .trp-rev-arrow {
-      background: #1e293b;
-      border-color: #334155;
-      color: #38bdf8;
-    }
-
-    /* Tablet: Exact 2 Full Cards */
-    @media (max-width: 960px) {
-      .trp-rev-item {
-        flex: 0 0 calc((100% - 14px) / 2);
-        min-width: calc((100% - 14px) / 2);
-        max-width: calc((100% - 14px) / 2);
-      }
-    }
-
-    /* Mobile: Exact 1 Full Card + Header & Feedback on Same Line */
-    @media (max-width: 640px) {
-      .trp-fb-grid { grid-template-columns: 1fr; }
-      .trp-rev-arrow { display: none !important; }
-      .trp-rev-title { font-size: 16.5px; }
-      .trp-avg-pill { font-size: 12px; padding: 3px 9px; }
-      .trp-feedback-trigger { padding: 7px 12px; font-size: 12px; }
-      .trp-rev-item {
-        flex: 0 0 100%;
-        min-width: 100%;
-        max-width: 100%;
-      }
-    }
-
-    /* Interactive Half & Full Star Selector */
+/* Interactive Half & Full Star Selector */
     .star-picker-row {
       display: flex;
       align-items: center;
@@ -588,12 +448,13 @@
       50% { transform: translateY(-7px) rotate(8deg); }
     }
 
-    /* Horizontal Moveable + Auto-Scrolling Strip */
+    /* Horizontal Moveable + Auto-Scrolling Strip (CLEAN & EXACT FIT) */
     .trp-rev-track-wrap {
       position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
+      width: 100%;
     }
     .trp-rev-track {
       display: flex;
@@ -601,17 +462,22 @@
       overflow-x: auto;
       scroll-behavior: smooth;
       scroll-snap-type: x mandatory;
-      padding: 6px 2px 14px;
+      padding: 6px 0 14px;
       width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
     .trp-rev-track::-webkit-scrollbar { display: none; }
+
+    /* DESKTOP: Exact 3 Full Cards */
     .trp-rev-item {
-      min-width: 280px;
-      max-width: 320px;
+      flex: 0 0 calc((100% - 28px) / 3) !important;
+      width: calc((100% - 28px) / 3) !important;
+      min-width: calc((100% - 28px) / 3) !important;
+      max-width: calc((100% - 28px) / 3) !important;
       scroll-snap-align: start;
-      flex-shrink: 0;
       padding: 16px 18px;
       border-radius: 16px;
       background: #ffffff;
@@ -621,6 +487,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      box-sizing: border-box !important;
     }
     body.dark-mode .trp-rev-item {
       background: #0f172a;
@@ -675,13 +542,60 @@
       border-color: #334155;
       color: #38bdf8;
     }
-    @media (max-width: 640px) {
-      .trp-rev-arrow { display: none !important; }
+
+    /* TABLET: Exact 2 Full Cards */
+    @media (max-width: 960px) {
       .trp-rev-item {
-        min-width: 82%;
-        max-width: 82%;
+        flex: 0 0 calc((100% - 14px) / 2) !important;
+        width: calc((100% - 14px) / 2) !important;
+        min-width: calc((100% - 14px) / 2) !important;
+        max-width: calc((100% - 14px) / 2) !important;
       }
-      .trp-rev-title { font-size: 16px; }
+    }
+
+    /* MOBILE: Exact 1 Full Center Card + Header & Feedback Same Line */
+    @media (max-width: 640px) {
+      .trp-reviews-section {
+        padding: 0 12px !important;
+        margin: 28px auto 20px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .trp-fb-grid {
+        grid-template-columns: 1fr;
+      }
+      .trp-rev-title {
+        font-size: 16.5px;
+      }
+      .trp-avg-pill {
+        font-size: 12px;
+        padding: 3px 9px;
+      }
+      .trp-feedback-trigger {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+      .trp-rev-track-wrap {
+        width: 100% !important;
+        margin: 0 auto !important;
+        display: block !important;
+      }
+      .trp-rev-track {
+        padding: 6px 0 14px !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      .trp-rev-arrow {
+        display: none !important;
+      }
+      .trp-rev-item {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+      }
     }
   </style>
 </head>
@@ -1148,21 +1062,25 @@
         const custStrip = document.getElementById("custPhotosStrip");
         const custBtn = document.getElementById("toggleCustPhotosBtn");
 
-        if (custWrap && custStrip && custLabel && custBtn) {
+       if (custWrap && custStrip && custLabel && custBtn) {
           if (reviewPhotos.length > 0) {
+            const resolvedList = reviewPhotos.map(u => resolveImg(u));
             custWrap.style.display = "block";
-            custLabel.textContent = `📸 Customer Review Photos (${reviewPhotos.length})`;
+            custLabel.textContent = `📸 Customer Review Photos (${resolvedList.length})`;
             custBtn.classList.remove("open");
             custStrip.classList.remove("open");
-            custStrip.innerHTML = reviewPhotos.map((u, i) => `
-              <img src="${resolveImg(u)}" class="cust-photo-thumb" data-idx="${i}" alt="Customer Photo ${i + 1}" onerror="this.style.display='none';" />
+
+            custStrip.innerHTML = resolvedList.map((src, i) => `
+              <img src="${src}" class="cust-photo-thumb" data-idx="${i}" alt="Customer Photo ${i + 1}" onerror="this.style.display='none';" />
             `).join("");
-            const resolvedList = reviewPhotos.map(u => resolveImg(u));
+
             custStrip.querySelectorAll(".cust-photo-thumb").forEach(thumb => {
-              thumb.onclick = (ev) => {
+              thumb.addEventListener("click", (ev) => {
+                ev.preventDefault();
                 ev.stopPropagation();
-                openPhotoLightbox(resolvedList, parseInt(thumb.dataset.idx, 10));
-              };
+                const idx = parseInt(thumb.getAttribute("data-idx") || "0", 10);
+                openPhotoLightbox(resolvedList, idx);
+              });
             });
           } else {
             custWrap.style.display = "none";
