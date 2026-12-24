@@ -877,7 +877,7 @@
       return `<strong>Description:</strong> ${descText}`;
     }
 
-    // FULLSCREEN LIGHTBOX VIEWER
+   // FULLSCREEN LIGHTBOX VIEWER (ALWAYS ON TOP OF PRODUCT MODAL)
     let lightboxPhotos = [];
     let lightboxIdx = 0;
 
@@ -885,9 +885,32 @@
       if (!Array.isArray(photos) || photos.length === 0) return;
       lightboxPhotos = photos;
       lightboxIdx = startIndex;
+
       const lb = document.getElementById("trpPhotoLightbox");
+      if (!lb) return;
+
+      // Force lightbox to end of <body> so it always sits above #product-modal
+      document.body.appendChild(lb);
+
+      // Inline styles override any components.css rule
+      lb.style.position = "fixed";
+      lb.style.inset = "0";
+      lb.style.zIndex = "2147483647";
+      lb.style.display = "flex";
+      lb.style.flexDirection = "column";
+      lb.style.alignItems = "center";
+      lb.style.justifyContent = "center";
+      lb.style.background = "rgba(5, 9, 20, 0.96)";
+
       renderLightboxSlide();
-      lb?.classList.add("active");
+      lb.classList.add("active");
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById("trpPhotoLightbox");
+      if (!lb) return;
+      lb.classList.remove("active");
+      lb.style.display = "none";
     }
 
     function renderLightboxSlide() {
@@ -908,7 +931,8 @@
           <button type="button" class="lb-dot ${i === lightboxIdx ? 'active' : ''}" data-i="${i}" aria-label="Photo ${i + 1}"></button>
         `).join("");
         dotsEl.querySelectorAll(".lb-dot").forEach(dot => {
-          dot.onclick = () => {
+          dot.onclick = (e) => {
+            e.stopPropagation();
             lightboxIdx = parseInt(dot.dataset.i, 10);
             renderLightboxSlide();
           };
@@ -926,12 +950,10 @@
       lightboxIdx = (lightboxIdx + 1) % lightboxPhotos.length;
       renderLightboxSlide();
     });
-    document.getElementById("lbCloseBtn")?.addEventListener("click", () => {
-      document.getElementById("trpPhotoLightbox")?.classList.remove("active");
-    });
+    document.getElementById("lbCloseBtn")?.addEventListener("click", closePhotoLightbox);
     document.getElementById("trpPhotoLightbox")?.addEventListener("click", (e) => {
       if (e.target.id === "trpPhotoLightbox" || e.target.id === "lbStage") {
-        document.getElementById("trpPhotoLightbox")?.classList.remove("active");
+        closePhotoLightbox();
       }
     });
 
@@ -955,7 +977,6 @@
       btn?.classList.toggle("open");
       strip?.classList.toggle("open");
     });
-
     function applyVariantToCard(card, idx) {
       const variants = card._variantsData;
       if (!variants || !variants[idx]) return;
