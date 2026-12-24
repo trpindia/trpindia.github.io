@@ -1800,11 +1800,14 @@
       });
     }
 
-    // =========================================================================
-    // PUBLIC VERIFIED STORE REVIEWS (ALL REVIEWS VISIBLE + TRP SAMPLE CARD)
+   // =========================================================================
+    // PUBLIC VERIFIED STORE REVIEWS (SEAMLESS INFINITE LOOP + TRP SAMPLE CARD)
     // =========================================================================
     let chosenRating = 5.0;
     let autoScrollTimer = null;
+    let revIndex = 0;
+    let realRevCount = 0;
+    let isLoopResetting = false;
 
     function renderStarSVG(fillType) {
       const gradId = "halfG_" + Math.random().toString(36).slice(2, 7);
@@ -1889,6 +1892,22 @@
       if (drawer) drawer.style.display = "none";
     });
 
+    function buildReviewCardHTML(r) {
+      return `
+        <div class="trp-rev-item">
+          <p class="trp-rev-text">${(r.comment || "").replace(/</g, "&lt;")}</p>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="display:inline-flex;">${buildStarsHTML(r.rating)}</span>
+            <span style="font-size:11.5px; font-weight:700; color:#f59e0b;">${Number(r.rating).toFixed(1)}</span>
+          </div>
+          <div class="trp-rev-author">
+            <span>${(r.buyerName || "Verified Buyer").replace(/</g, "&lt;")}</span>
+            <span class="verified-tick">${r.badge || "✔ Verified Buyer"}</span>
+          </div>
+        </div>
+      `;
+    }
+
     async function loadStoreReviews() {
       const track = document.getElementById("trpReviewsTrack");
       const avgPill = document.getElementById("trpAvgRatingPill");
@@ -1908,6 +1927,8 @@
         reviews.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
         const allCards = [...reviews, trpSampleCard];
+        realRevCount = allCards.length;
+
         const avg = reviews.length > 0
           ? (reviews.reduce((s, r) => s + (parseFloat(r.rating) || 5), 0) / reviews.length).toFixed(1)
           : "5.0";
@@ -1918,19 +1939,15 @@
             : `★ 5.0 (Verified Store)`;
         }
 
-        track.innerHTML = allCards.map(r => `
-          <div class="trp-rev-item">
-            <p class="trp-rev-text">${(r.comment || "").replace(/</g, "&lt;")}</p>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span style="display:inline-flex;">${buildStarsHTML(r.rating)}</span>
-              <span style="font-size:11.5px; font-weight:700; color:#f59e0b;">${Number(r.rating).toFixed(1)}</span>
-            </div>
-            <div class="trp-rev-author">
-              <span>${(r.buyerName || "Verified Buyer").replace(/</g, "&lt;")}</span>
-              <span class="verified-tick">${r.badge || "✔ Verified Buyer"}</span>
-            </div>
-          </div>
-        `).join("");
+        // Seamless Infinite Loop: Shuru ke cards ki copy end mein jod do
+        const cloneCount = Math.min(3, allCards.length);
+        const loopCards = allCards.length > 1
+          ? [...allCards, ...allCards.slice(0, cloneCount)]
+          : allCards;
+
+        track.innerHTML = loopCards.map(buildReviewCardHTML).join("");
+        revIndex = 0;
+        track.scrollTo({ left: 0, behavior: "instant" });
 
         startReviewsAutoScroll();
       } catch (err) {
@@ -1938,31 +1955,39 @@
       }
     }
 
- let revIndex = 0;
-
-    function getVisibleRevCount() {
-      if (window.innerWidth <= 640) return 1;
-      if (window.innerWidth <= 960) return 2;
-      return 3;
-    }
-
     function snapToReviewIndex(idx) {
       const track = document.getElementById("trpReviewsTrack");
       const cards = track ? Array.from(track.querySelectorAll(".trp-rev-item")) : [];
-      if (!track || cards.length === 0) return;
+      if (!track || realRevCount <= 1 || isLoopResetting) return;
 
-      const visibleCount = getVisibleRevCount();
-      const maxIndex = Math.max(0, cards.length - visibleCount);
+      // Left arrow se 0 ke peeche jaane par seedha last se smooth aaye
+      if (idx < 0) {
+        track.scrollTo({ left: cards[realRevCount].offsetLeft - track.offsetLeft, behavior: "instant" });
+        revIndex = realRevCount - 1;
+        requestAnimationFrame(() => {
+          track.scrollTo({ left: cards[revIndex].offsetLeft - track.offsetLeft, behavior: "smooth" });
+        });
+        return;
+      }
 
-      if (idx > maxIndex) revIndex = 0;
-      else if (idx < 0) revIndex = maxIndex;
-      else revIndex = idx;
-
+      revIndex = idx;
       const targetCard = cards[revIndex];
+      if (!targetCard) return;
+
       track.scrollTo({
         left: targetCard.offsetLeft - track.offsetLeft,
         behavior: "smooth"
       });
+
+      // Jab clone wale 1st card par pahunch jaye, chupchaap real 0 par reset (zero jump!)
+      if (revIndex >= realRevCount) {
+        isLoopResetting = true;
+        setTimeout(() => {
+          revIndex = 0;
+          track.scrollTo({ left: 0, behavior: "instant" });
+          isLoopResetting = false;
+        }, 500);
+      }
     }
 
     function startReviewsAutoScroll() {
