@@ -383,12 +383,13 @@
       50% { transform: translateY(-7px) rotate(8deg); }
     }
 
-    /* Horizontal Moveable + Auto-Scrolling Strip */
+/* Horizontal Moveable + Auto-Scrolling Strip (STRICT EXACT FIT) */
     .trp-rev-track-wrap {
       position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
+      width: 100%;
     }
     .trp-rev-track {
       display: flex;
@@ -398,16 +399,19 @@
       scroll-snap-type: x mandatory;
       padding: 6px 0 14px;
       width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
     .trp-rev-track::-webkit-scrollbar { display: none; }
 
-    /* Desktop: Exact 3 Full Cards (No cutting) */
+    /* DESKTOP: Exact 3 Full Cards (4th card bilkul hide rahega jab tak scroll na ho) */
     .trp-rev-item {
-      flex: 0 0 calc((100% - 28px) / 3);
-      min-width: calc((100% - 28px) / 3);
-      max-width: calc((100% - 28px) / 3);
+      flex: 0 0 calc((100% - 28px) / 3) !important;
+      width: calc((100% - 28px) / 3) !important;
+      min-width: calc((100% - 28px) / 3) !important;
+      max-width: calc((100% - 28px) / 3) !important;
       scroll-snap-align: start;
       padding: 16px 18px;
       border-radius: 16px;
@@ -418,12 +422,33 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-sizing: border-box;
+      box-sizing: border-box !important;
     }
     body.dark-mode .trp-rev-item {
       background: #0f172a;
       border-color: rgba(56, 189, 248, 0.22);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    /* TABLET: Exact 2 Full Cards */
+    @media (max-width: 960px) {
+      .trp-rev-item {
+        flex: 0 0 calc((100% - 14px) / 2) !important;
+        width: calc((100% - 14px) / 2) !important;
+        min-width: calc((100% - 14px) / 2) !important;
+        max-width: calc((100% - 14px) / 2) !important;
+      }
+    }
+
+    /* MOBILE: Exact 1 Full Card (Side wala koi extra card nahi dikhega) */
+    @media (max-width: 640px) {
+      .trp-rev-arrow { display: none !important; }
+      .trp-rev-item {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+      }
     }
     .trp-rev-text {
       font-size: 13.5px;
