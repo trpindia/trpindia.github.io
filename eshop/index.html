@@ -114,13 +114,26 @@
     .cust-photos-strip.open {
       display: flex;
     }
+.cust-photos-strip {
+      display: none;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 2px 6px;
+      scroll-behavior: smooth;
+      position: relative;
+      z-index: 10;
+      pointer-events: auto !important;
+    }
     .cust-photo-thumb {
       width: 78px;
       height: 78px;
       border-radius: 10px;
       object-fit: cover;
       border: 2px solid rgba(148, 163, 184, 0.3);
-      cursor: zoom-in;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+      position: relative;
+      z-index: 20;
       flex-shrink: 0;
       background: #0f172a;
       transition: transform 0.18s, border-color 0.18s;
