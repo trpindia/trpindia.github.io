@@ -26,6 +26,47 @@
   <link rel="stylesheet" href="../style.css?v=3" />
   <link rel="stylesheet" href="../components.css?v=3" />
   <style>
+
+    /* Compact Fixed-Height Product Specs Modal (Like the Ram Card) */
+    .modal-content {
+      max-height: 76vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    .modal-body {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    .modal-top-header {
+      flex-shrink: 0 !important;
+    }
+    .modal-full-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .modal-actions {
+      flex-shrink: 0 !important;
+      margin-top: 10px !important;
+    }
+
+    /* Mobile par aur crisp compact look */
+    @media (max-width: 640px) {
+      .modal-content {
+        max-height: 72vh !important;
+      }
+      .modal-variants-chips {
+        max-height: 112px;
+        overflow-y: auto;
+      }
+    }
+    
     /* Missing Image Animated SVG + Light & Dark Mode Friendly Pill */
     .product-img-wrapper.is-no-img {
       display: flex;
@@ -565,7 +606,23 @@
         max-width: calc((100% - 14px) / 2) !important;
       }
     }
-
+/* Sticky Bottom Reviews Section (Always sits right above footer) */
+    body.components-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.components-page main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .trp-reviews-section {
+      margin-top: auto !important;
+      margin-bottom: 16px !important;
+      padding-top: 24px;
+    }
     /* MOBILE: Exact 1 Full Center Card + Header & Feedback Same Line */
     @media (max-width: 640px) {
       .trp-reviews-section {
@@ -677,14 +734,12 @@
     <div class="second-center">
       <ul class="category-menu-new">
         <li data-cat="all" class="cat-item active">All</li>
-        <li data-cat="RC" class="cat-item">R,L,C</li>
-        <li data-cat="LEDs" class="cat-item">LEDs & Diodes</li>
+        <li data-cat="Kits" class="cat-item">Kits</li>
+        <li data-cat="Decor" class="cat-item">Decor..</li>
         <li data-cat="IC" class="cat-item">IC & Trans</li>
         <li data-cat="Modules" class="cat-item">Modules</li>
-        <li data-cat="Motors" class="cat-item">Motors</li>
         <li data-cat="Boards" class="cat-item">Boards</li>
         <li data-cat="Accessories" class="cat-item">Accessories</li>
-        <li data-cat="Parts" class="cat-item">Parts</li>
         <li data-cat="Projects" class="cat-item">Projects</li>
         <li data-cat="Crafts" class="cat-item">Craft's</li>
         <li data-cat="Tools" class="cat-item">Tools</li>
