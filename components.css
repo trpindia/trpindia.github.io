@@ -849,6 +849,45 @@ body.dark-mode .expand-btn:hover {
   color: #333;
 }
 
+/* Compact Fixed-Height Product Specs Modal (Like the Ram Card) */
+    .modal-content {
+      max-height: 76vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    .modal-body {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    .modal-top-header {
+      flex-shrink: 0 !important;
+    }
+    .modal-full-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .modal-actions {
+      flex-shrink: 0 !important;
+      margin-top: 10px !important;
+    }
+
+    /* Mobile par aur crisp compact look */
+    @media (max-width: 640px) {
+      .modal-content {
+        max-height: 72vh !important;
+      }
+      .modal-variants-chips {
+        max-height: 112px;
+        overflow-y: auto;
+      }
+    }
 .modal-body {
   display: flex;
   gap: 25px;
