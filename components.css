@@ -2131,12 +2131,21 @@ body.components-page {
   flex-direction: column !important;
 }
 
-/* 2. Main content poori height occupy karega aur footer ko neeche dhakelega */
+/* 2. Main content poori height occupy karega aur Reviews + Footer ko bottom par lock karega */
 body.components-page main {
   flex: 1 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
   min-height: auto !important;
   margin-top: 0 !important;
   padding: 0 !important;
+  width: 100% !important;
+}
+
+body.components-page .trp-reviews-section {
+  margin-top: auto !important;
+  margin-bottom: 16px !important;
+  padding-top: 24px !important;
 }
 
 /* 3. Footer screen ke bottom par chipka rahega (0 products par bhi) */
@@ -2261,12 +2270,12 @@ body.dark-mode #product-modal .close-modal {
   border-color: #334155 !important;
 }
 
-/* 3. Modal Container */
+/* 3. Modal Container — Compact Fixed Height (Same as Ram Card) */
 #product-modal .modal-content {
   width: 92% !important;
   max-width: 640px !important;
-  max-height: 88vh !important;
-  padding: 20px 22px !important;
+  max-height: 68vh !important;
+  padding: 18px 20px !important;
   border-radius: 18px !important;
   position: relative !important;
   display: flex !important;
@@ -2279,11 +2288,10 @@ body.dark-mode #product-modal .close-modal {
   display: flex !important;
   flex-direction: column !important;
   width: 100% !important;
-  max-height: calc(88vh - 40px) !important;
+  max-height: calc(68vh - 36px) !important;
   overflow: hidden !important;
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
-
 /* Variant Switch Flip Animation */
 #product-modal .modal-body.variant-flip-out {
   opacity: 0.25;
@@ -2441,6 +2449,8 @@ body.dark-mode .modal-price-row .modal-offer-pill {
   justify-content: flex-start !important;
   gap: 7px !important;
   width: 100% !important;
+  max-height: 110px;
+  overflow-y: auto;
 }
 
 .modal-var-chip {
