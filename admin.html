@@ -42,9 +42,20 @@
     .filter-toolbar { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 18px; }
     .filter-toolbar input, .filter-toolbar select { margin: 0; background: #0f172a; border-color: #1e293b; height: 44px; }
 
-    /* Bulk Drawer */
+    /* Bulk / Reviews / Orders Drawers */
     .bulk-drawer { display: none; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
     .bulk-drawer textarea { font-family: monospace; font-size: 12.5px; background: #050914; }
+
+    /* Admin Order Row */
+    .admin-order-row { padding: 14px; border: 1px solid #334155; border-radius: 12px; background: #090f1d; margin-bottom: 10px; }
+    .admin-order-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13.5px; margin-bottom: 6px; color: #f8fafc; }
+    .admin-order-buyer { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+    .admin-order-cancel { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fca5a5; font-size: 12.5px; font-weight: 700; }
+    .admin-order-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .admin-order-controls select { width: auto; min-width: 140px; margin: 0; padding: 8px 10px; }
+    .admin-order-controls input { flex: 1; min-width: 220px; margin: 0; padding: 8px 10px; }
+    .save-order-btn { padding: 9px 16px; border: none; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .save-order-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Inventory Grid (Full Width Responsive Cards) */
     .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 14px; }
@@ -137,6 +148,7 @@
       </div>
       <div class="topbar-actions">
         <button id="openModalBtn" class="btn-primary">➕ Add New Component</button>
+        <button type="button" id="toggleOrdersPanelBtn" class="btn-secondary">📦 Orders</button>
         <button type="button" id="toggleBulkPanelBtn" class="btn-secondary">⚡ Bulk JSON Import</button>
         <button type="button" id="toggleReviewsPanelBtn" class="btn-secondary">⭐ Reviews</button>
         <button id="logoutBtn" class="btn-danger-outline">Logout</button>
@@ -159,6 +171,20 @@
           <option value="Tools">Tools</option>
           <option value="More">More..</option>
         </select>
+      </div>
+
+      <!-- COLLAPSIBLE ORDERS & TRACKING PANEL -->
+      <div id="manageOrdersDrawer" class="bulk-drawer" style="border-left-color: #22c55e;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <span style="color:#4ade80; font-weight:700; font-size:15px;">📦 Customer Orders &amp; Tracking</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="refreshOrdersBtn" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8; padding:6px 12px; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">↻ Refresh</button>
+            <button type="button" id="closeOrdersDrawerBtn" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; padding:6px 10px; border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;">✕</button>
+          </div>
+        </div>
+        <div id="adminOrdersList">
+          <p style="color:#94a3b8; font-size:13px; margin:0;">Loading orders...</p>
+        </div>
       </div>
 
       <!-- COLLAPSIBLE BULK JSON IMPORTER -->
@@ -1088,6 +1114,102 @@
         });
       } catch (err) {
         adminReviewsList.innerHTML = `<p style='color:#f87171; font-size:13px;'>Error: ${err.message}</p>`;
+      }
+    }
+
+    // Manage Customer Orders & Tracking Links
+    const ordersDrawer = document.getElementById("manageOrdersDrawer");
+    const adminOrdersList = document.getElementById("adminOrdersList");
+
+    document.getElementById("toggleOrdersPanelBtn")?.addEventListener("click", () => {
+      if (!ordersDrawer) return;
+      const isHidden = (ordersDrawer.style.display === "none" || ordersDrawer.style.display === "");
+      ordersDrawer.style.display = isHidden ? "block" : "none";
+      if (isHidden) loadAdminOrders();
+    });
+
+    document.getElementById("closeOrdersDrawerBtn")?.addEventListener("click", () => {
+      if (ordersDrawer) ordersDrawer.style.display = "none";
+    });
+
+    document.getElementById("refreshOrdersBtn")?.addEventListener("click", loadAdminOrders);
+
+    async function loadAdminOrders() {
+      if (!adminOrdersList) return;
+      adminOrdersList.innerHTML = "<p style='color:#94a3b8; font-size:13px; margin:0;'>Loading orders...</p>";
+      try {
+        const snap = await getDocs(collection(db, "verified_orders"));
+        const orders = [];
+        snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+        orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (orders.length === 0) {
+          adminOrdersList.innerHTML = "<p style='color:#94a3b8; font-size:13px; margin:0;'>No orders yet.</p>";
+          return;
+        }
+
+        adminOrdersList.innerHTML = orders.map(o => {
+          const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("en-IN") : "N/A";
+          const st = o.status || "Pending";
+          const safeTrack = String(o.trackingUrl || "").replace(/"/g, "&quot;");
+          const safeName = String(o.buyerName || "Buyer").replace(/</g, "&lt;");
+          const safeReason = String(o.cancelReason || "No reason").replace(/</g, "&lt;");
+          const cancelHtml = o.cancelRequested
+            ? `<div class="admin-order-cancel">⚠ Cancellation Requested: ${safeReason}</div>`
+            : "";
+
+          return `
+            <div class="admin-order-row">
+              <div class="admin-order-top">
+                <span><strong>Payment ID:</strong> ${o.paymentId || o.id}</span>
+                <span><strong style="color:#4ade80;">₹${Number(o.totalAmount || 0)}</strong> &nbsp;|&nbsp; ${dateStr}</span>
+              </div>
+              <div class="admin-order-buyer">
+                <strong>Buyer:</strong> ${safeName} &nbsp;|&nbsp; <strong>Phone:</strong> ${o.phone || "N/A"}
+              </div>
+              ${cancelHtml}
+              <div class="admin-order-controls">
+                <select id="st-${o.id}">
+                  <option value="Pending" ${st === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="Processing" ${st === "Processing" ? "selected" : ""}>Processing</option>
+                  <option value="Dispatched" ${st === "Dispatched" ? "selected" : ""}>Dispatched</option>
+                  <option value="Delivered" ${st === "Delivered" ? "selected" : ""}>Delivered</option>
+                  <option value="Cancelled" ${st === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                </select>
+                <input type="url" id="trk-${o.id}" value="${safeTrack}" placeholder="Courier Tracking Link (leave blank to hide Track button)" />
+                <button type="button" data-oid="${o.id}" class="save-order-btn">Save</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        adminOrdersList.querySelectorAll(".save-order-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const oid = btn.getAttribute("data-oid");
+            const newStatus = document.getElementById(`st-${oid}`).value;
+            const newTrack = (document.getElementById(`trk-${oid}`).value || "").trim();
+
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+              await updateDoc(doc(db, "verified_orders", oid), {
+                status: newStatus,
+                trackingUrl: newTrack
+              });
+              btn.textContent = "✓ Saved";
+              setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = "Save";
+              }, 1200);
+            } catch (err) {
+              alert("Error updating order: " + err.message);
+              btn.disabled = false;
+              btn.textContent = "Save";
+            }
+          });
+        });
+      } catch (err) {
+        adminOrdersList.innerHTML = `<p style='color:#f87171; font-size:13px; margin:0;'>Orders load error: ${err.message}</p>`;
       }
     }
   </script>
