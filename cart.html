@@ -148,7 +148,138 @@
         </div>
       </aside>
     </div>
+
+    <!-- ============================================================
+         TRP E-SHOP: BILINGUAL (EN / HI) EXPANDABLE POLICIES ACCORDION
+         ============================================================ -->
+    <section class="trp-policy-wrap" id="trpPolicySection">
+      <div class="trp-policy-header">
+        <div class="trp-policy-heading" data-en="Store Policies & Terms" data-hi="स्टोर नीतियाँ और नियम">
+          Store Policies &amp; Terms
+        </div>
+        <div class="trp-lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="trp-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="trp-lang-btn" data-lang="hi">हिं</button>
+        </div>
+      </div>
+
+      <!-- 1. Shipping & Delivery -->
+      <div class="trp-acc-item">
+        <button type="button" class="trp-acc-btn">
+          <span class="trp-acc-title" data-en="🚚 Shipping, Delivery & Holidays" data-hi="🚚 शिपिंग, डिलीवरी और छुट्टियाँ">🚚 Shipping, Delivery &amp; Holidays</span>
+          <span class="trp-acc-icon">+</span>
+        </button>
+        <div class="trp-acc-body">
+          <ul class="lang-content lang-en">
+            <li><strong>Dispatch Location:</strong> All orders are packed and dispatched from <strong>Punjab, India</strong>.</li>
+            <li><strong>Dispatch Time:</strong> Orders are typically dispatched within <strong>1–2 business days</strong> after payment confirmation.</li>
+            <li><strong>Estimated Delivery:</strong> Usually <strong>4–7 working days</strong> across India, depending on your pin code and courier serviceability.</li>
+            <li><strong>Holidays &amp; Delays:</strong> Delivery timelines exclude <strong>Sundays, public/national holidays, and festival rush</strong>. If there is any holiday, heavy rain, strike, or courier delay in your area, delivery may take extra time.</li>
+            <li><strong>Tracking Updates:</strong> Tracking ID and link will be shared via <strong>WhatsApp or Email only</strong> (no SMS updates are sent).</li>
+            <li><strong>Correct Address:</strong> Please double-check your pin code, phone number, and complete address before paying. Re-shipping charges apply if a parcel returns due to an incorrect address or unanswered delivery calls.</li>
+          </ul>
+          <ul class="lang-content lang-hi" style="display:none;">
+            <li><strong>डिस्पैच स्थान:</strong> सभी ऑर्डर <strong>पंजाब, भारत</strong> से पैक और डिस्पैच किए जाते हैं।</li>
+            <li><strong>डिस्पैच समय:</strong> पेमेंट कन्फर्म होने के बाद आमतौर पर <strong>1–2 वर्किंग डेज़</strong> में ऑर्डर डिस्पैच किया जाता है।</li>
+            <li><strong>अनुमानित डिलीवरी:</strong> आपके पिन कोड और कूरियर सेवा के अनुसार आमतौर पर <strong>4–7 वर्किंग डेज़</strong> लगते हैं।</li>
+            <li><strong>छुट्टियाँ और देरी:</strong> डिलीवरी समय में <strong>रविवार, सरकारी/राष्ट्रीय छुट्टियाँ और त्योहारों की भीड़</strong> शामिल नहीं होती है। यदि कोई छुट्टी, खराब मौसम, हड़ताल या कूरियर की देरी होती है, तो डिलीवरी में अतिरिक्त समय लग सकता है।</li>
+            <li><strong>ट्रैकिंग अपडेट:</strong> ट्रैकिंग आईडी और लिंक केवल <strong>WhatsApp या Email</strong> पर ही भेजे जाएंगे (कोई SMS नहीं भेजा जाता)।</li>
+            <li><strong>सही पता:</strong> पेमेंट करने से पहले अपना पिन कोड, मोबाइल नंबर और पूरा पता अच्छे से चेक करें। गलत पते या कॉल न उठाने के कारण पार्सल वापस आने पर दोबारा भेजने का चार्ज ग्राहक को देना होगा।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Return, Replacement & Refund -->
+      <div class="trp-acc-item">
+        <button type="button" class="trp-acc-btn">
+          <span class="trp-acc-title" data-en="🔄 Return, Replacement & Refund" data-hi="🔄 रिटर्न, रिप्लेसमेंट और रिफंड">🔄 Return, Replacement &amp; Refund</span>
+          <span class="trp-acc-icon">+</span>
+        </button>
+        <div class="trp-acc-body">
+          <div class="lang-content lang-en">
+            <ul>
+              <li><strong>Unboxing Video Mandatory:</strong> For any damaged, missing, or wrong item claim, a <strong>continuous, unedited unboxing video with original audio</strong> is strictly required. It must clearly show the sealed shipping label and all sides of the parcel before opening.</li>
+              <li><strong>Where &amp; When to Share:</strong> Share the unboxing video and clear photos within <strong>48 hours of delivery</strong> via <strong>WhatsApp or Email only</strong>. Claims without a valid video or after 48 hours will not be accepted.</li>
+              <li><strong>No Return on Soldered / Burnt Items:</strong> Components that have been <strong>soldered, modified, physically damaged, or burnt</strong> due to wrong voltage, short-circuit, or reverse polarity are not eligible for return or replacement.</li>
+              <li><strong>Verification Process:</strong> We may ask for clear close-up photos/videos of the PCB, pins, and IC surface on WhatsApp before approving a claim.</li>
+              <li><strong>Refund Timeline:</strong> Approved refunds are issued directly via <strong>Razorpay</strong> to your original payment method (UPI/Card/NetBanking) and typically reflect within <strong>5–7 working days</strong>.</li>
+            </ul>
+            <button type="button" class="trp-video-btn" onclick="openUnboxingDemoModal()">
+              ▶ How to record unboxing video?
+            </button>
+          </div>
+          <div class="lang-content lang-hi" style="display:none;">
+            <ul>
+              <li><strong>अनबॉक्सिंग वीडियो ज़रूरी है:</strong> किसी भी टूटे, गायब या गलत सामान के क्लेम के लिए <strong>बिना कट/एडिट की हुई ओरिजिनल ऑडियो वाली अनबॉक्सिंग वीडियो</strong> ज़रूरी है। वीडियो की शुरुआत में सीलबंद पार्सल और शिपिंग लेबल साफ़ दिखना चाहिए।</li>
+              <li><strong>कहाँ और कब भेजें:</strong> डिलीवरी के <strong>48 घंटे के भीतर</strong> केवल <strong>WhatsApp या Email</strong> पर वीडियो और साफ़ फोटो भेजें। बिना सही वीडियो के या 48 घंटे बाद किया गया क्लेम मान्य नहीं होगा।</li>
+              <li><strong>सोल्डर या जले हुए आइटम पर रिटर्न नहीं:</strong> यदि किसी कंपोनेंट, IC या मॉड्यूल पर <strong>सोल्डरिंग की गई हो, बदलाव किया गया हो, या गलत वोल्टेज/शॉर्ट-सर्किट से वह जल गया हो</strong>, तो उस पर रिटर्न या रिप्लेसमेंट नहीं मिलेगा।</li>
+              <li><strong>जांच प्रक्रिया:</strong> क्लेम अप्रूव करने से पहले हम WhatsApp पर PCB, पिन और IC की क्लोज़-अप फोटो या वीडियो मांग सकते हैं।</li>
+              <li><strong>रिफंड समय:</strong> अप्रूव हुए रिफंड सीधे <strong>Razorpay</strong> के माध्यम से आपके ओरिजिनल पेमेंट तरीके (UPI/कार्ड/नेटबैंकिंग) में भेजे जाते हैं, जो आमतौर पर <strong>5–7 वर्किंग डेज़</strong> में आ जाते हैं।</li>
+            </ul>
+            <button type="button" class="trp-video-btn" onclick="openUnboxingDemoModal()">
+              ▶ अनबॉक्सिंग वीडियो कैसे बनाएं?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Order Cancellation -->
+      <div class="trp-acc-item">
+        <button type="button" class="trp-acc-btn">
+          <span class="trp-acc-title" data-en="❌ Order Cancellation Policy" data-hi="❌ ऑर्डर कैंसलेशन नीति">❌ Order Cancellation Policy</span>
+          <span class="trp-acc-icon">+</span>
+        </button>
+        <div class="trp-acc-body">
+          <ul class="lang-content lang-en">
+            <li><strong>Before Dispatch Only:</strong> Orders can only be cancelled <strong>before they are handed over to the courier</strong>. Once dispatched, an order cannot be cancelled.</li>
+            <li><strong>How to Cancel:</strong> Message us on <strong>WhatsApp</strong> or reply to your order confirmation <strong>Email</strong> with your <strong>Razorpay Payment ID</strong> within 12 hours of placing the order.</li>
+            <li><strong>Cancellation Refund:</strong> Once confirmed, your refund will be initiated directly via Razorpay and credited in <strong>5–7 working days</strong>.</li>
+          </ul>
+          <ul class="lang-content lang-hi" style="display:none;">
+            <li><strong>केवल डिस्पैच से पहले:</strong> ऑर्डर तभी कैंसल किया जा सकता है जब वह <strong>कूरियर को सौंपा न गया हो</strong>। डिस्पैच होने के बाद ऑर्डर कैंसल नहीं होगा।</li>
+            <li><strong>कैंसल कैसे करें:</strong> ऑर्डर करने के 12 घंटे के भीतर अपनी <strong>Razorpay Payment ID</strong> के साथ हमें <strong>WhatsApp</strong> पर मैसेज करें या ऑर्डर <strong>Email</strong> का जवाब दें।</li>
+            <li><strong>कैंसल रिफंड:</strong> कन्फर्म होते ही आपका रिफंड सीधे Razorpay के ज़रिए शुरू कर दिया जाएगा और <strong>5–7 वर्किंग डेज़</strong> में खाते में आ जाएगा।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Privacy & Terms -->
+      <div class="trp-acc-item">
+        <button type="button" class="trp-acc-btn">
+          <span class="trp-acc-title" data-en="🔒 Privacy Policy & Terms" data-hi="🔒 प्राइवेसी नीति और शर्तें">🔒 Privacy Policy &amp; Terms</span>
+          <span class="trp-acc-icon">+</span>
+        </button>
+        <div class="trp-acc-body">
+          <ul class="lang-content lang-en">
+            <li><strong>Data Usage:</strong> Your name, phone number, email, and address are used <strong>solely for order processing, delivery, and customer support</strong>. We never sell or share your personal data with third parties.</li>
+            <li><strong>Payment Security:</strong> All payments are securely processed by <strong>Razorpay</strong>. TRP Electronics does not store your UPI PIN, card number, CVV, or banking passwords.</li>
+            <li><strong>Product Use:</strong> All components and modules are intended for <strong>DIY, educational, and prototyping use</strong>. Please verify voltage, current, and pinout before powering circuits.</li>
+          </ul>
+          <ul class="lang-content lang-hi" style="display:none;">
+            <li><strong>डेटा उपयोग:</strong> आपका नाम, मोबाइल नंबर, ईमेल और पता केवल <strong>ऑर्डर प्रोसेसिंग, डिलीवरी और सपोर्ट</strong> के लिए उपयोग किया जाता है। हम आपका डेटा किसी थर्ड पार्टी को नहीं बेचते।</li>
+            <li><strong>पेमेंट सुरक्षा:</strong> सभी पेमेंट सुरक्षित रूप से <strong>Razorpay</strong> द्वारा प्रोसेस की जाती हैं। TRP Electronics आपका UPI पिन, कार्ड नंबर, CVV या बैंक पासवर्ड सेव नहीं करता।</li>
+            <li><strong>प्रोडक्ट उपयोग:</strong> सभी कंपोनेंट्स और मॉड्यूल <strong>DIY, शिक्षा और प्रोटोटाइपिंग</strong> के लिए हैं। सर्किट चालू करने से पहले वोल्टेज, करंट और पिनआउट की जांच ज़रूर करें।</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="trp-policy-note" data-en="By placing this order, you agree to our Shipping, Return, Cancellation & Privacy Policies." data-hi="यह ऑर्डर देकर आप हमारी शिपिंग, रिटर्न, कैंसलेशन और प्राइवेसी नीतियों से सहमत होते हैं।">
+        By placing this order, you agree to our Shipping, Return, Cancellation &amp; Privacy Policies.
+      </p>
+    </section>
   </main>
+
+  <!-- Unboxing Video Popup Modal -->
+  <div id="trpUnboxingModal" class="trp-vid-modal" aria-hidden="true">
+    <div class="trp-vid-box">
+      <button type="button" class="trp-vid-close" onclick="closeUnboxingDemoModal()">✕</button>
+      <h4 class="trp-vid-title">Unboxing Video Guide</h4>
+      <video id="trpUnboxingPlayer" controls playsinline preload="metadata">
+        <source src="images/unboxing-demo.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </div>
 
   <footer>
     <p>© 2027 TRP Electronics | Made With ❤️</p>
@@ -186,6 +317,51 @@
       }
     };
   </script>
+
+  <!-- Policy Accordion, EN/HI Switcher & Video Modal Logic -->
+  <script>
+    document.querySelectorAll("#trpPolicySection .trp-acc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".trp-acc-item");
+        item.classList.toggle("open");
+      });
+    });
+
+    document.querySelectorAll("#trpPolicySection .trp-lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll("#trpPolicySection .trp-lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.querySelectorAll("#trpPolicySection [data-en][data-hi]").forEach(el => {
+          el.textContent = el.getAttribute("data-" + lang);
+        });
+        document.querySelectorAll("#trpPolicySection .lang-en").forEach(el => {
+          el.style.display = lang === "en" ? "" : "none";
+        });
+        document.querySelectorAll("#trpPolicySection .lang-hi").forEach(el => {
+          el.style.display = lang === "hi" ? "" : "none";
+        });
+      });
+    });
+
+    function openUnboxingDemoModal() {
+      const modal = document.getElementById("trpUnboxingModal");
+      const vid = document.getElementById("trpUnboxingPlayer");
+      if (modal) modal.classList.add("active");
+      if (vid) vid.play().catch(() => {});
+    }
+    function closeUnboxingDemoModal() {
+      const modal = document.getElementById("trpUnboxingModal");
+      const vid = document.getElementById("trpUnboxingPlayer");
+      if (vid) { vid.pause(); vid.currentTime = 0; }
+      if (modal) modal.classList.remove("active");
+    }
+    document.getElementById("trpUnboxingModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "trpUnboxingModal") closeUnboxingDemoModal();
+    });
+  </script>
+
   <script src="script.js"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </body>
