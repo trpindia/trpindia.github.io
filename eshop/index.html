@@ -2067,7 +2067,7 @@
 
         if (lastReviewTime && (now - lastReviewTime) < ONE_DAY_MS) {
           const hoursLeft = Math.ceil((ONE_DAY_MS - (now - lastReviewTime)) / (60 * 60 * 1000));
-          showFbNotice(`Aap is order ID se 24 ghante mein sirf 1 baar feedback de sakte hain. Kripya ${hoursLeft} ghante baad try karein.`, true);
+          showFbNotice(`You can submit feedback only once every 24 hours per Order ID. Please try again in ${hoursLeft} hour${hoursLeft > 1 ? 's' : ''}.`, true);
           submitBtn.disabled = false;
           submitBtn.textContent = "🚀 Send Feedback";
           return;
