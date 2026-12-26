@@ -2014,7 +2014,7 @@
       snapToReviewIndex(revIndex + 1);
     });
 
-    // Submit Verified Buyer Review (Unique ID so previous reviews NEVER get overwritten)
+   // Submit Verified Buyer Review (1-Time Autofill + 24-Hour Cooldown per UID/Payment ID)
     document.getElementById("submitFeedbackBtn")?.addEventListener("click", async () => {
       const buyerName = (document.getElementById("fbBuyerName")?.value || "").trim();
       const verifyKey = (document.getElementById("fbOrderVerifyInput")?.value || "").trim();
@@ -2029,6 +2029,7 @@
       submitBtn.textContent = "Verifying Order...";
 
       try {
+        // 1. Verify against Firestore verified_orders
         const ordersSnap = await getDocs(collection(db, "verified_orders"));
         let matchedOrder = null;
 
@@ -2049,15 +2050,48 @@
           return;
         }
 
-        const uniqueReviewKey = "rev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        // 2. Check 24-hour cooldown for this Payment ID / Phone
+        const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+        const now = Date.now();
+        const revSnap = await getDocs(collection(db, "store_reviews"));
+        let lastReviewTime = 0;
+
+        revSnap.forEach(d => {
+          const r = d.data();
+          const samePayment = r.verifiedPaymentId && matchedOrder.paymentId && r.verifiedPaymentId.toLowerCase() === matchedOrder.paymentId.toLowerCase();
+          const samePhone = r.verifiedPhone && matchedOrder.phone && r.verifiedPhone === matchedOrder.phone;
+          if ((samePayment || samePhone) && (r.updatedAt || 0) > lastReviewTime) {
+            lastReviewTime = r.updatedAt;
+          }
+        });
+
+        if (lastReviewTime && (now - lastReviewTime) < ONE_DAY_MS) {
+          const hoursLeft = Math.ceil((ONE_DAY_MS - (now - lastReviewTime)) / (60 * 60 * 1000));
+          showFbNotice(`Aap is order ID se 24 ghante mein sirf 1 baar feedback de sakte hain. Kripya ${hoursLeft} ghante baad try karein.`, true);
+          submitBtn.disabled = false;
+          submitBtn.textContent = "🚀 Send Feedback";
+          return;
+        }
+
+        // 3. Save review with unique ID
+        const uniqueReviewKey = "rev_" + now + "_" + Math.random().toString(36).slice(2, 7);
 
         await setDoc(doc(db, "store_reviews", uniqueReviewKey), {
           buyerName: buyerName,
           rating: chosenRating,
           comment: comment,
-          verifiedPaymentId: matchedOrder.paymentId,
-          updatedAt: Date.now()
+          verifiedPaymentId: matchedOrder.paymentId || "",
+          verifiedPhone: matchedOrder.phone || "",
+          updatedAt: now
         });
+
+        // 4. Clear saved order so Payment ID never autofills again
+        localStorage.removeItem("trp_last_verified_order");
+        document.getElementById("fbBuyerName").value = "";
+        document.getElementById("fbOrderVerifyInput").value = "";
+        document.getElementById("fbCommentInput").value = "";
+        const noticeBox = document.getElementById("trpFbNotice");
+        if (noticeBox) noticeBox.style.display = "none";
 
         const drawer = document.getElementById("trpFeedbackDrawer");
         const tyCard = document.getElementById("trpThankYouCard");
@@ -2072,7 +2106,7 @@
         submitBtn.textContent = "🚀 Send Feedback";
       }
     });
-
+    
     // Global click backup: Guarantees Customer Review Photo opens Lightbox
     document.addEventListener("click", (e) => {
       const thumb = e.target.closest(".cust-photo-thumb");
