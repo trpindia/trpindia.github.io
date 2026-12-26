@@ -70,6 +70,11 @@
       <div id="freeNotice" class="notice-line">
         <span class="shipping-tag">Free Shipping Offer</span>
         <span>Order above <strong>₹699</strong> to unlock <strong>FREE DELIVERY!</strong></span>
+        <div style="margin-top: 10px;">
+  <button type="button" id="openMyOrdersBtn" class="trp-my-orders-btn">
+    📦 My Orders / Track Order
+  </button>
+</div>
       </div>
     </div>
 
@@ -160,6 +165,26 @@
         <div class="trp-lang-toggle" role="group" aria-label="Language Switch">
           <button type="button" class="trp-lang-btn active" data-lang="en">EN</button>
           <button type="button" class="trp-lang-btn" data-lang="hi">हिं</button>
+        </div>
+      </div>
+
+      <!-- 0. How Order Confirmation Works (Razorpay → WhatsApp + My Orders) -->
+      <div class="trp-acc-item open">
+        <button type="button" class="trp-acc-btn">
+          <span class="trp-acc-title" data-en="📲 Important: After Payment (WhatsApp Step)" data-hi="📲 ज़रूरी: पेमेंट के बाद (WhatsApp स्टेप)">📲 Important: After Payment (WhatsApp Step)</span>
+          <span class="trp-acc-icon">+</span>
+        </button>
+        <div class="trp-acc-body">
+          <ul class="lang-content lang-en">
+            <li><strong>Automatic WhatsApp Redirect:</strong> Immediately after your Razorpay payment succeeds, you will be redirected directly to our official <strong>WhatsApp</strong> with a pre-filled order message.</li>
+            <li><strong>Do Not Edit or Skip:</strong> Simply tap <strong>Send</strong> on that pre-filled message <strong>without making any changes</strong>. This links your Payment ID and delivery address for fast processing.</li>
+            <li><strong>Don't Worry if Redirect Fails:</strong> If WhatsApp does not open automatically, please do not pay again—you can check your live order status and details anytime from the <strong>📦 My Orders</strong> button at the top of this page using your Payment ID and phone number.</li>
+          </ul>
+          <ul class="lang-content lang-hi" style="display:none;">
+            <li><strong>ऑटोमैटिक WhatsApp रीडायरेक्ट:</strong> Razorpay से पेमेंट पूरा होते ही आप सीधे हमारे ऑफिशियल <strong>WhatsApp</strong> पर पहुंच जाएंगे, जहाँ एक पहले से लिखा हुआ ऑर्डर मैसेज तैयार मिलेगा।</li>
+            <li><strong>कोई बदलाव न करें और न ही छोड़ें:</strong> कृपया उस पहले से लिखे मैसेज को <strong>बिना कोई बदलाव किए सीधे Send</strong> कर दें। इससे आपकी Payment ID और पता सुरक्षित रूप से कन्फर्म हो जाता है।</li>
+            <li><strong>घबराएं नहीं — My Orders में देखें:</strong> अगर किसी वजह से WhatsApp अपने-आप न खुले, तो दोबारा पेमेंट न करें। आप ऊपर दिए गए <strong>📦 My Orders</strong> बटन पर अपनी Payment ID और मोबाइल नंबर डालकर कभी भी अपना ऑर्डर स्टेटस और डिटेल्स देख सकते हैं।</li>
+          </ul>
         </div>
       </div>
 
@@ -287,16 +312,51 @@
 
   <button id="darkModeToggle" class="tap-effect">🌙 Dark Mode</button>
 
-  <!-- Verified Order Recorder (Connects Razorpay to Firestore) -->
-  <script type="module">
-    import { db, doc, setDoc } from "./firebase-config.js";
+  <!-- MY ORDERS / TRACK ORDER MODAL -->
+<div id="myOrdersModal" class="trp-orders-modal" aria-hidden="true">
+  <div class="trp-orders-box">
+    <button type="button" id="closeMyOrdersBtn" class="trp-orders-close">✕</button>
+    <h3 class="trp-orders-title">📦 My Orders &amp; Tracking</h3>
+    <p class="trp-orders-sub">Enter your <strong>Razorpay Payment ID</strong> and <strong>10-digit Phone Number</strong> to view order status securely.</p>
+
+    <div class="trp-orders-search">
+      <input type="text" id="lookupPaymentId" placeholder="Payment ID (e.g., pay_XXXX)" autocomplete="off" />
+      <input type="tel" id="lookupPhone" placeholder="10-digit Mobile Number" maxlength="10" autocomplete="off" />
+      <button type="button" id="lookupOrderBtn" class="trp-lookup-btn">Find Order</button>
+    </div>
+
+    <div id="myOrdersMsg" class="trp-orders-msg"></div>
+    <div id="myOrderResult" class="trp-order-result"></div>
+  </div>
+</div>
+
+<!-- CANCEL REASON MODAL -->
+<div id="cancelReasonModal" class="trp-orders-modal" aria-hidden="true">
+  <div class="trp-orders-box" style="max-width: 380px;">
+    <button type="button" id="closeCancelModalBtn" class="trp-orders-close">✕</button>
+    <h3 class="trp-orders-title">Cancel Order</h3>
+    <p class="trp-orders-sub">Please select a reason for cancellation:</p>
+    <select id="cancelReasonSelect" class="trp-cancel-select">
+      <option value="">-- Select Reason --</option>
+      <option value="Ordered by mistake">Ordered by mistake</option>
+      <option value="Want to change items/address">Want to change items/address</option>
+      <option value="Found better price">Found better price</option>
+      <option value="Delay in dispatch">Delay in dispatch</option>
+      <option value="Other">Other</option>
+    </select>
+    <textarea id="cancelReasonNote" class="trp-cancel-note" rows="2" placeholder="Optional note..."></textarea>
+    <button type="button" id="confirmCancelOrderBtn" class="trp-confirm-cancel-btn">Confirm Cancellation Request</button>
+  </div>
+</div>
+
+<script type="module">
+    import { db, doc, getDoc, setDoc, updateDoc } from "./firebase-config.js";
 
     window.recordVerifiedOrder = async function(paymentId, buyerName, phone, totalAmount) {
       const cleanId = String(paymentId || "").trim();
       const cleanPhone = String(phone || "").trim();
       if (!cleanId) return;
 
-      // Local backup so E-Shop auto-fills buyer details for feedback
       localStorage.setItem("trp_last_verified_order", JSON.stringify({
         paymentId: cleanId,
         phone: cleanPhone,
@@ -310,12 +370,141 @@
           phone: cleanPhone,
           buyerName: buyerName || "Verified Buyer",
           totalAmount: Number(totalAmount) || 0,
+          status: "Pending",
+          trackingUrl: "",
+          cancelRequested: false,
+          cancelReason: "",
           createdAt: Date.now()
         });
       } catch (err) {
         console.error("Order record error:", err);
       }
     };
+
+    // MY ORDERS MODAL LOGIC
+    const ordersModal = document.getElementById("myOrdersModal");
+    const cancelModal = document.getElementById("cancelReasonModal");
+    let activeOrderId = null;
+
+    document.getElementById("openMyOrdersBtn")?.addEventListener("click", () => {
+      ordersModal.classList.add("active");
+      try {
+        const last = JSON.parse(localStorage.getItem("trp_last_verified_order") || "null");
+        if (last) {
+          const pId = document.getElementById("lookupPaymentId");
+          const ph = document.getElementById("lookupPhone");
+          if (pId && !pId.value && last.paymentId) pId.value = last.paymentId;
+          if (ph && !ph.value && last.phone) ph.value = last.phone;
+        }
+      } catch (_) {}
+    });
+    document.getElementById("closeMyOrdersBtn")?.addEventListener("click", () => ordersModal.classList.remove("active"));
+    document.getElementById("closeCancelModalBtn")?.addEventListener("click", () => cancelModal.classList.remove("active"));
+
+    function getStatusClass(st) {
+      const s = String(st || "pending").toLowerCase();
+      if (s.includes("deliver") || s.includes("complete")) return "st-delivered";
+      if (s.includes("dispatch") || s.includes("ship") || s.includes("pickup")) return "st-dispatched";
+      if (s.includes("process") || s.includes("pack")) return "st-processing";
+      if (s.includes("cancel")) return "st-cancelled";
+      return "st-pending";
+    }
+
+    function renderOrderCard(o) {
+      const resultBox = document.getElementById("myOrderResult");
+      const status = o.status || "Pending";
+      const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("en-IN") : "N/A";
+      const hasTrackUrl = typeof o.trackingUrl === "string" && o.trackingUrl.trim().startsWith("http");
+
+      const TWELVE_HRS = 12 * 60 * 60 * 1000;
+      const withinWindow = o.createdAt && (Date.now() - o.createdAt) < TWELVE_HRS;
+      const statusLower = status.toLowerCase();
+      const canCancel = withinWindow && !o.cancelRequested && (statusLower === "pending" || statusLower === "processing");
+
+      resultBox.innerHTML = `
+        <div class="trp-order-card">
+          <div class="trp-order-top">
+            <strong>Order: ${o.paymentId}</strong>
+            <span class="trp-status-badge ${getStatusClass(status)}">${status}</span>
+          </div>
+          <div class="trp-order-meta">
+            <div><strong>Name:</strong> ${o.buyerName || "Buyer"}</div>
+            <div><strong>Amount:</strong> ₹${Number(o.totalAmount || 0)}</div>
+            <div><strong>Date:</strong> ${dateStr}</div>
+            ${o.cancelRequested ? `<div style="color:#dc2626; font-weight:700; margin-top:4px;">Cancellation Requested: ${o.cancelReason || ""}</div>` : ""}
+          </div>
+          <div class="trp-order-actions">
+            ${hasTrackUrl ? `<a href="${o.trackingUrl.trim()}" target="_blank" rel="noopener noreferrer" class="trp-track-link-btn">🚚 Track Order</a>` : ""}
+            ${canCancel
+              ? `<button type="button" class="trp-cancel-btn" id="openCancelBtn">Cancel Order</button>`
+              : (!o.cancelRequested ? `<button type="button" class="trp-cancel-btn" disabled>Cancel Unavailable</button>` : "")
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById("openCancelBtn")?.addEventListener("click", () => {
+        activeOrderId = o.paymentId;
+        cancelModal.classList.add("active");
+      });
+    }
+
+    document.getElementById("lookupOrderBtn")?.addEventListener("click", async () => {
+      const pid = (document.getElementById("lookupPaymentId")?.value || "").trim();
+      const phone = (document.getElementById("lookupPhone")?.value || "").trim();
+      const msg = document.getElementById("myOrdersMsg");
+      const resultBox = document.getElementById("myOrderResult");
+      resultBox.innerHTML = "";
+
+      if (!pid || phone.length !== 10) {
+        msg.style.color = "#ef4444";
+        msg.textContent = "Please enter both valid Payment ID and 10-digit Phone Number.";
+        return;
+      }
+
+      msg.style.color = "#0052ff";
+      msg.textContent = "Checking order...";
+
+      try {
+        const snap = await getDoc(doc(db, "verified_orders", pid));
+        if (!snap.exists()) {
+          msg.style.color = "#ef4444";
+          msg.textContent = "No order found with this Payment ID.";
+          return;
+        }
+        const data = snap.data();
+        if (String(data.phone || "").trim() !== phone) {
+          msg.style.color = "#ef4444";
+          msg.textContent = "Phone number does not match this Payment ID.";
+          return;
+        }
+        msg.style.color = "#16a34a";
+        msg.textContent = "Order verified!";
+        renderOrderCard(data);
+      } catch (err) {
+        msg.style.color = "#ef4444";
+        msg.textContent = "Could not load order: " + err.message;
+      }
+    });
+
+    document.getElementById("confirmCancelOrderBtn")?.addEventListener("click", async () => {
+      const reason = document.getElementById("cancelReasonSelect")?.value || "";
+      const note = (document.getElementById("cancelReasonNote")?.value || "").trim();
+      if (!reason) return alert("Please select a cancellation reason.");
+      if (!activeOrderId) return;
+
+      const finalReason = note ? `${reason} (${note})` : reason;
+      try {
+        await updateDoc(doc(db, "verified_orders", activeOrderId), {
+          cancelRequested: true,
+          cancelReason: finalReason
+        });
+        cancelModal.classList.remove("active");
+        document.getElementById("lookupOrderBtn").click();
+      } catch (err) {
+        alert("Could not submit cancellation: " + err.message);
+      }
+    });
   </script>
 
   <!-- Policy Accordion, EN/HI Switcher & Video Modal Logic -->
