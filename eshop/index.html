@@ -799,10 +799,10 @@
 
         <div class="trp-fb-grid">
           <input type="text" id="fbBuyerName" class="trp-fb-input" placeholder="Your Full Name" maxlength="40" />
-          <input type="text" id="fbOrderVerifyInput" class="trp-fb-input" placeholder="Order Phone (10-digit) OR Razorpay Payment ID" />
+          <input type="text" id="fbOrderVerifyInput" class="trp-fb-input" placeholder="Enter your Razorpay Payment ID (found in your WhatsApp order message)" />
         </div>
 
-        <textarea id="fbCommentInput" class="trp-fb-input" rows="2" placeholder="Write your honest feedback about components & delivery..." maxlength="220" style="resize:vertical; margin-bottom:8px;"></textarea>
+        <textarea id="fbCommentInput" class="trp-fb-input" rows="2" placeholder="Write your honest feedback about Our Products & delivery..." maxlength="220" style="resize:vertical; margin-bottom:8px;"></textarea>
 
         <div id="trpFbNotice" class="trp-fb-notice"></div>
 
@@ -860,7 +860,7 @@
           <!-- CUSTOMER PHOTOS SECTION (ONLY IN EXPAND MODAL WHEN AVAILABLE) -->
           <div id="modalCustPhotosWrap" class="modal-cust-photos-wrap" style="display:none;">
             <button type="button" id="toggleCustPhotosBtn" class="cust-photos-toggle-btn">
-              <span id="custPhotosLabel">📸 Customer Photos</span>
+              <span id="custPhotosLabel">💙 Reviews</span>
               <span class="cust-photos-arrow">⌄</span>
             </button>
             <div id="custPhotosStrip" class="cust-photos-strip"></div>
@@ -897,7 +897,7 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script type="module">
-    import { db, collection, getDocs, doc, setDoc } from "../firebase-config.js";
+    import { db, collection, getDoc, getDocs, doc, setDoc } from "../firebase-config.js";
 
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xljewbda";
     const NO_IMG_SVG = "../images/svg22.svg";
@@ -2028,27 +2028,18 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Verifying Order...";
 
-      try {
-        // 1. Verify against Firestore verified_orders
-        const ordersSnap = await getDocs(collection(db, "verified_orders"));
-        let matchedOrder = null;
+try {
+        // 1. Verify single order by exact Razorpay Payment ID (no list permission needed)
+        const orderSnap = await getDoc(doc(db, "verified_orders", verifyKey.trim()));
 
-        ordersSnap.forEach(d => {
-          const o = d.data();
-          if (
-            (o.paymentId && o.paymentId.toLowerCase() === verifyKey.toLowerCase()) ||
-            (o.phone && o.phone === verifyKey)
-          ) {
-            matchedOrder = o;
-          }
-        });
-
-        if (!matchedOrder) {
-          showFbNotice("Only verified buyers who have completed at least one purchase can submit ratings.", true);
+        if (!orderSnap.exists()) {
+          showFbNotice("Order not found. Please enter your exact Razorpay Payment ID (e.g., pay_XXXX).", true);
           submitBtn.disabled = false;
           submitBtn.textContent = "🚀 Send Feedback";
           return;
         }
+
+        const matchedOrder = orderSnap.data();
 
         // 2. Check 24-hour cooldown for this Payment ID / Phone
         const ONE_DAY_MS = 24 * 60 * 60 * 1000;
