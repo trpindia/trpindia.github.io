@@ -27,7 +27,8 @@
     .topbar h1 { margin: 0; font-size: 20px; color: #f8fafc; letter-spacing: 0.3px; }
     .live-pill { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
-    .mode-switch { display: flex; background: #090f1d; border: 1px solid #334155; border-radius: 9px; padding: 3px; gap: 4px; }
+    .mode-icon-btn {width: 34px; height: 34px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; color: #f8fafc; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+    .mode-icon-btn:hover { background: #1e293b; border-color: #38bdf8; transform: scale(1.06); }
     .mode-switch button { border: none; padding: 7px 14px; border-radius: 7px; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .mode-btn-active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35); }
     .mode-btn-inactive { background: transparent; color: #94a3b8; }
@@ -150,10 +151,7 @@
         <span class="brand-dot"></span>
         <h1>TRP Store Inventory</h1>
         <span id="totalItems" class="live-pill">0 Components</span>
-        <div class="mode-switch">
-          <button type="button" id="modeEshopBtn" class="mode-btn-active">🛒 E-Shop</button>
-          <button type="button" id="modeProjectsBtn" class="mode-btn-inactive">📚 Projects</button>
-        </div>
+        <button type="button" id="modeToggleIconBtn" class="mode-icon-btn" title="Switch to Projects / PDFs">📚</button>
       </div>
       <div class="topbar-actions">
         <button id="openModalBtn" class="btn-primary">➕ Add New Component</button>
@@ -656,7 +654,7 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // Mode Switch (E-Shop <-> Projects/PDFs)
+// Mode Switch (E-Shop <-> Projects/PDFs)
     const ESHOP_CAT_OPTIONS = `
       <option value="all">All Categories</option>
       <option value="Kits">Kits</option>
@@ -681,12 +679,15 @@
       <option value="Embedded System">Embedded System</option>
     `;
 
+    const modeToggleIconBtn = document.getElementById("modeToggleIconBtn");
+
     function switchAdminMode(mode) {
       adminMode = mode;
       const isPdf = mode === "projects";
 
-      modeEshopBtn.className = isPdf ? "mode-btn-inactive" : "mode-btn-active";
-      modeProjectsBtn.className = isPdf ? "mode-btn-active" : "mode-btn-inactive";
+      // Single icon button update
+      modeToggleIconBtn.textContent = isPdf ? "🛒" : "📚";
+      modeToggleIconBtn.title = isPdf ? "Switch to E-Shop" : "Switch to Projects / PDFs";
 
       openModalBtn.style.display = isPdf ? "none" : "inline-flex";
       openPdfModalBtn.style.display = isPdf ? "inline-flex" : "none";
@@ -709,8 +710,9 @@
       }
     }
 
-    modeEshopBtn.addEventListener("click", () => switchAdminMode("eshop"));
-    modeProjectsBtn.addEventListener("click", () => switchAdminMode("projects"));
+    modeToggleIconBtn.addEventListener("click", () => {
+      switchAdminMode(adminMode === "eshop" ? "projects" : "eshop");
+    });
 
     adminSearch.addEventListener("input", () => {
       if (adminMode === "projects") renderFilteredPdfs();
@@ -720,7 +722,6 @@
       if (adminMode === "projects") renderFilteredPdfs();
       else renderFilteredProducts();
     });
-
     // ================= E-SHOP PRODUCTS =================
     openModalBtn.addEventListener("click", () => {
       document.getElementById("productForm").reset();
