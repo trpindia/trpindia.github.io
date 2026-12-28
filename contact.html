@@ -4,80 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact - TRP Electronics</title>
-   <link rel="icon" type="image/png" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" href="images/favicon-32x32.png">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    /* Custom contact styles */
-    .contact {
-      padding: 60px 20px;
-      max-width: 800px;
-      margin: auto;
-      text-align: center;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-
-    .contact h2 {
-      font-size: 32px;
-      color: #0044cc;
-      margin-bottom: 20px;
-    }
-
-    .contact p {
-      font-size: 18px;
-      margin-bottom: 30px;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      margin-bottom: 40px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      padding: 14px;
-      font-size: 16px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .contact-form button {
-      padding: 12px 20px;
-      font-size: 18px;
-      background: #0044cc;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .contact-form button:hover {
-      background: #002a80;
-    }
-
-    .contact-info p {
-      font-size: 18px;
-      margin: 10px 0;
-    }
-
-    .contact-info a {
-      color: #0044cc;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .contact-info i {
-      margin-right: 10px;
-    }
-  </style>
 </head>
 <body>
 
@@ -96,16 +26,14 @@
     <div class="menu-icon" id="menuToggle">☰</div>
   </header>
 
-<!-- Mobile Drawer -->
+  <!-- Mobile Drawer -->
   <div id="mobileMenu" class="mobile-menu">
-    <!-- Header: Full Width Royal Blue Bar -->
     <div class="drawer-header">
       <button id="mobileDarkModeToggle" class="drawer-icon-btn" aria-label="Toggle Dark Mode">🌙</button>
       <span class="drawer-brand">Menu</span>
       <button id="drawerCloseBtn" class="drawer-icon-btn" aria-label="Close">✕</button>
     </div>
 
-    <!-- Clean Links Wrapper -->
     <div class="drawer-links-wrap">
       <a href="index.html" class="drawer-link">
         <span class="drawer-link-text">Home</span>
@@ -129,7 +57,6 @@
       </a>
     </div>
 
-    <!-- Bottom Footer Tag -->
     <div class="drawer-footer">
       <p>TRP Electronics</p>
     </div>
@@ -137,46 +64,138 @@
 
   <!-- Background Dim Overlay -->
   <div id="menuOverlay" class="menu-overlay"></div>
+
   <!-- Contact Section -->
   <section class="contact">
-    <h2>📞 Get in Touch</h2>
-    <p>Have any Help, support, ideas or suggestions? Send us your message directly!</p>
+    <div class="contact-card">
+      <div class="contact-badge">TRP Support &amp; Inquiries</div>
+      <h2>Get in Touch</h2>
+      <p class="contact-sub">Have any question, order help, idea, or suggestion? Send us a message right here — we'll reply shortly.</p>
 
-    <!-- 🔥 Direct Mail Form -->
-    <form class="contact-form" action="mailto:trpelectronics.in@gmail.com" method="POST" enctype="text/plain">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" rows="6" placeholder="Your Idea / Message" required></textarea>
-      <button type="submit">Send Email</button>
-    </form>
-    <! -----  LINK BOX -----  >
-<div class="contact-links-container">
-  <a href="mailto:trpelectronics.in@gmail.com" class="social-btn email-btn" target="_blank">
-    <i class="fa-solid fa-envelope btn-icon"></i>
-    <span class="btn-text">Email</span>
-  </a>
+      <!-- AJAX Form (No redirect to email app) -->
+      <form id="contactForm" class="contact-form" novalidate>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-  <a href="https://wa.me/919115603213" class="social-btn whatsapp-btn" target="_blank">
-    <i class="fa-brands fa-whatsapp btn-icon"></i>
-    <span class="btn-text">WhatsApp</span>
-  </a>
+        <div class="form-group">
+          <label for="cName">Full Name</label>
+          <input type="text" id="cName" name="name" placeholder="Enter your name" required>
+        </div>
 
-  <a href="https://youtube.com/@TRP_ELECTRONICS" class="social-btn youtube-btn" target="_blank">
-    <i class="fa-brands fa-youtube btn-icon"></i>
-    <span class="btn-text">YouTube</span>
-  </a>
+        <div class="form-group">
+          <label for="cEmail">Email Address</label>
+          <input type="email" id="cEmail" name="email" placeholder="Enter your email" required>
+        </div>
 
-  <a href="https://instagram.com/trpelectronics.in" class="social-btn instagram-btn" target="_blank">
-    <i class="fa-brands fa-instagram btn-icon"></i>
-    <span class="btn-text">Instagram</span>
-  </a>
-</div>
+        <div class="form-group">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" name="message" rows="5" placeholder="Write your message, order ID, or idea..." required></textarea>
+        </div>
+
+        <button type="submit" id="contactSubmitBtn">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+
+        <div id="contactStatus" class="contact-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- Social Links -->
+    <div class="contact-links-container">
+      <a href="mailto:trpelectronics.in@gmail.com" class="social-btn email-btn">
+        <i class="fa-solid fa-envelope btn-icon"></i>
+        <span class="btn-text">Email</span>
+      </a>
+
+      <a href="https://wa.me/919115603213" class="social-btn whatsapp-btn" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp btn-icon"></i>
+        <span class="btn-text">WhatsApp</span>
+      </a>
+
+      <a href="https://youtube.com/@TRP_ELECTRONICS" class="social-btn youtube-btn" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube btn-icon"></i>
+        <span class="btn-text">YouTube</span>
+      </a>
+
+      <a href="https://instagram.com/trpelectronics.in" class="social-btn instagram-btn" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-instagram btn-icon"></i>
+        <span class="btn-text">Instagram</span>
+      </a>
+    </div>
   </section>
-<button id="darkModeToggle">🌙 Dark Mode</button>
-  <!-- Footer -->
+
+  <button id="darkModeToggle">🌙 Dark Mode</button>
+
   <footer>
-    <p>© 2025 TRP Electronics | Made with ❤️</p>
+    <p>© 2026 TRP Electronics | Made with ❤️</p>
   </footer>
-<div id="menuOverlay" class="menu-overlay"></div>
+
+  <!-- In-page AJAX Form Submit Script -->
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("contactSubmitBtn");
+    const statusBox = document.getElementById("contactStatus");
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = "contact-status show " + type;
+    }
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const message = document.getElementById("cMessage").value.trim();
+      const honey = contactForm.querySelector('input[name="_honey"]').value;
+
+      // Spam trap
+      if (honey) return;
+
+      if (!name || !email || !message) {
+        showStatus("Please fill out all fields.", "error");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus("Please enter a valid email address.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+      statusBox.className = "contact-status";
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/trpelectronics.in@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: "New Contact Message - TRP Electronics",
+            _template: "table"
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success !== "false") {
+          showStatus("✅ Message sent! We'll get back to you soon.", "success");
+          contactForm.reset();
+        } else {
+          showStatus("Could not send message. Please try WhatsApp below.", "error");
+        }
+      } catch (err) {
+        showStatus("Network error. Please check your connection or message us on WhatsApp.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      }
+    });
+  </script>
 </body>
 </html>
