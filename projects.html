@@ -4,15 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Projects - TRP Electronics</title>
-   <link rel="icon" type="image/png" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" href="images/favicon-32x32.png">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="projects.css" />
-<script src="script.js" defer></script>
+  <script src="script.js" defer></script>
+  <style>
+    .load-more-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 26px 0 40px;
+    }
+    .load-more-btn {
+      background: #0052ff;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 82, 255, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .load-more-btn:hover { background: #0038b8; transform: translateY(-2px); }
+    .load-more-btn:active { transform: scale(0.96); }
+  </style>
 </head>
-  <!-- for sticky footer css line 1510 -->
 <body class="projects-page">
 
-  <!-- Header / Navbar -->
   <header>
     <a href="index.html" id="logo">TRP Electronics</a>
     <nav>
@@ -27,49 +47,25 @@
     <div class="menu-icon" id="menuToggle">☰</div>
   </header>
 
-  <!-- Mobile Drawer -->
   <div id="mobileMenu" class="mobile-menu">
-    <!-- Header: Full Width Royal Blue Bar -->
     <div class="drawer-header">
       <button id="mobileDarkModeToggle" class="drawer-icon-btn" aria-label="Toggle Dark Mode">🌙</button>
       <span class="drawer-brand">Menu</span>
       <button id="drawerCloseBtn" class="drawer-icon-btn" aria-label="Close">✕</button>
     </div>
-
-    <!-- Clean Links Wrapper -->
     <div class="drawer-links-wrap">
-      <a href="index.html" class="drawer-link">
-        <span class="drawer-link-text">Home</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="projects.html" class="drawer-link">
-        <span class="drawer-link-text">Projects</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="eshop/" class="drawer-link">
-        <span class="drawer-link-text">E-Shop</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="eapps.html" class="drawer-link">
-        <span class="drawer-link-text">E-Apps</span>
-        <span class="drawer-arrow">›</span>
-      </a>
-      <a href="contact.html" class="drawer-link">
-        <span class="drawer-link-text">Contact</span>
-        <span class="drawer-arrow">›</span>
-      </a>
+      <a href="index.html" class="drawer-link"><span class="drawer-link-text">Home</span><span class="drawer-arrow">›</span></a>
+      <a href="projects.html" class="drawer-link"><span class="drawer-link-text">Projects</span><span class="drawer-arrow">›</span></a>
+      <a href="eshop/" class="drawer-link"><span class="drawer-link-text">E-Shop</span><span class="drawer-arrow">›</span></a>
+      <a href="eapps.html" class="drawer-link"><span class="drawer-link-text">E-Apps</span><span class="drawer-arrow">›</span></a>
+      <a href="contact.html" class="drawer-link"><span class="drawer-link-text">Contact</span><span class="drawer-arrow">›</span></a>
     </div>
-
-    <!-- Bottom Footer Tag -->
-    <div class="drawer-footer">
-      <p>TRP Electronics</p>
-    </div>
+    <div class="drawer-footer"><p>TRP Electronics</p></div>
   </div>
 
-  <!-- Background Dim Overlay -->
   <div id="menuOverlay" class="menu-overlay"></div>
-  
-<!-- SECOND NAV ROW FOR PROJECTS PAGE -->
+
+  <!-- SECOND NAV ROW -->
   <div class="second-nav">
     <div class="second-left">
       <div class="search-wrapper">
@@ -79,7 +75,7 @@
     </div>
 
     <div class="second-center">
-      <ul class="category-menu-new">
+      <ul class="category-menu-new" id="projectCatMenu">
         <li data-cat="all" class="cat-item active">All</li>
         <li data-cat="Projects" class="cat-item">Projects</li>
         <li data-cat="DS" class="cat-item">Data Sheets</li>
@@ -91,374 +87,150 @@
     </div>
   </div>
 
-  <!-- Project Grid, Lists & Cards -->
+  <!-- Dynamic Project Cards Grid -->
   <div class="project-grid" id="projectList">
-
-    <!-- 1. Milk Overflow Alarm (Projects / Circuits) -->
-<div class="project-card" data-category="Projects" data-keywords="milk overflow alarm buzzer sensor kitchen diy">
-<div class="card-img-wrapper">
-<img src="Data Files/Milk.png" alt="Milk Overflow Alarm" loading="lazy" 
-    decoding="async"
-    onload="this.parentElement.classList.add('loaded')"
-/>
-</div>
-<div class="project-info">
-    <h3>Milk Overflow Alarm</h3>
-    <p>A simple circuit to alert when milk starts overflowing.</p>
-</div>
-    <a href="pdfs/milk-overflow-alarm.pdf" class="btn" target="_blank">OPEN FILE</a>
-</div>
-
-    <!-- 2. Gas Leakage Detector (Projects / Circuits) -->
-    <div class="project-card" data-category="Projects" data-keywords="gas leakage detector lpg mq2 mq6 smoke detector sensor alarm">
-    <div class="card-img-wrapper">  
-      <img src="Data Files/Gas.png" alt="Gas Leakage Detector" loading="lazy"
-decoding="async"
-onload="this.parentElement.classList.add('loaded')"
-/>
-</div>
-      <div class="project-info">
-        <h3>Gas Leakage Detector</h3>
-        <p>Detect LPG/Gas leakage with a simple sensor-based circuit.</p>
-      </div>
-      <a href="pdfs/Gas Leakage Detector.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-<!-- 3. Home Automation (Projects / Circuits) -->
-    <div class="project-card" data-category="Projects" data-keywords="home automation smart home relay wireless remote control diy">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Smart Home.png" alt="Home Automation" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Home Automation</h3>
-        <p>Control your home appliances without any microcontroller.</p>
-      </div>
-      <a href="Data Files/Home Automation.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 4. Traffic Light Controller (Circuits / Projects) -->
-    <div class="project-card" data-category="Projects" data-keywords="traffic light controller 555 timer 4017 counter ic circuit led">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Traffic Light.png" alt="Traffic Light Controller" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Traffic Light Controller</h3>
-        <p>Design of traffic light controller using timer circuit.</p>
-      </div>
-      <a href="Data Files/Traffic Light.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 5. Water Level Indicator (Circuits / Projects) -->
-    <div class="project-card" data-category="Projects" data-keywords="water level indicator tank bc547 transistor sensor led">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Water.png" alt="Water Level Indicator" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Water Level Indicator</h3>
-        <p>LED based water level indicator using BC547 transistors.</p>
-      </div>
-      <a href="Data Files/Water Level Indicator (TRP).pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 6. Arduino Projects Book (Books / Guide) -->
-    <div class="project-card" data-category="Projects" data-keywords="arduino projects for beginners book pdf guide uno mega coding">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Arduino1.png" alt="Arduino Projects For Beginners" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino Projects</h3>
-        <p>Basics to advance arduino Projects For Beginners.</p>
-      </div>
-      <a href="Data Files/Arduino Book.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 7. Simple Projects (Books / Projects) -->
-    <div class="project-card" data-category="Projects" data-keywords="simple projects you can make at home diy electronics book pdf">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Simple.png" alt="Simple Projects" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Simple Projects</h3>
-        <p>Easy electronics projects for beginners.</p>
-      </div>
-      <a href="pdfs/Simple Projects, You Can Make At Home.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 8. Logic Gates (Guide / Books) -->
-    <div class="project-card" data-category="Circuits" data-keywords="logic gates from pathshala digital electronics and or not nand nor xor notes">
-      <div class="card-img-wrapper">
-        <img src="Data Files/lg.png" alt="Logic Gates PDF Learn Electronics" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Logic Gates From Pathshala</h3>
-        <p>All information About logic Gates - Learn and Build.</p>
-      </div>
-      <a href="Data Files/Logic Gates.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 9. Arduino Made Simple (Books / Programming) -->
-    <div class="project-card" data-category="Guide" data-keywords="arduino made simple ashwin pajankar book programming interactive projects">
-      <div class="card-img-wrapper">
-        <img src="Data Files/a1.png" alt="Arduino Made Simple" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino Made Simple</h3>
-        <p>With Interactive Projects by Ashwin Pajankar.</p>
-      </div>
-      <a href="Data Files/arduino2.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 10. Types And Features of Transistors (Guide / Circuits) -->
-    <div class="project-card" data-category="Circuits" data-keywords="types and features of transistors tfot bjt fet mosfet guide principles">
-      <div class="card-img-wrapper">
-        <img src="Data Files/t.png" alt="Types And Features of Transistors" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Types And Features of Transistors</h3>
-        <p>Simple Principles and Circuits.</p>
-      </div>
-      <a href="Data Files/TFOT.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 11. Bipolar Transistor Basics (Guide / Circuits) -->
-    <div class="project-card" data-category="Circuits" data-keywords="bipolar transistor basics btb bjt npn pnp symbols configuration guide">
-      <div class="card-img-wrapper">
-        <img src="Data Files/b.png" alt="Bipolar Transistor Basics" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Bipolar Transistor Basics</h3>
-        <p>Basics of BJT Transistors npn or pnp , Symbols etc.</p>
-      </div>
-      <a href="Data Files/BTB.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 12. Characteristics & Formulas (Guide / Books) -->
-    <div class="project-card" data-category="Circuits" data-keywords="characteristics and formulas bjt fet mosfet equations biasing formulas notes">
-      <div class="card-img-wrapper">
-        <img src="Data Files/c.png" alt="Characteristics & Formulas" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Characteristics & Formulas</h3>
-        <p>BJT, FET, MOSFET, Equations, Characteristics, Biasing.</p>
-      </div>
-      <a href="Data Files/TCF.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 13. Radar System Using Arduino (Embedded System / Projects) -->
-    <div class="project-card" data-category="Projects" data-keywords="radar system using arduino ultrasonic sensor servo processing embedded project">
-      <div class="card-img-wrapper">
-        <img src="Data Files/r.png" alt="Radar System Using Arduino" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Radar System Using Arduino</h3>
-        <p>Make Yours Radar System At Home.</p>
-      </div>
-      <a href="Data Files/Radar System Using Arduino.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 14. Ultimate C Programming Guide (Programming / Books) -->
-    <div class="project-card" data-category="Programming" data-keywords="ultimate c programming guide learn c language coding embedded c">
-      <div class="card-img-wrapper">
-        <img src="Data Files/uc.png" alt="Ultimate C Programming Guide" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Ultimate C Programming Guide</h3>
-        <p>Learn C programming - All in One Guide.</p>
-      </div>
-      <a href="Data Files/uc.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 15. Introduction To PCB Designs (Guide / Circuits) -->
-    <div class="project-card" data-category="Guide" data-keywords="introduction to pcb designs bayarea circuits schematic layout designing guide">
-      <div class="card-img-wrapper">
-        <img src="Data Files/pcb.png" alt="Introduction To PCB Designs" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Introduction To PCB Designs</h3>
-        <p>Make & Learn PCB Designs With BAYAREA CIRCUITS .</p>
-      </div>
-      <a href="Data Files/PCB.pdf" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 16. AVR Microcontroller & Embedded Systems (Embedded System / Programming) -->
-    <div class="project-card" data-category="Embedded System" data-keywords="avr microcontroller embedded systems assembly c language atmega book">
-      <div class="card-img-wrapper">
-        <img src="Data Files/avr.png" alt="AVR Micro controller & Embedded Systems" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>AVR Micro controller & Embedded Systems</h3>
-        <p>Learn Using Assembly and C Language.</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1Af0RnXO0fpjjlFPcOMwKGdpS9LnQWyEx/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 17. Digital Electronics -->
-    <div class="project-card" data-category="Guide" data-keywords="Digital Electronics PW Guide New book">
-      <div class="card-img-wrapper">
-        <img src="Data Files/DE.png" alt="Digital Electronics" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Digital Electronics</h3>
-        <p>Logic Gates, Boolean, Combinational, Sequential Circuits, Number System & DAC</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1V3XwXaZ1Uo0izATfscRvquBL09TluTnJ/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 18. Flip Flops Cheat Sheet -->
-    <div class="project-card" data-category="Circuits" data-keywords="Flip Flops Cheat Sheet Circuits New">
-      <div class="card-img-wrapper">
-        <img src="Data Files/FF.png" alt="Flip Flops Cheat Sheet" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Flip Flops Cheat Sheet</h3>
-        <p>All About Flip Flops</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1nNOMlNS4vO4Eorr5yZ8JB0Ie41dQmvhg/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 19. AC Theory -->
-    <div class="project-card" data-category="Guide" data-keywords="Learn About Electronics AC Theory Guide Books">
-      <div class="card-img-wrapper">
-        <img src="Data Files/AC2.png" alt="AC Theory" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Learn About Electronics - AC Theory</h3>
-        <p>Facts & Formulas for AC Theory</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1u_XQwRE1dgZXAZnxUIZdUmIi-uhb14RX/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 20. L298N Dual H-Bridge Motor Driver -->
-    <div class="project-card" data-category="DS" data-keywords="Projects Full h Bridge Motor Driver Module L298N Board DC Stepper Controller IC 5v 2A">
-      <div class="card-img-wrapper">
-        <img src="Data Files/MD.png" alt="L298N" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>L298N Dual H-Bridge Motor Driver</h3>
-        <p>Description About Full Bridge Motor Driver</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1KjNGY-HsOW3wCARUqFDKmXgnkgpluuSY/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 21. IoT-Based Smart Weather Station Using ESP32 -->
-    <div class="project-card" data-category="Projects" data-keywords="Projects IoT-Based Smart Weather Station Using ESP32 Real-Time Environmental Monitoring System">
-      <div class="card-img-wrapper">
-        <img src="Data Files/PROJECT65.png" alt="Real-Time Environmental Monitoring" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>IoT-Based Smart Weather Station Using ESP32</h3>
-        <p>ESP32 microcontroller paired with DHT22, BMP180, MQ135, and LDR sensors via Wi-Fi</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1oZsRyZdfF5jSz8CsaLqvedYtxjVp_Ai3/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 22. IOT AGRICULTURE MONITORING AND CONTROL SYSTEM -->
-    <div class="project-card" data-category="Projects" data-keywords="Projects IoT-Based Smart AGRICULTURE MONITORING AND CONTROL Using ESP32 Real-Time Environmental Monitoring System">
-      <div class="card-img-wrapper">
-        <img src="Data Files/PROJECT66.png" alt="Project66" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>IoT-Agriculture Monitoring & Control System</h3>
-        <p>NodeMCU ESP32, soil moisture sensor, light sensor, pH sensor, DHT22, and Blynk IoT cloud</p>
-      </div>
-      <a href="https://drive.google.com/file/d/18xOb_PsLLZARYER3d-dGYWvQNMF9EEzx/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 23. Formula Sheet -->
-    <div class="project-card" data-category="Circuits" data-keywords="Circuits Formulas Sheets Microelectronic Devices and Circuits Exam Electronics Tips Tricks Cheat Sheet">
-      <div class="card-img-wrapper">
-        <img src="Data Files/Formula1.png" alt="Formula Sheet" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Formula Cheat Sheet</h3>
-        <p>Electronics Formula's Sheet For Exam preparation</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1-ntnUsFnbmQ4D69F6UAhouwIu4u-tW9z/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 24. Arduino MEGA Datasheet -->
-    <div class="project-card" data-category="DS" data-keywords="Data Sheets Arduino Rev 3 mega 2560 Atmega16U2 Micro controller IDE Original Board">
-      <div class="card-img-wrapper">
-        <img src="Data Files/A1.png" alt="MEGA2560" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino MEGA</h3>
-        <p>ATMega2560 Rev3 Micro-Controller Datasheet</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1O19ohLpsTYq8ceeYOnI82GXuSgAox7hM/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 25. Arduino UNO Datasheet -->
-    <div class="project-card" data-category="DS" data-keywords="Data Sheets Arduino Rev 3 UNO Atmega328P 16U2 Micro controller IDE Original Board">
-      <div class="card-img-wrapper">
-        <img src="Data Files/A2.png" alt="UNO" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino UNO</h3>
-        <p>ATMega328P Rev3 Micro-Controller Datasheet</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1UtuH81OXEh2rtTdRVcyFQ5C8gPL4qMNQ/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 26. Arduino NANO Datasheet -->
-    <div class="project-card" data-category="DS" data-keywords="Data Sheets Arduino Rev 3 NANO Atmega328 MINI OLD 16U2 Micro controller IDE Original Board">
-      <div class="card-img-wrapper">
-        <img src="Data Files/A3.png" alt="NANO" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino NANO</h3>
-        <p>ATMega328 Micro-Controller Datasheet</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1JBqaWyzf2s_WrsqSR6Y4sDyj3OM8GINg/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-
-    <!-- 27. Arduino NANO ESP32 Datasheet -->
-    <div class="project-card" data-category="DS" data-keywords="Data Sheets Arduino Rev 3 NANO ESP32 S3 Nora NORA-W106-10B MINI OLD 16U2 Micro controller IDE Original Board">
-      <div class="card-img-wrapper">
-        <img src="Data Files/A4.png" alt="NANO ESP32" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
-      </div>
-      <div class="project-info">
-        <h3>Arduino NANO ESP32</h3>
-        <p>NORA-W106-10B X ESP-S3 With Wifi, Bluetooth Datasheet</p>
-      </div>
-      <a href="https://drive.google.com/file/d/1Wwt2EyNK8kyhmO72IqUO_hMf2Vb5FL5a/view?usp=drive_link" class="btn" target="_blank">OPEN FILE</a>
-    </div>
-    
+    <p style="width:100%; text-align:center; color:#64748b; padding:30px 0;">Loading projects...</p>
   </div>
-  </section>
-<button id="darkModeToggle">🌙 Dark Mode</button>
-  
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".project-card img").forEach(img => {
-      img.onload = () => {
-        img.classList.add("loaded");
-      };
+
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+    <button type="button" id="loadMoreBtn" class="load-more-btn">Load More</button>
+  </div>
+
+  <button id="darkModeToggle">🌙 Dark Mode</button>
+
+  <footer>
+    <p>© 2026 TRP Electronics | Made with ❤️</p>
+  </footer>
+
+  <!-- Firebase Dynamic Loader + Pagination + Instant Search -->
+  <script type="module">
+    import { db, collection, getDocs } from "./firebase-config.js";
+
+    const PAGE_SIZE = 12;
+    let allPdfs = [];
+    let filteredPdfs = [];
+    let visibleCount = PAGE_SIZE;
+    let activeCategory = "all";
+
+    const listEl = document.getElementById("projectList");
+    const searchInput = document.getElementById("projectSearch");
+    const clearBtn = document.getElementById("projectSearchClearBtn");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+    function normalizeImg(rawUrl) {
+      const val = (rawUrl || "").trim();
+      if (!val) return "images/svg22.svg";
+      if (val.startsWith("data:")) return val;
+      const m = val.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
+      if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600`;
+      return val;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderList() {
+      const q = (searchInput?.value || "").toLowerCase().trim();
+
+      filteredPdfs = allPdfs.filter(item => {
+        const matchCat = activeCategory === "all" || (item.category || "") === activeCategory;
+        const matchQ = !q ||
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.desc || "").toLowerCase().includes(q) ||
+          (item.keywords || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filteredPdfs.length === 0) {
+        listEl.innerHTML = `
+          <div class="no-results-box">
+            <h3>No Projects Found</h3>
+            <p>We couldn't find any PDF matching your search.</p>
+            <button type="button" class="no-results-btn" id="resetPdfSearchBtn">Show All</button>
+          </div>
+        `;
+        loadMoreWrap.style.display = "none";
+        document.getElementById("resetPdfSearchBtn")?.addEventListener("click", () => {
+          searchInput.value = "";
+          activeCategory = "all";
+          document.querySelectorAll("#projectCatMenu .cat-item").forEach(li => li.classList.toggle("active", li.dataset.cat === "all"));
+          visibleCount = PAGE_SIZE;
+          renderList();
+        });
+        return;
+      }
+
+      // When searching, show all matches instantly; otherwise paginate by PAGE_SIZE
+      const toShow = q ? filteredPdfs : filteredPdfs.slice(0, visibleCount);
+
+      listEl.innerHTML = toShow.map(item => `
+        <div class="project-card" data-category="${escapeHtml(item.category)}">
+          <div class="card-img-wrapper">
+            <img src="${escapeHtml(normalizeImg(item.image))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async"
+                 onload="this.classList.add('loaded'); this.parentElement.classList.add('loaded')"
+                 onerror="this.onerror=null; this.src='images/svg22.svg'; this.classList.add('loaded');" />
+          </div>
+          <div class="project-info">
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.desc)}</p>
+          </div>
+          <a href="${escapeHtml(item.pdfUrl)}" class="btn" target="_blank" rel="noopener noreferrer">OPEN FILE</a>
+        </div>
+      `).join("");
+
+      const remaining = filteredPdfs.length - toShow.length;
+      if (!q && remaining > 0) {
+        loadMoreWrap.style.display = "flex";
+        loadMoreBtn.textContent = `Load More (${remaining} left)`;
+      } else {
+        loadMoreWrap.style.display = "none";
+      }
+    }
+
+    loadMoreBtn?.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderList();
     });
-  });
-</script>
-  <!-- 🔎 Search Script -->
-  <script>
-    document.getElementById("searchBox")?.addEventListener("keyup", function() {
-      let input = this.value.toLowerCase();
-      let cards = document.querySelectorAll(".project-card");
 
-      cards.forEach(card => {
-        let title = card.querySelector("h3").innerText.toLowerCase();
-        let desc = card.querySelector("p").innerText.toLowerCase();
+    searchInput?.addEventListener("input", () => {
+      clearBtn.style.display = searchInput.value.trim() ? "block" : "none";
+      renderList();
+    });
 
-        if (title.includes(input) || desc.includes(input)) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
+    clearBtn?.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.style.display = "none";
+      renderList();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll("#projectCatMenu .cat-item").forEach(li => {
+      li.addEventListener("click", () => {
+        document.querySelectorAll("#projectCatMenu .cat-item").forEach(x => x.classList.remove("active"));
+        li.classList.add("active");
+        activeCategory = li.dataset.cat || "all";
+        visibleCount = PAGE_SIZE;
+        renderList();
       });
     });
+
+    async function init() {
+      try {
+        const snap = await getDocs(collection(db, "projects_pdfs"));
+        allPdfs = [];
+        snap.forEach(d => allPdfs.push({ id: d.id, ...d.data() }));
+        allPdfs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        renderList();
+      } catch (err) {
+        listEl.innerHTML = `<p style="width:100%; text-align:center; color:#ef4444;">Failed to load projects: ${err.message}</p>`;
+      }
+    }
+
+    init();
   </script>
-  <div id="menuOverlay" class="menu-overlay"></div>
-    <!-- Footer -->
- <footer>
-    <p>© 2025 TRP Electronics | Made with ❤️</p>
-  </footer>
 </body>
 </html>
