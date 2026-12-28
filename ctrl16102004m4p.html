@@ -150,7 +150,7 @@
       <div class="brand-title">
         <span class="brand-dot"></span>
         <h1>TRP Store Inventory</h1>
-        <span id="totalItems" class="live-pill">0 Components</span>
+        <span id="totalItems" class="live-pill">0 Prds</span>
         <button type="button" id="modeToggleIconBtn" class="mode-icon-btn" title="Switch to Projects / PDFs">📚</button>
       </div>
       <div class="topbar-actions">
@@ -800,7 +800,7 @@
         return matchesCat && matchesSearch;
       });
 
-      document.getElementById("totalItems").textContent = `${filtered.length} Components`;
+      document.getElementById("totalItems").textContent = `${filtered.length} Prds`;
       liveList.innerHTML = "";
 
       if (filtered.length === 0) {
