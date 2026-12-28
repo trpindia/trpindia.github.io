@@ -22,10 +22,16 @@
     /* Full-Screen Dashboard Shell */
     .dashboard-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
     .topbar { position: sticky; top: 0; z-index: 50; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
     .topbar h1 { margin: 0; font-size: 20px; color: #f8fafc; letter-spacing: 0.3px; }
     .live-pill { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+    .mode-switch { display: flex; background: #090f1d; border: 1px solid #334155; border-radius: 9px; padding: 3px; gap: 4px; }
+    .mode-switch button { border: none; padding: 7px 14px; border-radius: 7px; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+    .mode-btn-active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35); }
+    .mode-btn-inactive { background: transparent; color: #94a3b8; }
+    .mode-btn-inactive:hover { color: #f8fafc; }
 
     .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); transition: transform 0.15s; }
@@ -78,10 +84,10 @@
     .stock-toggle { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #cbd5e1; cursor: pointer; user-select: none; margin: 0; }
     .stock-toggle input { width: auto; margin: 0; }
 
-    /* FULL-SCREEN ADD / EDIT PRODUCT WORKSPACE */
+    /* FULL-SCREEN ADD / EDIT WORKSPACE */
     .modal { display: none; position: fixed; inset: 0; background: #070d19; z-index: 1000; overflow-y: auto; }
     .modal.active { display: block; }
-    .modal-header-bar { position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header-bar { position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .modal-header-bar h3 { margin: 0; font-size: 19px; color: #38bdf8; }
     .close-modal { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .close-modal:hover { background: #334155; }
@@ -93,7 +99,7 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    /* Variant Row Upgrade (Upload + Drive Link + Mini Preview) */
+    /* Variant Row Upgrade */
     .variant-row-item { background: #090f1d; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
     .variant-top-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
     .variant-media-bar { display: grid; grid-template-columns: 52px auto 1fr; gap: 10px; align-items: center; background: #0f172a; padding: 8px; border-radius: 8px; border: 1px dashed #334155; margin-bottom: 8px; }
@@ -128,7 +134,7 @@
   <div id="loginScreen" class="login-wrap">
     <div class="login-container">
       <h2>TRP Admin Center</h2>
-      <p>Sign in to manage E-Shop inventory & customer galleries</p>
+      <p>Sign in to manage E-Shop inventory &amp; Projects/PDFs</p>
       <label>Admin Email</label>
       <input type="email" id="adminEmail" placeholder="SOORY, YOU AREN'T ADMIN" />
       <label>Password</label>
@@ -144,9 +150,14 @@
         <span class="brand-dot"></span>
         <h1>TRP Store Inventory</h1>
         <span id="totalItems" class="live-pill">0 Components</span>
+        <div class="mode-switch">
+          <button type="button" id="modeEshopBtn" class="mode-btn-active">🛒 E-Shop</button>
+          <button type="button" id="modeProjectsBtn" class="mode-btn-inactive">📚 Projects</button>
+        </div>
       </div>
       <div class="topbar-actions">
         <button id="openModalBtn" class="btn-primary">➕ Add New Component</button>
+        <button id="openPdfModalBtn" class="btn-primary" style="display:none;">➕ Add New PDF</button>
         <button type="button" id="toggleOrdersPanelBtn" class="btn-secondary">📦 Orders</button>
         <button type="button" id="toggleBulkPanelBtn" class="btn-secondary">⚡ Bulk JSON Import</button>
         <button type="button" id="toggleReviewsPanelBtn" class="btn-secondary">⭐ Reviews</button>
@@ -161,7 +172,7 @@
           <option value="all">All Categories</option>
           <option value="Kits">Kits</option>
           <option value="Decor">Decoration</option>
-          <option value="IC">IC & Trans</option>
+          <option value="IC">IC &amp; Trans</option>
           <option value="Modules">Modules</option>
           <option value="Boards">Boards</option>
           <option value="Accessories">Accessories</option>
@@ -198,7 +209,7 @@
         <textarea id="bulkJsonInput" rows="5" placeholder='Paste JSON array [ { "name": "...", "category": "RC", "price": 8, "image": "https://drive.google.com/file/d/..." } ]'></textarea>
         <div id="bulkStatusMsg" style="margin: 6px 0; font-size: 13px; font-weight: 600; display: none;"></div>
         <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
-          <button type="button" id="validateBulkBtn" class="btn-primary">🔍 1. Validate & Preview</button>
+          <button type="button" id="validateBulkBtn" class="btn-primary">🔍 1. Validate &amp; Preview</button>
           <button type="button" id="uploadBulkBtn" disabled style="background: #16a34a; color: #fff; border: none; padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: not-allowed; opacity: 0.45;">🚀 2. Upload All to Firestore</button>
           <button type="button" id="clearBulkBtn" class="btn-danger-outline">Clear</button>
         </div>
@@ -236,10 +247,9 @@
       </div>
 
       <div class="modal-body-grid">
-        <!-- LEFT COLUMN: Core Details, Variants & Description -->
         <div>
           <div class="editor-card">
-            <h4 class="editor-card-title">📦 Basic Details & Pricing</h4>
+            <h4 class="editor-card-title">📦 Basic Details &amp; Pricing</h4>
             <label>Card Main Title (Hamesha card par dikhega — e.g. Resistors, NE555 Timer IC):</label>
             <input type="text" id="pName" placeholder="e.g. 5mm Diffused LED Pack" required />
 
@@ -268,7 +278,7 @@
                 <select id="pCategory" required>
                   <option value="Kits">Kits</option>
                   <option value="Decor">Decoration</option>
-                  <option value="IC">IC & Trans</option>
+                  <option value="IC">IC &amp; Trans</option>
                   <option value="Modules">Modules</option>
                   <option value="Boards">Boards</option>
                   <option value="Accessories">Accessories</option>
@@ -309,7 +319,6 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Main Image, Customer Review Photos (Drive), Datasheet -->
         <div>
           <div class="editor-card">
             <h4 class="editor-card-title">🖼️ Default Product Image (Upload / Drive / GitHub)</h4>
@@ -324,7 +333,7 @@
             </div>
           </div>
 
-          <!-- CUSTOMER REVIEW PHOTOS (ADMIN ONLY - GOOGLE DRIVE LINKS, UNLIMITED) -->
+          <!-- CUSTOMER REVIEW PHOTOS -->
           <div class="editor-card">
             <div class="editor-card-title">
               <span>📸 Customer Review Photos (Drive Links)</span>
@@ -355,18 +364,73 @@
     </form>
   </div>
 
+  <!-- FULL-SCREEN ADD / EDIT PDF MODAL -->
+  <div id="pdfModal" class="modal">
+    <form id="pdfForm">
+      <input type="hidden" id="editPdfDocId" value="" />
+      <div class="modal-header-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <h3 id="pdfFormTitle">Add New PDF</h3>
+          <span style="font-size:12px; color:#94a3b8;">Projects / Datasheets Library</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="closePdfModalBtn" class="close-modal">✕ Cancel</button>
+          <button type="submit" id="savePdfBtn" class="btn-primary">💾 Save PDF</button>
+        </div>
+      </div>
+
+      <div class="modal-body-grid">
+        <div class="editor-card">
+          <h4 class="editor-card-title">📄 PDF Details</h4>
+          <label>Title:</label>
+          <input type="text" id="pdfTitle" placeholder="e.g. Milk Overflow Alarm" required />
+
+          <label>Category:</label>
+          <select id="pdfCategory" required>
+            <option value="Projects">Projects</option>
+            <option value="DS">Data Sheets</option>
+            <option value="Circuits">Circuits</option>
+            <option value="Guide">Guide</option>
+            <option value="Programming">Programming</option>
+            <option value="Embedded System">Embedded System</option>
+          </select>
+
+          <label>Short Description:</label>
+          <textarea id="pdfDesc" rows="3" placeholder="A simple circuit to alert when milk starts overflowing." required></textarea>
+
+          <label>Search Keywords (instant search ke liye):</label>
+          <input type="text" id="pdfKeywords" placeholder="milk overflow alarm buzzer sensor diy" />
+
+          <label>PDF Google Drive Link (Open File button ke liye):</label>
+          <input type="text" id="pdfDriveUrl" placeholder="https://drive.google.com/file/d/..." required />
+        </div>
+
+        <div class="editor-card">
+          <h4 class="editor-card-title">🖼️ Thumbnail Image (WebP Upload / Drive / GitHub)</h4>
+          <label>Option 1: Upload Image from Device (Auto-Compressed WebP)</label>
+          <input type="file" id="pdfImgFile" accept="image/*" />
+
+          <label>Option 2: Google Drive Link OR GitHub Path (`Data Files/...`)</label>
+          <input type="text" id="pdfImgUrl" placeholder="https://drive.google.com/file/d/... OR Data Files/Milk.png" />
+
+          <div class="preview-frame">
+            <img id="pdfImagePreview" src="images/svg22.svg" alt="PDF Preview" />
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
   <script type="module">
     import { auth, db, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "./firebase-config.js";
 
     const NO_IMG_SVG = "images/svg22.svg";
 
-    // Universal Image URL Normalizer (Converts any Google Drive sharing link into direct displayable image URL)
     function normalizeImageUrl(rawUrl, forPreview = true) {
       const val = (rawUrl || "").trim();
       if (!val || val.includes("all.png") || val.includes("logo.png")) return NO_IMG_SVG;
       if (val.startsWith("data:")) return val;
 
-      // Match Google Drive File ID from /file/d/ID/, open?id=ID, uc?id=ID, thumbnail?id=ID
       const driveMatch = val.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
       if (driveMatch && driveMatch[1]) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
@@ -381,7 +445,6 @@
       return val;
     }
 
-    // Compress any uploaded image file to 420px WebP (~25KB)
     function compressFileToWebP(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -431,13 +494,31 @@
     const reviewPhotosList = document.getElementById("reviewPhotosList");
     const addRevPhotoBtn = document.getElementById("addRevPhotoBtn");
 
+    const modeEshopBtn = document.getElementById("modeEshopBtn");
+    const modeProjectsBtn = document.getElementById("modeProjectsBtn");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const openPdfModalBtn = document.getElementById("openPdfModalBtn");
+    const toggleOrdersPanelBtn = document.getElementById("toggleOrdersPanelBtn");
+    const toggleBulkPanelBtn = document.getElementById("toggleBulkPanelBtn");
+    const toggleReviewsPanelBtn = document.getElementById("toggleReviewsPanelBtn");
+    const adminSearch = document.getElementById("adminSearch");
+    const adminCatFilter = document.getElementById("adminCatFilter");
+    const pdfModal = document.getElementById("pdfModal");
+    const pdfImagePreview = document.getElementById("pdfImagePreview");
+
+    let adminMode = "eshop";
     let currentImageBase64 = "";
     let currentPdfBase64 = "";
+    let currentPdfImgBase64 = "";
     let cachedProducts = [];
+    let cachedPdfs = [];
 
     imagePreview.src = NO_IMG_SVG;
     imagePreview.addEventListener("error", () => {
       if (!imagePreview.src.endsWith(NO_IMG_SVG)) imagePreview.src = NO_IMG_SVG;
+    });
+    pdfImagePreview.addEventListener("error", () => {
+      if (!pdfImagePreview.src.endsWith(NO_IMG_SVG)) pdfImagePreview.src = NO_IMG_SVG;
     });
 
     function calcOfferText(price, mrp) {
@@ -467,7 +548,6 @@
     }
     enableDatasheetCheck.addEventListener("change", syncDatasheetToggle);
 
-    // Multi-Source Variant Row Builder (File Upload + Google Drive Link + GitHub Path + Live Thumb)
     function addVariantRow(name = "", price = "", mrp = "", image = "", outOfStock = false, desc = "") {
       const row = document.createElement("div");
       row.className = "variant-row-item";
@@ -484,7 +564,6 @@
           </label>
           <button type="button" class="del-var-btn" title="Remove Variant">✕</button>
         </div>
-
         <div class="variant-media-bar">
           <img src="${initialThumb}" class="v-thumb" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
           <label class="v-upload-label">
@@ -493,7 +572,6 @@
           </label>
           <input type="text" placeholder="Or Google Drive link / images/red.webp" class="v-img" value="${isBase64 ? '' : (image || '')}" style="margin:0; font-size:12.5px;" />
         </div>
-
         <textarea placeholder="Variant Specs (Har line me Enter dabakar point likhein):&#10;• Forward Voltage: 2.0V&#10;• Current: 20mA" class="v-desc" rows="2" style="margin:0; font-size:12.5px;">${desc}</textarea>
       `;
 
@@ -512,10 +590,9 @@
       });
 
       urlInp.addEventListener("input", () => {
-        const val = urlInp.value.trim();
         row._variantBase64 = "";
         fileInp.value = "";
-        thumbEl.src = normalizeImageUrl(val, true);
+        thumbEl.src = normalizeImageUrl(urlInp.value.trim(), true);
       });
 
       row.querySelector(".del-var-btn").onclick = () => row.remove();
@@ -525,22 +602,23 @@
     hasVariantsCheck.addEventListener("change", () => {
       variantsWrap.style.display = hasVariantsCheck.checked ? "block" : "none";
       if (hasVariantsCheck.checked && variantsList.children.length === 0) {
-        const defaultPrice = document.getElementById("pPrice").value.trim() || "";
-        const defaultMrp = document.getElementById("pMrp").value.trim() || "";
-        const defaultImg = pUrl.value.trim() || currentImageBase64 || "";
-        const defaultDesc = document.getElementById("pDesc").value.trim() || "";
-        addVariantRow("", defaultPrice, defaultMrp, defaultImg, false, defaultDesc);
+        addVariantRow(
+          "",
+          document.getElementById("pPrice").value.trim() || "",
+          document.getElementById("pMrp").value.trim() || "",
+          pUrl.value.trim() || currentImageBase64 || "",
+          false,
+          document.getElementById("pDesc").value.trim() || ""
+        );
       }
     });
     addVariantRowBtn.addEventListener("click", () => addVariantRow());
 
-    // Customer Review Photos Row Builder (Google Drive Links Only, Unlimited)
     function addReviewPhotoRow(url = "") {
       const row = document.createElement("div");
       row.className = "rev-photo-row";
-      const thumbSrc = normalizeImageUrl(url, true);
       row.innerHTML = `
-        <img src="${thumbSrc}" class="rev-photo-thumb" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
+        <img src="${normalizeImageUrl(url, true)}" class="rev-photo-thumb" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
         <input type="text" class="rev-photo-url" placeholder="Paste Google Drive Image Link (https://drive.google.com/file/d/...)" value="${url}" style="margin:0; font-size:12.5px;" />
         <button type="button" class="del-var-btn" title="Remove Photo">✕</button>
       `;
@@ -578,8 +656,73 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // Open Add Modal
-    document.getElementById("openModalBtn").addEventListener("click", () => {
+    // Mode Switch (E-Shop <-> Projects/PDFs)
+    const ESHOP_CAT_OPTIONS = `
+      <option value="all">All Categories</option>
+      <option value="Kits">Kits</option>
+      <option value="Decor">Decoration</option>
+      <option value="IC">IC &amp; Trans</option>
+      <option value="Modules">Modules</option>
+      <option value="Boards">Boards</option>
+      <option value="Accessories">Accessories</option>
+      <option value="Projects">Projects</option>
+      <option value="Crafts">Crafts</option>
+      <option value="Tools">Tools</option>
+      <option value="More">More..</option>
+    `;
+
+    const PDF_CAT_OPTIONS = `
+      <option value="all">All Categories</option>
+      <option value="Projects">Projects</option>
+      <option value="DS">Data Sheets</option>
+      <option value="Circuits">Circuits</option>
+      <option value="Guide">Guide</option>
+      <option value="Programming">Programming</option>
+      <option value="Embedded System">Embedded System</option>
+    `;
+
+    function switchAdminMode(mode) {
+      adminMode = mode;
+      const isPdf = mode === "projects";
+
+      modeEshopBtn.className = isPdf ? "mode-btn-inactive" : "mode-btn-active";
+      modeProjectsBtn.className = isPdf ? "mode-btn-active" : "mode-btn-inactive";
+
+      openModalBtn.style.display = isPdf ? "none" : "inline-flex";
+      openPdfModalBtn.style.display = isPdf ? "inline-flex" : "none";
+      toggleOrdersPanelBtn.style.display = isPdf ? "none" : "inline-flex";
+      toggleBulkPanelBtn.style.display = isPdf ? "none" : "inline-flex";
+      toggleReviewsPanelBtn.style.display = isPdf ? "none" : "inline-flex";
+
+      adminSearch.value = "";
+      if (isPdf) {
+        ordersDrawer.style.display = "none";
+        bulkDrawer.style.display = "none";
+        reviewsDrawer.style.display = "none";
+        adminSearch.placeholder = "🔍 Search PDF by title, description, or keyword...";
+        adminCatFilter.innerHTML = PDF_CAT_OPTIONS;
+        loadAdminPdfs();
+      } else {
+        adminSearch.placeholder = "🔍 Search component by name, value, or keyword...";
+        adminCatFilter.innerHTML = ESHOP_CAT_OPTIONS;
+        renderFilteredProducts();
+      }
+    }
+
+    modeEshopBtn.addEventListener("click", () => switchAdminMode("eshop"));
+    modeProjectsBtn.addEventListener("click", () => switchAdminMode("projects"));
+
+    adminSearch.addEventListener("input", () => {
+      if (adminMode === "projects") renderFilteredPdfs();
+      else renderFilteredProducts();
+    });
+    adminCatFilter.addEventListener("change", () => {
+      if (adminMode === "projects") renderFilteredPdfs();
+      else renderFilteredProducts();
+    });
+
+    // ================= E-SHOP PRODUCTS =================
+    openModalBtn.addEventListener("click", () => {
       document.getElementById("productForm").reset();
       document.getElementById("editDocId").value = "";
       document.getElementById("formTitle").textContent = "Add New Component";
@@ -587,20 +730,16 @@
       currentImageBase64 = "";
       currentPdfBase64 = "";
       pdfNotice.textContent = "";
-
       enableDatasheetCheck.checked = true;
       syncDatasheetToggle();
-
       hasVariantsCheck.checked = false;
       variantsWrap.style.display = "none";
       variantsList.innerHTML = "";
       reviewPhotosList.innerHTML = "";
-
       productModal.classList.add("active");
     });
     document.getElementById("closeFormBtn").addEventListener("click", () => productModal.classList.remove("active"));
 
-    // Main Image Upload
     pFile.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -609,15 +748,12 @@
       pUrl.value = "";
     });
 
-    // Main Image URL / Google Drive Live Preview
     pUrl.addEventListener("input", () => {
-      const val = pUrl.value.trim();
       currentImageBase64 = "";
       pFile.value = "";
-      imagePreview.src = normalizeImageUrl(val, true);
+      imagePreview.src = normalizeImageUrl(pUrl.value.trim(), true);
     });
 
-    // PDF Reader
     pPdfFile.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -641,20 +777,19 @@
       }
     });
 
-    // Load & Render Inventory
     async function loadProducts() {
       const liveList = document.getElementById("liveList");
       liveList.innerHTML = "<p style='color:#94a3b8;'>Loading inventory...</p>";
       const snap = await getDocs(collection(db, "products"));
       cachedProducts = [];
       snap.forEach(d => cachedProducts.push({ id: d.id, ...d.data() }));
-      renderFilteredProducts();
+      if (adminMode === "eshop") renderFilteredProducts();
     }
 
     function renderFilteredProducts() {
       const liveList = document.getElementById("liveList");
-      const search = document.getElementById("adminSearch").value.toLowerCase().trim();
-      const cat = document.getElementById("adminCatFilter").value;
+      const search = adminSearch.value.toLowerCase().trim();
+      const cat = adminCatFilter.value;
 
       const filtered = cachedProducts.filter(item => {
         const matchesCat = (cat === "all" || item.category === cat);
@@ -719,6 +854,7 @@
       });
 
       document.querySelectorAll(".del-btn").forEach(btn => {
+        if (!btn.dataset.id || btn.classList.contains("del-rev-btn") || btn.classList.contains("del-pdf-btn")) return;
         btn.onclick = async () => {
           if (confirm("Delete this component permanently?")) {
             await deleteDoc(doc(db, "products", btn.dataset.id));
@@ -728,6 +864,7 @@
       });
 
       document.querySelectorAll(".edit-btn").forEach(btn => {
+        if (btn.classList.contains("edit-pdf-btn")) return;
         btn.onclick = () => {
           const docId = btn.dataset.id;
           const data = cachedProducts.find(x => x.id === docId);
@@ -779,10 +916,6 @@
       });
     }
 
-    document.getElementById("adminSearch").addEventListener("input", renderFilteredProducts);
-    document.getElementById("adminCatFilter").addEventListener("change", renderFilteredProducts);
-
-    // Save Component
     document.getElementById("productForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const saveBtn = document.getElementById("saveBtn");
@@ -803,8 +936,7 @@
 
       let variants = [];
       if (hasVariantsCheck.checked) {
-        const rows = variantsList.querySelectorAll(".variant-row-item");
-        rows.forEach(r => {
+        variantsList.querySelectorAll(".variant-row-item").forEach(r => {
           const vName = r.querySelector(".v-name").value.trim();
           const vPrice = parseFloat(r.querySelector(".v-price").value) || 0;
           const vMrp = parseFloat(r.querySelector(".v-mrp").value) || baseMrp;
@@ -814,52 +946,33 @@
           const vOut = r.querySelector(".v-out").checked;
           const vDesc = r.querySelector(".v-desc").value.trim();
           const vOffer = calcOfferText(vPrice, vMrp) || baseOffer;
-
           if (vName) {
-            variants.push({
-              name: vName,
-              price: vPrice,
-              mrp: vMrp,
-              offer: vOffer,
-              image: vImg,
-              outOfStock: vOut,
-              desc: vDesc
-            });
+            variants.push({ name: vName, price: vPrice, mrp: vMrp, offer: vOffer, image: vImg, outOfStock: vOut, desc: vDesc });
           }
         });
       }
 
-      // Collect Unlimited Customer Review Drive Links
       const reviewPhotos = [];
       reviewPhotosList.querySelectorAll(".rev-photo-url").forEach(inp => {
         const raw = inp.value.trim();
         if (raw) {
           const converted = normalizeImageUrl(raw, false);
-          if (converted && converted !== NO_IMG_SVG) {
-            reviewPhotos.push(converted);
-          }
+          if (converted && converted !== NO_IMG_SVG) reviewPhotos.push(converted);
         }
       });
 
-      const groupTitle = document.getElementById("pName").value.trim();
-      const defaultPrice = (variants.length > 0) ? variants[0].price : basePrice;
-      const defaultMrp = (variants.length > 0 && variants[0].mrp) ? variants[0].mrp : baseMrp;
-      const defaultOffer = (variants.length > 0 && variants[0].offer) ? variants[0].offer : baseOffer;
-      const defaultOut = (variants.length > 0) ? variants[0].outOfStock : false;
-      const defaultDesc = (variants.length > 0 && variants[0].desc) ? variants[0].desc : document.getElementById("pDesc").value.trim();
-
       const payload = {
-        name: groupTitle,
-        price: defaultPrice,
-        mrp: defaultMrp,
+        name: document.getElementById("pName").value.trim(),
+        price: variants.length > 0 ? variants[0].price : basePrice,
+        mrp: (variants.length > 0 && variants[0].mrp) ? variants[0].mrp : baseMrp,
         qty: parseInt(document.getElementById("pQty").value) || 0,
-        offer: defaultOffer,
+        offer: (variants.length > 0 && variants[0].offer) ? variants[0].offer : baseOffer,
         category: document.getElementById("pCategory").value,
         image: finalImage,
         datasheetEnabled: dsEnabled,
         datasheet: finalPdf,
         keywords: document.getElementById("pKeywords").value.trim(),
-        desc: defaultDesc,
+        desc: (variants.length > 0 && variants[0].desc) ? variants[0].desc : document.getElementById("pDesc").value.trim(),
         variants: variants,
         reviewPhotos: reviewPhotos
       };
@@ -868,7 +981,7 @@
         if (editId) {
           await updateDoc(doc(db, "products", editId), payload);
         } else {
-          payload.outOfStock = defaultOut;
+          payload.outOfStock = variants.length > 0 ? variants[0].outOfStock : false;
           payload.timestamp = Date.now();
           await addDoc(collection(db, "products"), payload);
         }
@@ -882,7 +995,158 @@
       }
     });
 
-    // Bulk JSON Importer
+    // ================= PROJECTS / PDFs ADMIN =================
+    async function loadAdminPdfs() {
+      const liveList = document.getElementById("liveList");
+      liveList.innerHTML = "<p style='color:#94a3b8;'>Loading PDFs...</p>";
+      try {
+        const snap = await getDocs(collection(db, "projects_pdfs"));
+        cachedPdfs = [];
+        snap.forEach(d => cachedPdfs.push({ id: d.id, ...d.data() }));
+        cachedPdfs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        renderFilteredPdfs();
+      } catch (err) {
+        liveList.innerHTML = `<p style='color:#f87171;'>Error loading PDFs: ${err.message}</p>`;
+      }
+    }
+
+    function renderFilteredPdfs() {
+      const liveList = document.getElementById("liveList");
+      const q = adminSearch.value.toLowerCase().trim();
+      const cat = adminCatFilter.value;
+
+      const filtered = cachedPdfs.filter(item => {
+        const matchesCat = (cat === "all" || item.category === cat);
+        const matchesSearch = !q ||
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.desc || "").toLowerCase().includes(q) ||
+          (item.keywords || "").toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById("totalItems").textContent = `${filtered.length} PDFs`;
+      liveList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        liveList.innerHTML = "<p style='color:#94a3b8;'>No matching PDFs found. Click 'Add New PDF' to create one.</p>";
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "product-row";
+        row.innerHTML = `
+          <div class="row-info">
+            <img src="${normalizeImageUrl(item.image, true)}" class="row-img" onerror="this.onerror=null; this.src='${NO_IMG_SVG}';" />
+            <div class="row-text">
+              <div class="row-title" title="${item.title || ''}">${item.title || "Untitled PDF"}</div>
+              <div class="row-badges">
+                <span class="pdf-badge">${item.category || "Projects"}</span>
+              </div>
+              <div class="row-meta">${(item.desc || "").slice(0, 65)}${(item.desc || "").length > 65 ? "..." : ""}</div>
+            </div>
+          </div>
+          <div class="row-actions">
+            <div class="action-btns-row">
+              <button class="edit-btn edit-pdf-btn" data-id="${item.id}">✏️ Edit</button>
+              <button class="del-btn del-pdf-btn" data-id="${item.id}">🗑️</button>
+            </div>
+          </div>
+        `;
+        liveList.appendChild(row);
+      });
+
+      document.querySelectorAll(".del-pdf-btn").forEach(btn => {
+        btn.onclick = async () => {
+          if (confirm("Delete this PDF permanently?")) {
+            await deleteDoc(doc(db, "projects_pdfs", btn.dataset.id));
+            loadAdminPdfs();
+          }
+        };
+      });
+
+      document.querySelectorAll(".edit-pdf-btn").forEach(btn => {
+        btn.onclick = () => {
+          const data = cachedPdfs.find(x => x.id === btn.dataset.id);
+          if (!data) return;
+          document.getElementById("editPdfDocId").value = data.id;
+          document.getElementById("pdfTitle").value = data.title || "";
+          document.getElementById("pdfCategory").value = data.category || "Projects";
+          document.getElementById("pdfDesc").value = data.desc || "";
+          document.getElementById("pdfKeywords").value = data.keywords || "";
+          document.getElementById("pdfDriveUrl").value = data.pdfUrl || "";
+          document.getElementById("pdfImgUrl").value = (data.image || "").startsWith("data:") ? "" : (data.image || "");
+          currentPdfImgBase64 = (data.image || "").startsWith("data:") ? data.image : "";
+          pdfImagePreview.src = normalizeImageUrl(data.image, true);
+          document.getElementById("pdfFormTitle").textContent = "Edit PDF";
+          pdfModal.classList.add("active");
+        };
+      });
+    }
+
+    openPdfModalBtn.addEventListener("click", () => {
+      document.getElementById("pdfForm").reset();
+      document.getElementById("editPdfDocId").value = "";
+      currentPdfImgBase64 = "";
+      pdfImagePreview.src = NO_IMG_SVG;
+      document.getElementById("pdfFormTitle").textContent = "Add New PDF";
+      pdfModal.classList.add("active");
+    });
+
+    document.getElementById("closePdfModalBtn").addEventListener("click", () => pdfModal.classList.remove("active"));
+
+    document.getElementById("pdfImgFile").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      currentPdfImgBase64 = await compressFileToWebP(f);
+      pdfImagePreview.src = currentPdfImgBase64;
+      document.getElementById("pdfImgUrl").value = "";
+    });
+
+    document.getElementById("pdfImgUrl").addEventListener("input", (e) => {
+      currentPdfImgBase64 = "";
+      document.getElementById("pdfImgFile").value = "";
+      pdfImagePreview.src = normalizeImageUrl(e.target.value, true);
+    });
+
+    document.getElementById("pdfForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("savePdfBtn");
+      saveBtn.textContent = "Saving...";
+      saveBtn.disabled = true;
+
+      const editId = document.getElementById("editPdfDocId").value;
+      const rawImgUrl = document.getElementById("pdfImgUrl").value.trim();
+      const normImg = rawImgUrl ? normalizeImageUrl(rawImgUrl, false) : "";
+      const finalImage = currentPdfImgBase64 || (normImg === NO_IMG_SVG ? "" : normImg);
+
+      const payload = {
+        title: document.getElementById("pdfTitle").value.trim(),
+        category: document.getElementById("pdfCategory").value,
+        desc: document.getElementById("pdfDesc").value.trim(),
+        keywords: document.getElementById("pdfKeywords").value.trim(),
+        pdfUrl: document.getElementById("pdfDriveUrl").value.trim(),
+        image: finalImage
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "projects_pdfs", editId), payload);
+        } else {
+          payload.timestamp = Date.now();
+          await addDoc(collection(db, "projects_pdfs"), payload);
+        }
+        pdfModal.classList.remove("active");
+        loadAdminPdfs();
+      } catch (err) {
+        alert("Save Error: " + err.message);
+      } finally {
+        saveBtn.textContent = "💾 Save PDF";
+        saveBtn.disabled = false;
+      }
+    });
+
+    // ================= BULK JSON IMPORTER =================
     const bulkInput = document.getElementById("bulkJsonInput");
     const bulkStatus = document.getElementById("bulkStatusMsg");
     const validateBtn = document.getElementById("validateBulkBtn");
@@ -891,24 +1155,22 @@
     const sampleBtn = document.getElementById("loadSampleJsonBtn");
     const bulkDrawer = document.getElementById("bulkImportDrawer");
 
-    document.getElementById("toggleBulkPanelBtn")?.addEventListener("click", () => {
-      if (!bulkDrawer) return;
+    toggleBulkPanelBtn.addEventListener("click", () => {
       bulkDrawer.style.display = (bulkDrawer.style.display === "none" || bulkDrawer.style.display === "") ? "block" : "none";
     });
-    document.getElementById("closeBulkDrawerBtn")?.addEventListener("click", () => {
-      if (bulkDrawer) bulkDrawer.style.display = "none";
+    document.getElementById("closeBulkDrawerBtn").addEventListener("click", () => {
+      bulkDrawer.style.display = "none";
     });
 
     let validatedProductsQueue = [];
 
     function showBulkStatus(msg, isError = false) {
-      if (!bulkStatus) return;
       bulkStatus.style.display = "block";
       bulkStatus.style.color = isError ? "#f87171" : "#4ade80";
       bulkStatus.innerHTML = msg;
     }
 
-    sampleBtn?.addEventListener("click", () => {
+    sampleBtn.addEventListener("click", () => {
       const sample = [
         {
           name: "5mm Diffused LED Pack (5 Pcs)",
@@ -935,26 +1197,19 @@
       showBulkStatus("Sample JSON loaded. Click '1. Validate & Preview' to verify.", false);
     });
 
-    bulkInput?.addEventListener("input", () => {
+    bulkInput.addEventListener("input", () => {
       validatedProductsQueue = [];
       uploadBtn.disabled = true;
       uploadBtn.style.opacity = "0.45";
       uploadBtn.style.cursor = "not-allowed";
     });
 
-    validateBtn?.addEventListener("click", () => {
-      const raw = (bulkInput?.value || "").trim();
-      if (!raw) {
-        showBulkStatus("Paste JSON data first.", true);
-        return;
-      }
-
+    validateBtn.addEventListener("click", () => {
+      const raw = bulkInput.value.trim();
+      if (!raw) return showBulkStatus("Paste JSON data first.", true);
       try {
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          showBulkStatus("JSON must be a non-empty array: [ { ... } ]", true);
-          return;
-        }
+        if (!Array.isArray(parsed) || parsed.length === 0) return showBulkStatus("JSON must be a non-empty array: [ { ... } ]", true);
 
         const cleanList = [];
         let totalVariantsCount = 0;
@@ -1027,7 +1282,7 @@
       }
     });
 
-    uploadBtn?.addEventListener("click", async () => {
+    uploadBtn.addEventListener("click", async () => {
       if (validatedProductsQueue.length === 0) return;
       uploadBtn.disabled = true;
       validateBtn.disabled = true;
@@ -1052,7 +1307,7 @@
       }
     });
 
-    clearBtn?.addEventListener("click", () => {
+    clearBtn.addEventListener("click", () => {
       bulkInput.value = "";
       validatedProductsQueue = [];
       bulkStatus.style.display = "none";
@@ -1061,23 +1316,21 @@
       uploadBtn.style.cursor = "not-allowed";
     });
 
-    // Manage & Delete Store Reviews
+    // ================= MANAGE REVIEWS =================
     const reviewsDrawer = document.getElementById("manageReviewsDrawer");
     const adminReviewsList = document.getElementById("adminReviewsList");
 
-    document.getElementById("toggleReviewsPanelBtn")?.addEventListener("click", () => {
-      if (!reviewsDrawer) return;
+    toggleReviewsPanelBtn.addEventListener("click", () => {
       const isHidden = (reviewsDrawer.style.display === "none" || reviewsDrawer.style.display === "");
       reviewsDrawer.style.display = isHidden ? "block" : "none";
       if (isHidden) loadAdminReviews();
     });
 
-    document.getElementById("closeReviewsDrawerBtn")?.addEventListener("click", () => {
-      if (reviewsDrawer) reviewsDrawer.style.display = "none";
+    document.getElementById("closeReviewsDrawerBtn").addEventListener("click", () => {
+      reviewsDrawer.style.display = "none";
     });
 
     async function loadAdminReviews() {
-      if (!adminReviewsList) return;
       adminReviewsList.innerHTML = "<p style='color:#94a3b8; font-size:13px;'>Loading reviews...</p>";
       try {
         const snap = await getDocs(collection(db, "store_reviews"));
@@ -1116,25 +1369,23 @@
       }
     }
 
-    // Manage Customer Orders & Tracking Links
+    // ================= MANAGE ORDERS =================
     const ordersDrawer = document.getElementById("manageOrdersDrawer");
     const adminOrdersList = document.getElementById("adminOrdersList");
 
-    document.getElementById("toggleOrdersPanelBtn")?.addEventListener("click", () => {
-      if (!ordersDrawer) return;
+    toggleOrdersPanelBtn.addEventListener("click", () => {
       const isHidden = (ordersDrawer.style.display === "none" || ordersDrawer.style.display === "");
       ordersDrawer.style.display = isHidden ? "block" : "none";
       if (isHidden) loadAdminOrders();
     });
 
-    document.getElementById("closeOrdersDrawerBtn")?.addEventListener("click", () => {
-      if (ordersDrawer) ordersDrawer.style.display = "none";
+    document.getElementById("closeOrdersDrawerBtn").addEventListener("click", () => {
+      ordersDrawer.style.display = "none";
     });
 
-    document.getElementById("refreshOrdersBtn")?.addEventListener("click", loadAdminOrders);
+    document.getElementById("refreshOrdersBtn").addEventListener("click", loadAdminOrders);
 
     async function loadAdminOrders() {
-      if (!adminOrdersList) return;
       adminOrdersList.innerHTML = "<p style='color:#94a3b8; font-size:13px; margin:0;'>Loading orders...</p>";
       try {
         const snap = await getDocs(collection(db, "verified_orders"));
