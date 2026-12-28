@@ -468,9 +468,10 @@ if (window.location.pathname.includes("cart.html") || document.body.classList.co
       link.classList.remove("active");
     }
   });
-  
-/* ---------- 10. PROJECTS PAGE SEARCH & CATEGORY FILTER ---------- */
-  const projectSearchInput = document.getElementById("projectSearch");
+
+  /* ---------- 10. PROJECTS PAGE SEARCH & CATEGORY FILTER ---------- */
+  if (!document.body.classList.contains("projects-page")) {
+     const projectSearchInput = document.getElementById("projectSearch");
   const projectSearchClearBtn = document.getElementById("projectSearchClearBtn");
   const projectCards = Array.from(document.querySelectorAll(".project-card"));
   const projectsContainer = document.querySelector(".project-grid") || document.querySelector(".cards");
@@ -572,9 +573,7 @@ if (window.location.pathname.includes("cart.html") || document.body.classList.co
       applyProjectFilters();
     });
   });
-
-
-  
+  }
                         
   /* ---------- 11. CATEGORY SCROLL: DRAG + AUTO-SCROLL TO CENTER ON CLICK ---------- */
 
